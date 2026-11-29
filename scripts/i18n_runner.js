@@ -579,6 +579,32 @@
             }
         }
 
+        // C17. 模型到期/下线提示与日期格式化
+        function formatEnglishDate(dateStr) {
+            var months = {
+                january: 1, jan: 1, february: 2, feb: 2, march: 3, mar: 3, april: 4, apr: 4,
+                may: 5, june: 6, jun: 6, july: 7, jul: 7, august: 8, aug: 8,
+                september: 9, sep: 9, sept: 9, october: 10, oct: 10, november: 11, nov: 11, december: 12, dec: 12
+            };
+            var dm = String(dateStr || "").trim().match(/^([A-Za-z]+)\.?\s+(\d{1,2})(?:,?\s+(\d{4}))?$/);
+            if (!dm) return dateStr;
+            var mon = months[dm[1].toLowerCase()];
+            if (!mon) return dateStr;
+            return (dm[3] ? (dm[3] + " 年 ") : "") + mon + " 月 " + parseInt(dm[2], 10) + " 日";
+        }
+        var mThirdPartyNotice = trimmed.match(/^(.+?)\s+is\s+now\s+available\s+on\s+paid\s+Pro\s+and\s+Ultra\s+plans\.\s+Third-party\s+model\s+access\s+will\s+no\s+longer\s+be\s+available\s+on\s+your\s+current\s+plan\s+starting\s+on\s+(.+?)\.?$/i);
+        if (mThirdPartyNotice) {
+            return lead + mThirdPartyNotice[1] + " 现已面向付费 Pro 和 Ultra 方案开放。自 " + formatEnglishDate(mThirdPartyNotice[2]) + "起，您当前的方案将不再提供第三方模型访问权限。" + trail;
+        }
+        var mLeavingHydrogen = trimmed.match(/^Use\s+([A-Za-z0-9\s\.\-]+?)\s+for\s+better\s+quality\s+with\s+lower\s+quota\s+usage\.\s+Leaving\s+on\s+(.+?)\.?$/i);
+        if (mLeavingHydrogen) {
+            return lead + "推荐改用 " + mLeavingHydrogen[1] + "，以更低的配额消耗获得更高质量。本模型将于 " + formatEnglishDate(mLeavingHydrogen[2]) + "下线。" + trail;
+        }
+        var mModelRemoved = trimmed.match(/^(.+?)\s+will\s+be\s+removed\s+from\s+Antigravity\s+on\s+(.+?)\.?$/i);
+        if (mModelRemoved) {
+            return lead + mModelRemoved[1] + " 将于 " + formatEnglishDate(mModelRemoved[2]) + "从 Antigravity 中移除。" + trail;
+        }
+
         var exactMap = window.__ANTIGRAVITY_EXACT__ || EXACT;
         var regexList = window.__ANTIGRAVITY_REGEX_RULES__ || REGEX_RULES;
 
