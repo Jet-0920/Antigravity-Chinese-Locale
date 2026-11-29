@@ -625,11 +625,14 @@
             }
         }
 
-        // D4. 快捷键浮动操作按钮正则 (仅匹配单键或组合键如 Comment C / Quote Ctrl+L)
-        var mActKey = trimmed.match(/^(Comment|Quote|Copy|Edit)\s+([A-Z0-9]|Ctrl\+[A-Za-z0-9]|Cmd\+[A-Za-z0-9]|Alt\+[A-Za-z0-9]|Shift\+[A-Za-z0-9])$/i);
+        // D4. 快捷键浮动操作按钮正则 (仅匹配单键或组合键如 Comment C / Quote Ctrl+L / Send Message Enter)
+        var mActKey = trimmed.match(/^(Comment|Quote|Copy|Edit|Send\s+Message)\s+([A-Z0-9]|Enter|Esc|Ctrl\+(?:Enter|[A-Za-z0-9])|Cmd\+(?:Enter|[A-Za-z0-9])|Alt\+(?:Enter|[A-Za-z0-9])|Shift\+(?:Enter|[A-Za-z0-9])|⌘Enter)$/i);
         if (mActKey) {
-            var actKeyLower = mActKey[1].toLowerCase();
-            var actZhKey = actKeyLower === "comment" ? "评论" : (actKeyLower === "quote" ? "引用" : (actKeyLower === "copy" ? "复制" : "编辑"));
+            var actKeyLower = mActKey[1].toLowerCase().replace(/\s+/g, " ");
+            var actZhKey = actKeyLower === "comment" ? "评论"
+                : (actKeyLower === "quote" ? "引用"
+                : (actKeyLower === "copy" ? "复制"
+                : (actKeyLower === "edit" ? "编辑" : "发送消息")));
             return lead + actZhKey + " " + mActKey[2] + trail;
         }
 

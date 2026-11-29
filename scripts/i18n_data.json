@@ -4839,7 +4839,21 @@
     "Can my product be listed in AI agent directories?": "我的产品目前是否满足被各大 AI 智能体目录收录的条件？",
     "Upload this video to YouTube with a title and description.": "将这段视频连同标题与简介一起上传发布到 YouTube。",
     "Post this image to our Instagram business account.": "将这张图片发布到我们的 Instagram 商业账号中。",
-    "Find unread Gmail messages from clients and draft replies.": "筛选出来自客户的未读 Gmail 邮件并逐一拟定回复草稿。"
+    "Find unread Gmail messages from clients and draft replies.": "筛选出来自客户的未读 Gmail 邮件并逐一拟定回复草稿。",
+    "Send Message": "发送消息",
+    "Send Message Enter": "发送消息 Enter",
+    "Send Message Ctrl+Enter": "发送消息 Ctrl+Enter",
+    "Send Message Cmd+Enter": "发送消息 Cmd+Enter",
+    "For speed and efficiency in execution tasks": "适用于追求速度与效率的执行类任务",
+    "Available on paid Google AI Pro and Ultra plans. Not included with your current plan.": "仅限付费 Google AI Pro 和 Ultra 方案使用，您当前的方案暂不包含这些模型。",
+    "Paid Pro": "Pro 专属",
+    "Paid Ultra": "Ultra 专属",
+    "Upgrade for access": "升级以获取权限",
+    "Controls how much time and quota the model spends reasoning before responding. Higher effort improves accuracy on hard problems, at the cost of slower responses and higher quota use.": "控制模型在回复前用于深度推理的时间与配额消耗。思考深度越高，处理复杂难题的准确率越高，但响应速度会变慢且消耗更多配额。",
+    "Extra High": "超高",
+    "Extra high": "超高",
+    "extra high": "超高",
+    "XHigh": "超高"
   },
   "reverse_map": {
     "始终询问": [
@@ -6999,6 +7013,12 @@
     "重新启动": [
       "Restart",
       "restart"
+    ],
+    "超高": [
+      "Extra High",
+      "Extra high",
+      "extra high",
+      "XHigh"
     ]
   },
   "regex_rules": [
