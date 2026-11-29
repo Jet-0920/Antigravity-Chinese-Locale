@@ -1,28 +1,42 @@
 (function () {
-    var data = window.__ANTIGRAVITY_I18N_DATA__ || {};
-    var EXACT = data.exact || {};
-    var REVERSE_MAP = data.reverse_map || {};
+    var EXACT = {};
+    var REVERSE_MAP = {};
     var REGEX_RULES = [];
-    if (Array.isArray(data.regex_rules)) {
-        for (var i = 0; i < data.regex_rules.length; i++) {
-            try {
-                REGEX_RULES.push({
-                    re: new RegExp(data.regex_rules[i].pattern),
-                    rep: data.regex_rules[i].replacement
-                });
-            } catch (e) {}
-        }
-    }
-    var EXEMPTIONS = data.exemptions || [];
+    var EXEMPTIONS = [];
 
-    // Always update global store on new data injection
-    window.__ANTIGRAVITY_EXACT__ = EXACT;
-    window.__ANTIGRAVITY_REVERSE_MAP__ = REVERSE_MAP;
-    window.__ANTIGRAVITY_REGEX_RULES__ = REGEX_RULES;
-    window.__ANTIGRAVITY_EXEMPTIONS__ = EXEMPTIONS;
+    function compileRegexRules(rules) {
+        var compiled = [];
+        if (Array.isArray(rules)) {
+            for (var i = 0; i < rules.length; i++) {
+                try {
+                    compiled.push({
+                        re: new RegExp(rules[i].pattern),
+                        rep: rules[i].replacement
+                    });
+                } catch (e) {}
+            }
+        }
+        return compiled;
+    }
+
+    function applyI18nData(rawData) {
+        var d = rawData && typeof rawData === "object" ? rawData : {};
+        EXACT = d.exact || {};
+        REVERSE_MAP = d.reverse_map || {};
+        REGEX_RULES = compileRegexRules(d.regex_rules);
+        EXEMPTIONS = d.exemptions || [];
+
+        // Always update global store on new data injection
+        window.__ANTIGRAVITY_EXACT__ = EXACT;
+        window.__ANTIGRAVITY_REVERSE_MAP__ = REVERSE_MAP;
+        window.__ANTIGRAVITY_REGEX_RULES__ = REGEX_RULES;
+        window.__ANTIGRAVITY_EXEMPTIONS__ = EXEMPTIONS;
+    }
+
+    applyI18nData(window.__ANTIGRAVITY_I18N_DATA__);
 
     // Execute previous runner cleanup if registered (enables live script hot-reload without deadlocks)
-    if (typeof window.__antigravity_cleanup_i18n === 'function') {
+    if (typeof window.__antigravity_cleanup_i18n === "function") {
         try {
             window.__antigravity_cleanup_i18n();
         } catch (e) {
@@ -36,12 +50,15 @@
 
     // Track active resources for hot teardown and reload
     var activeCleanups = [];
+    var isCleanedUp = false;
 
     // 1. WeakMap Immutable Source Text & Attribute Stores
     window.__ANTIGRAVITY_ORIG_TEXT_STORE__ = window.__ANTIGRAVITY_ORIG_TEXT_STORE__ || new WeakMap();
     window.__ANTIGRAVITY_ORIG_ATTR_STORE__ = window.__ANTIGRAVITY_ORIG_ATTR_STORE__ || new WeakMap();
 
     // 2. High-Performance Base UI / Radix Controlled Component Reverse Map Hook
+    var RE_TIME_REV = /^(凌晨|上午|中午|下午)\s*(\d{1,2}:\d{2})$/;
+
     function resolveReverseCandidates(mapObj, key, rev) {
         var origHasFn = Map.prototype.__agOrigHas || Map.prototype.has;
         var cand = rev[key];
@@ -55,11 +72,10 @@
             }
         }
         // 支持 12 小时制时段反向还原 (凌晨/上午/中午/下午 H:MM <-> H:MM AM/PM)
-        var mTimeRev = key.match(/^(凌晨|上午|中午|下午)\s*(\d{1,2}:\d{2})$/);
+        var mTimeRev = key.match(RE_TIME_REV);
         if (mTimeRev) {
             var period = mTimeRev[1];
-            var hm = mTimeRev[2];
-            var enTime = hm + ((period === "凌晨" || period === "上午") ? " AM" : " PM");
+            var enTime = mTimeRev[2] + ((period === "凌晨" || period === "上午") ? " AM" : " PM");
             if (origHasFn.call(mapObj, enTime)) return enTime;
         }
         return undefined;
@@ -97,16 +113,17 @@
         };
     }
 
-    // 3. Strict Layered Exclusion & Isolation Engine
+    // 3. Strict Layered Exclusion & Isolation Engine (precompiled matchers & O(1) role lookups)
     var EXCLUDED_TAGS = {
-        "SCRIPT": true,
-        "STYLE": true,
-        "CODE": true,
-        "PRE": true,
-        "TEXTAREA": true,
-        "INPUT": true,
-        "KBD": true
+        SCRIPT: true, STYLE: true, CODE: true, PRE: true,
+        TEXTAREA: true, INPUT: true, KBD: true
     };
+    var EXCLUDED_UI_ROLES = {
+        button: true, menuitem: true, tooltip: true, menu: true, tab: true, option: true
+    };
+    var RE_EXCLUDED_CLS = /view-line|lines-content|overflow-guard|mtk|xterm|terminal|token|syntax/;
+    var RE_EXCLUDED_UI_CLS = /monaco-hover|overlayWidgets|agy-overlay|viewing-diff-badge|viewing-diff-title|copy-code-button/;
+    var RE_EDITOR_CLS = /monaco-editor|monaco-diff-editor|chat-code-block/;
 
     function isInsideExcluded(node) {
         if (!node) return false;
@@ -114,65 +131,31 @@
         while (curr && curr !== document.body && curr !== document.documentElement) {
             if (curr.nodeType === 1) {
                 var tag = curr.tagName;
-                var cls = curr.className;
-                var clsStr = typeof cls === "string" ? cls : "";
+                var clsStr = typeof curr.className === "string" ? curr.className : "";
 
-                // 第一优先级（绝对物理禁区，只要向上碰到任意一个即立刻 return true 阻断，不可绕过）：
-                if (EXCLUDED_TAGS[tag]) return true;
-                if (curr.isContentEditable) return true;
-                if (clsStr && (
-                    clsStr.indexOf("view-line") !== -1 ||
-                    clsStr.indexOf("view-lines") !== -1 ||
-                    clsStr.indexOf("lines-content") !== -1 ||
-                    clsStr.indexOf("overflow-guard") !== -1 ||
-                    clsStr.indexOf("mtk") !== -1 ||
-                    clsStr.indexOf("xterm") !== -1 ||
-                    clsStr.indexOf("terminal") !== -1 ||
-                    clsStr.indexOf("token") !== -1 ||
-                    clsStr.indexOf("syntax") !== -1
-                )) {
+                // 第一优先级（绝对物理禁区，只要向上碰到任意一个即立刻阻断，不可绕过）
+                if (EXCLUDED_TAGS[tag] || curr.isContentEditable || (clsStr && RE_EXCLUDED_CLS.test(clsStr))) {
                     return true;
                 }
 
-                // 第二优先级（安全 UI 控件放行，此时已确保不在代码行/输入框内）：
-                var isUiControl = false;
-                if (tag === "BUTTON" || (typeof curr.getAttribute === "function" && (
-                    curr.getAttribute("role") === "button" ||
-                    curr.getAttribute("role") === "menuitem" ||
-                    curr.getAttribute("role") === "tooltip" ||
-                    curr.getAttribute("role") === "menu" ||
-                    curr.getAttribute("role") === "tab" ||
-                    curr.getAttribute("role") === "option"
-                ))) {
-                    isUiControl = true;
-                } else if (clsStr && (
-                    clsStr.indexOf("monaco-hover") !== -1 ||
-                    clsStr.indexOf("overlayWidgets") !== -1 ||
-                    clsStr.indexOf("agy-overlay") !== -1 ||
-                    clsStr.indexOf("viewing-diff-badge") !== -1 ||
-                    clsStr.indexOf("viewing-diff-title") !== -1 ||
-                    clsStr.indexOf("copy-code-button") !== -1
-                )) {
-                    isUiControl = true;
-                } else if (typeof curr.getAttribute === "function" && curr.getAttribute("data-testid") === "context-menu-popup") {
-                    isUiControl = true;
-                } else if (typeof curr.hasAttribute === "function" && (
+                // 第二优先级（安全 UI 控件放行，此时已确保不在代码行/输入框内）
+                if (tag === "BUTTON") return false;
+                if (clsStr && RE_EXCLUDED_UI_CLS.test(clsStr)) return false;
+                if (typeof curr.getAttribute === "function") {
+                    var role = curr.getAttribute("role");
+                    if ((role && EXCLUDED_UI_ROLES[role]) || curr.getAttribute("data-testid") === "context-menu-popup") {
+                        return false;
+                    }
+                }
+                if (typeof curr.hasAttribute === "function" && (
                     curr.hasAttribute("data-radix-popper-content-wrapper") ||
                     curr.hasAttribute("data-floating-ui-portal")
                 )) {
-                    isUiControl = true;
-                }
-
-                if (isUiControl) {
                     return false;
                 }
 
-                // 第三优先级（外层编辑区兜底阻断）：
-                if (clsStr && (
-                    clsStr.indexOf("monaco-editor") !== -1 ||
-                    clsStr.indexOf("monaco-diff-editor") !== -1 ||
-                    clsStr.indexOf("chat-code-block") !== -1
-                )) {
+                // 第三优先级（外层编辑区兜底阻断）
+                if (clsStr && RE_EDITOR_CLS.test(clsStr)) {
                     return true;
                 }
             }
@@ -182,56 +165,53 @@
     }
 
     // 4. Technical Entity & Code Identifier Protection Gatekeeper
+    var RE_TECH_URL = /[a-zA-Z]+:\/\/[^\s]+/;
+    var RE_TECH_PATH = /^(?:[A-Za-z]:[\\\/]|\/[a-zA-Z0-9_\-\.]+\/[a-zA-Z0-9_\-\.]+)/;
+    var RE_TECH_EXT = /^[a-zA-Z0-9_\-\.\/\\]+\.(py|js|ts|tsx|jsx|json|ya?ml|md|sh|ps1|sql|html?|css|rs|go|cpp?|c|h|txt|log|lock|toml|env|gitignore)$/i;
+    var RE_TECH_SEMVER = /^v?\d+\.\d+(\.\d+)?(-[a-zA-Z0-9\.]+)?$/i;
+    var RE_TECH_CLI = /^(?:git|npm|npx|docker|python3?|node|yarn|pnpm|cargo|kubectl|agy)\s+[a-zA-Z0-9\-_\.]|^go\s+(?:run|build|test|mod|get|install|fmt|vet|env|version|clean|doc|generate|list|work)\b/;
+    var RE_TECH_IDENT = /^(?:[a-zA-Z0-9]+_[a-zA-Z0-9_]+|[a-z]+[A-Z][a-zA-Z0-9]*)$/;
+
     function isTechnicalEntity(text) {
         if (!text || text.length > 250) return false;
-        // URL
-        if (/[a-zA-Z]+:\/\/[^\s]+/.test(text)) return true;
-        // Local file system path (Windows drive letter or Unix absolute path)
-        if (/^[A-Za-z]:[\\\/]/.test(text) || /^\/[a-zA-Z0-9_\-\.]+\/[a-zA-Z0-9_\-\.]+/.test(text)) return true;
-        // Common code / config file names with extensions
-        if (/^[a-zA-Z0-9_\-\.\/\\]+\.(py|js|ts|tsx|jsx|json|ya?ml|md|sh|ps1|sql|html?|css|rs|go|cpp?|c|h|txt|log|lock|toml|env|gitignore)$/i.test(text)) return true;
-        // Semantic versioning (e.g. v1.2.3, 2.0.0-beta)
-        if (/^v?\d+\.\d+(\.\d+)?(-[a-zA-Z0-9\.]+)?$/i.test(text)) return true;
-        // CLI commands and arguments (case-sensitive lowercase command prefix, narrow `go` subcommands to avoid blocking UI phrases like "Go Back")
-        if (/^(?:git|npm|npx|docker|python3?|node|yarn|pnpm|cargo|kubectl|agy)\s+[a-zA-Z0-9\-_\.]/.test(text) ||
-            /^go\s+(?:run|build|test|mod|get|install|fmt|vet|env|version|clean|doc|generate|list|work)\b/.test(text)) return true;
-        // Code identifiers (snake_case with 2+ parts or camelCase)
-        if (/^[a-zA-Z0-9]+_[a-zA-Z0-9_]+$/.test(text) || /^[a-z]+[A-Z][a-zA-Z0-9]*$/.test(text)) return true;
+        if (text.indexOf("://") !== -1 && RE_TECH_URL.test(text)) return true;
+        if (RE_TECH_PATH.test(text)) return true;
+        if (RE_TECH_EXT.test(text)) return true;
+        if (RE_TECH_SEMVER.test(text)) return true;
+        if (RE_TECH_CLI.test(text)) return true;
+        if (RE_TECH_IDENT.test(text)) return true;
         return false;
     }
 
     // 5. Prose Flow & UI Control Context Gatekeepers
+    var PROSE_EXEMPT_ROLES = { button: true, tooltip: true, tab: true, menuitem: true };
+    var RE_PROSE_EXEMPT_CLS = /copy-code-button|monaco-hover|badge/;
+    var RE_PROSE_CLS = /markdown-body|prose|chat-message-content|conversation-turn/;
+
+    var UI_CONTEXT_TAGS = { BUTTON: true, NAV: true, LABEL: true, LEGEND: true };
+    var UI_CONTEXT_ROLES = {
+        button: true, menuitem: true, menu: true, tab: true,
+        tooltip: true, "switch": true, status: true, option: true,
+        dialog: true, navigation: true
+    };
+    var RE_UI_CONTEXT_CLS = /tooltip|menu|badge|setting|dialog|modal|header|sidebar|toolbar|status-bar|nav/;
+
     function isInsideProseFlow(node) {
         if (!node) return false;
         var curr = node.nodeType === 3 ? node.parentNode : node;
         while (curr && curr !== document.body && curr !== document.documentElement) {
             if (curr.nodeType === 1) {
                 var tag = curr.tagName;
-                // If explicitly an interactive button or toolbar widget inside prose, treat as UI control
                 if (tag === "BUTTON" || tag === "NAV") return false;
                 if (typeof curr.getAttribute === "function") {
                     var role = curr.getAttribute("role");
-                    if (role === "button" || role === "tooltip" || role === "tab" || role === "menuitem") {
-                        return false;
-                    }
+                    if (role && PROSE_EXEMPT_ROLES[role]) return false;
                 }
-                var cls = curr.className;
-                var clsStr = typeof cls === "string" ? cls : "";
-                if (clsStr && (
-                    clsStr.indexOf("copy-code-button") !== -1 ||
-                    clsStr.indexOf("monaco-hover") !== -1 ||
-                    clsStr.indexOf("badge") !== -1
-                )) {
-                    return false;
-                }
+                var clsStr = typeof curr.className === "string" ? curr.className : "";
+                if (clsStr && RE_PROSE_EXEMPT_CLS.test(clsStr)) return false;
 
-                // If inside prose containers or chat message text
-                if (tag === "ARTICLE" || (clsStr && (
-                    clsStr.indexOf("markdown-body") !== -1 ||
-                    clsStr.indexOf("prose") !== -1 ||
-                    clsStr.indexOf("chat-message-content") !== -1 ||
-                    clsStr.indexOf("conversation-turn") !== -1
-                )) || (typeof curr.hasAttribute === "function" && curr.hasAttribute("data-message-id"))) {
+                if (tag === "ARTICLE" || (clsStr && RE_PROSE_CLS.test(clsStr)) ||
+                    (typeof curr.hasAttribute === "function" && curr.hasAttribute("data-message-id"))) {
                     return true;
                 }
             }
@@ -246,48 +226,16 @@
         while (curr && curr !== document.body && curr !== document.documentElement) {
             if (curr.nodeType === 1) {
                 var tag = curr.tagName;
-                var cls = curr.className;
-                var clsStr = typeof cls === "string" ? cls : "";
+                var clsStr = typeof curr.className === "string" ? curr.className : "";
+                var role = typeof curr.getAttribute === "function" ? curr.getAttribute("role") : null;
 
                 // Message body prose containers: block single-word translation unless directly in a button
-                if (clsStr && (
-                    clsStr.indexOf("markdown-body") !== -1 ||
-                    clsStr.indexOf("prose") !== -1 ||
-                    clsStr.indexOf("chat-message-content") !== -1 ||
-                    clsStr.indexOf("conversation-turn") !== -1
-                )) {
-                    if (tag === "BUTTON" || (typeof curr.getAttribute === "function" && curr.getAttribute("role") === "button")) {
-                        return true;
-                    }
-                    return false;
+                if (clsStr && RE_PROSE_CLS.test(clsStr)) {
+                    return tag === "BUTTON" || role === "button";
                 }
-
-                if (tag === "BUTTON" || tag === "NAV" || tag === "LABEL" || tag === "LEGEND") {
-                    return true;
-                }
-                if (typeof curr.getAttribute === "function") {
-                    var role = curr.getAttribute("role");
-                    if (role === "button" || role === "menuitem" || role === "menu" || role === "tab" ||
-                        role === "tooltip" || role === "switch" || role === "status" || role === "option" ||
-                        role === "dialog" || role === "navigation") {
-                        return true;
-                    }
-                }
-                if (clsStr && (
-                    clsStr.indexOf("tooltip") !== -1 ||
-                    clsStr.indexOf("menu") !== -1 ||
-                    clsStr.indexOf("badge") !== -1 ||
-                    clsStr.indexOf("setting") !== -1 ||
-                    clsStr.indexOf("dialog") !== -1 ||
-                    clsStr.indexOf("modal") !== -1 ||
-                    clsStr.indexOf("header") !== -1 ||
-                    clsStr.indexOf("sidebar") !== -1 ||
-                    clsStr.indexOf("toolbar") !== -1 ||
-                    clsStr.indexOf("status-bar") !== -1 ||
-                    clsStr.indexOf("nav") !== -1
-                )) {
-                    return true;
-                }
+                if (UI_CONTEXT_TAGS[tag]) return true;
+                if (role && UI_CONTEXT_ROLES[role]) return true;
+                if (clsStr && RE_UI_CONTEXT_CLS.test(clsStr)) return true;
             }
             curr = curr.parentNode;
         }
@@ -310,26 +258,115 @@
         return false;
     }
 
-    // 格式化英文动态时长
+    // 格式化英文动态时长（预编译规则表）
+    var DURATION_REPLACEMENTS = [
+        [/(\d+)\s*days?,?\s*(\d+)\s*hours?/gi, "$1 天 $2 小时"],
+        [/(\d+)\s*hours?,?\s*(\d+)\s*minutes?/gi, "$1 小时 $2 分钟"],
+        [/(\d+)\s*minutes?,?\s*(\d+)\s*seconds?/gi, "$1 分钟 $2 秒"],
+        [/(\d+)\s*days?/gi, "$1 天"],
+        [/(\d+)\s*hours?/gi, "$1 小时"],
+        [/(\d+)\s*minutes?/gi, "$1 分钟"],
+        [/(\d+)\s*seconds?/gi, "$1 秒"],
+        [/(\d+)\s*d(?![a-zA-Z])/gi, "$1 天"],
+        [/(\d+)\s*h(?![a-zA-Z])/gi, "$1 小时"],
+        [/(\d+)\s*m(?![a-zA-Z])/gi, "$1 分钟"],
+        [/(\d+)\s*s(?![a-zA-Z])/gi, "$1 秒"],
+        [/,\s*/g, " "]
+    ];
+
     function formatDuration(dur) {
         if (!dur) return "";
-        return dur
-            .replace(/(\d+)\s*days?,?\s*(\d+)\s*hours?/gi, "$1 天 $2 小时")
-            .replace(/(\d+)\s*hours?,?\s*(\d+)\s*minutes?/gi, "$1 小时 $2 分钟")
-            .replace(/(\d+)\s*minutes?,?\s*(\d+)\s*seconds?/gi, "$1 分钟 $2 秒")
-            .replace(/(\d+)\s*days?/gi, "$1 天")
-            .replace(/(\d+)\s*hours?/gi, "$1 小时")
-            .replace(/(\d+)\s*minutes?/gi, "$1 分钟")
-            .replace(/(\d+)\s*seconds?/gi, "$1 秒")
-            .replace(/(\d+)\s*d(?![a-zA-Z])/gi, "$1 天")
-            .replace(/(\d+)\s*h(?![a-zA-Z])/gi, "$1 小时")
-            .replace(/(\d+)\s*m(?![a-zA-Z])/gi, "$1 分钟")
-            .replace(/(\d+)\s*s(?![a-zA-Z])/gi, "$1 秒")
-            .replace(/,\s*/g, " ")
-            .trim();
+        var out = dur;
+        for (var i = 0; i < DURATION_REPLACEMENTS.length; i++) {
+            out = out.replace(DURATION_REPLACEMENTS[i][0], DURATION_REPLACEMENTS[i][1]);
+        }
+        return out.trim();
     }
 
-    // 6. Core Translation Resolver Engine
+    function formatTime12h(hourStr, minStr, ampmStr) {
+        var hourNum = parseInt(hourStr, 10);
+        if (hourNum < 1 || hourNum > 12) return null;
+        var ampm = ampmStr.toUpperCase();
+        var zhPeriod = ampm === "AM"
+            ? (hourNum === 12 ? "凌晨" : "上午")
+            : (hourNum === 12 ? "中午" : "下午");
+        return zhPeriod + " " + hourNum + ":" + minStr;
+    }
+
+    var MONTH_MAP = {
+        january: 1, jan: 1, february: 2, feb: 2, march: 3, mar: 3, april: 4, apr: 4,
+        may: 5, june: 6, jun: 6, july: 7, jul: 7, august: 8, aug: 8,
+        september: 9, sep: 9, sept: 9, october: 10, oct: 10, november: 11, nov: 11, december: 12, dec: 12
+    };
+    var RE_ENG_DATE = /^([A-Za-z]+)\.?\s+(\d{1,2})(?:,?\s+(\d{4}))?$/;
+
+    function formatEnglishDate(dateStr) {
+        var dm = String(dateStr || "").trim().match(RE_ENG_DATE);
+        if (!dm) return dateStr;
+        var mon = MONTH_MAP[dm[1].toLowerCase()];
+        if (!mon) return dateStr;
+        return (dm[3] ? (dm[3] + " 年 ") : "") + mon + " 月 " + parseInt(dm[2], 10) + " 日";
+    }
+
+    function wrapWhitespace(original, trimmed, translated) {
+        if (trimmed.length === original.length) return "" + translated;
+        var start = original.indexOf(trimmed);
+        return original.slice(0, start) + translated + original.slice(start + trimmed.length);
+    }
+
+    // 6. Core Translation Resolver Engine (all static patterns precompiled at module scope)
+    var RE_HEADING_TAG = /^H[1-6]$/i;
+    var RE_QUOTA_REFRESH = /^You have (used some of|reached) your (weekly|5-hour) limit, it will fully refresh in (.+?)\.?$/i;
+    var RE_PCT_LEFT = /^(\d+(?:\.\d+)?)%\s*left$/i;
+    var RE_NUM_LEFT = /^(\d+)\s*left$/i;
+    var RE_RESETS_IN = /^Resets in\s+(.+)$/i;
+    var RE_RESET_DH_TAIL = /^(\d+)d\s+(\d+)h$/i;
+    var RE_RESET_HM_TAIL = /^(\d+)h\s+(\d+)m$/i;
+    var RE_LESS_THAN_MIN = /^<\s*1\s*(?:m|min|mins|minute|minutes)\s+ago$/i;
+    var RE_COMPACT_TIME = /^(\d+)\s*(s|sec|secs|second|seconds|m|min|mins|minute|minutes|h|hr|hrs|hour|hours|d|day|days|w|wk|wks|week|weeks|mo|mon|mons|month|months|y|yr|yrs|year|years)(?:\s+ago)?$/i;
+    var RE_VOICE_CHAT = /^(Started|Stopped|Ended)\s+voice\s+chat(?:\s*([·\.\u00b7\-–—])\s*(.+))?$/i;
+    var RE_VOICE_SPEED = /^Voice\s+speed,?\s*([\d\.]+)x$/i;
+    var RE_MUTE_MIC = /^(Mute|Unmute)\s+mic(?:\s*(\([^)]+\)))?$/i;
+    var RE_ICON_ACTION = /^([✕×x\u2715\u00d7]\s*)(End|Stop|Cancel|Close)$/i;
+    var ACTION_ZH_MAP = { end: "结束", stop: "停止", cancel: "取消", close: "关闭" };
+    var RE_EDITS = /^(.+?)\s*\((all\s+agent\s+edits|all\s+edits|agent\s+edits|user\s+edits)\)$/i;
+    var RE_PLAN = /^Your\s+plan:\s*([A-Za-z0-9\s\+\-\.]+?)$/i;
+    var RE_PLAN_BAD_WORDS = /\b(failed|refactor|database|error|bug|issue|task)\b/i;
+    var RE_CANNOT_CHANGE = /^(Model|Permissions?|Workspace|Settings?)\s+cannot\s+be\s+changed\s+while\s+(?:the\s+)?agent\s+is\s+running\.?$/i;
+    var CANNOT_CHANGE_MAP = {
+        model: "模型", permission: "权限设置", permissions: "权限设置",
+        workspace: "工作区", setting: "设置", settings: "设置"
+    };
+    var RE_LEGACY_AGREE = /^作者：\s*using\s+this\s+app,\s*you\s+agree\s+to\s+its$/i;
+    var RE_SIDE_PREFIX = /^(?:(Delete|Open)\s+)?(?:Side\s+Question|Side\s+Conversation):\s*(.+)$/i;
+    var RE_AMPM = /^(\d{1,2}):(\d{2})\s*(AM|PM)$/i;
+    var RE_SCHED_COMBO = /^(Daily|Every\s+day|Weekdays|Every\s+weekday|Weekly|Every\s+week|Monthly|Every\s+month|Hourly|Every\s+hour|每天|每日|每周|每月|每小时|每个工作日)(?:\s+(at|around|于|大约))?\s+(\d{1,2}):(\d{2})\s*(AM|PM)(?:\s+((?:GMT|UTC)[+-]?\d+))?$/i;
+    var RE_AROUND = /^(around|大约)$/i;
+    var RE_SPACE_RUN = /\s+/g;
+    var CADENCE_ZH_MAP = {
+        "daily": "每天", "every day": "每天", "每天": "每天", "每日": "每天",
+        "weekdays": "每个工作日", "every weekday": "每个工作日", "每个工作日": "每个工作日",
+        "weekly": "每周", "every week": "每周", "每周": "每周",
+        "monthly": "每月", "every month": "每月", "每月": "每月",
+        "hourly": "每小时", "every hour": "每小时", "每小时": "每小时"
+    };
+    var RE_AGENT_ENV = /^(.+?)\s*([·•])\s*(This computer|This machine|Local|Cloud|Cloud sandbox)$/i;
+    var ENV_ZH_MAP = {
+        "this computer": "这台电脑", "this machine": "这台电脑",
+        "local": "本机", "cloud": "云端", "cloud sandbox": "云端沙箱"
+    };
+    var RE_NEXT_RUN = /^(Next|Last)\s+run(?:\s*(?::|in))\s*(.+)$/i;
+    var RE_NEXT_RUN_IN = /\bin\s*$/i;
+    var RE_SCHED_CONTEXT = /(?:GMT|UTC|\d{1,2}:\d{2}|AM|PM|上午|下午|中午|凌晨|每天|每周|每月|每小时|工作日|Every)/i;
+    var RE_THIRD_PARTY_NOTICE = /^(.+?)\s+is\s+now\s+available\s+on\s+paid\s+Pro\s+and\s+Ultra\s+plans\.\s+Third-party\s+model\s+access\s+will\s+no\s+longer\s+be\s+available\s+on\s+your\s+current\s+plan\s+starting\s+on\s+(.+?)\.?$/i;
+    var RE_LEAVING_HYDROGEN = /^Use\s+([A-Za-z0-9\s\.\-]+?)\s+for\s+better\s+quality\s+with\s+lower\s+quota\s+usage\.\s+Leaving\s+on\s+(.+?)\.?$/i;
+    var RE_MODEL_REMOVED = /^(.+?)\s+will\s+be\s+removed\s+from\s+Antigravity\s+on\s+(.+?)\.?$/i;
+    var RE_ISOLATED_STATE_WORD = /^(Working\.\.\.|Analyzed|Thinking\.\.\.|Live|Active|Waiting|Killed|Retired|Done|Blocked|Stuck|Running|Paused|Moving|Connecting|Connected|Offline|Online)$/i;
+    var RE_ACT_KEY = /^(Comment|Quote|Copy|Edit|Send\s+Message)\s+([A-Z0-9]|Enter|Esc|Ctrl\+(?:Enter|[A-Za-z0-9])|Cmd\+(?:Enter|[A-Za-z0-9])|Alt\+(?:Enter|[A-Za-z0-9])|Shift\+(?:Enter|[A-Za-z0-9])|⌘Enter)$/i;
+    var ACT_KEY_ZH_MAP = {
+        "comment": "评论", "quote": "引用", "copy": "复制", "edit": "编辑", "send message": "发送消息"
+    };
+
     function getTranslatedText(original, contextNode) {
         if (!original || typeof original !== "string") return null;
         var trimmed = original.trim();
@@ -341,8 +378,21 @@
             return null;
         }
 
-        var lead = original.match(/^\s*/)[0];
-        var trail = original.match(/\s*$/)[0];
+        // Lazy context checks: only walk DOM ancestors when a rule actually depends on them
+        var inProseCache;
+        function checkInProse() {
+            if (inProseCache === undefined) {
+                inProseCache = contextNode !== null && isInsideProseFlow(contextNode);
+            }
+            return inProseCache;
+        }
+        var inUIControlCache;
+        function checkInUIControl() {
+            if (inUIControlCache === undefined) {
+                inUIControlCache = isInUIControlContext(contextNode);
+            }
+            return inUIControlCache;
+        }
 
         // A. 上下文敏感词汇消歧：Usage
         if (trimmed === "Usage") {
@@ -351,7 +401,7 @@
                 var isHeader = false;
                 var chk = curr;
                 for (var depth = 0; depth < 3 && chk; depth++) {
-                    if (chk.tagName && /^H[1-6]$/i.test(chk.tagName)) {
+                    if (chk.tagName && RE_HEADING_TAG.test(chk.tagName)) {
                         isHeader = true;
                         break;
                     }
@@ -361,218 +411,178 @@
                     curr.closest('section[aria-label="Readme"], .markdown, .prose, article') &&
                     !curr.closest('[class*="quota"], [class*="metric"], [class*="usage-card"]')
                 ))) {
-                    return lead + "使用说明" + trail;
+                    return wrapWhitespace(original, trimmed, "使用说明");
                 }
             }
-            return lead + "用量" + trail;
+            return wrapWhitespace(original, trimmed, "用量");
         }
 
         // B. 动态滑动窗口与额度刷新文案匹配
-        var mWeekly = trimmed.match(/^You have used some of your weekly limit, it will fully refresh in (.+?)\.?$/i);
-        if (mWeekly) {
-            return lead + "您已消耗了部分本周额度，将在 " + formatDuration(mWeekly[1]) + " 后完全刷新。" + trail;
-        }
-        var m5h = trimmed.match(/^You have used some of your 5-hour limit, it will fully refresh in (.+?)\.?$/i);
-        if (m5h) {
-            return lead + "您已消耗了部分 5 小时滑动窗口额度，将在 " + formatDuration(m5h[1]) + " 后完全刷新。" + trail;
-        }
-        var mReachWeekly = trimmed.match(/^You have reached your weekly limit, it will fully refresh in (.+?)\.?$/i);
-        if (mReachWeekly) {
-            return lead + "您已达到本周额度上限，将在 " + formatDuration(mReachWeekly[1]) + " 后完全刷新。" + trail;
-        }
-        var mReach5h = trimmed.match(/^You have reached your 5-hour limit, it will fully refresh in (.+?)\.?$/i);
-        if (mReach5h) {
-            return lead + "您已达到 5 小时滑动窗口额度上限，将在 " + formatDuration(mReach5h[1]) + " 后完全刷新。" + trail;
+        var mQuota = trimmed.match(RE_QUOTA_REFRESH);
+        if (mQuota) {
+            var qAct = mQuota[1].toLowerCase() === "reached" ? "达到" : "消耗了部分";
+            var qScope = mQuota[2].toLowerCase() === "weekly" ? "本周额度" : " 5 小时滑动窗口额度";
+            var qSuffix = qAct === "达到" ? "上限" : "";
+            return wrapWhitespace(original, trimmed, "您已" + qAct + qScope + qSuffix + "，将在 " + formatDuration(mQuota[3]) + " 后完全刷新。");
         }
 
         // C. 动态剩余百分比与重置时间
         if (trimmed === "% left" || trimmed === "%left") {
-            return lead + "% 剩余" + trail;
+            return wrapWhitespace(original, trimmed, "% 剩余");
         }
-        var mLeft = trimmed.match(/^(\d+(?:\.\d+)?)%\s*left$/i);
+        var mLeft = trimmed.match(RE_PCT_LEFT);
         if (mLeft) {
-            return lead + mLeft[1] + "% 剩余" + trail;
+            return wrapWhitespace(original, trimmed, mLeft[1] + "% 剩余");
         }
-        var mNumLeft = trimmed.match(/^(\d+)\s*left$/i);
+        var mNumLeft = trimmed.match(RE_NUM_LEFT);
         if (mNumLeft) {
-            return lead + "剩余 " + mNumLeft[1] + trail;
+            return wrapWhitespace(original, trimmed, "剩余 " + mNumLeft[1]);
         }
-        var mResetDH = trimmed.match(/^Resets in\s+(\d+)d\s+(\d+)h$/i);
-        if (mResetDH) {
-            return lead + mResetDH[1] + "天" + mResetDH[2] + "小时后重置" + trail;
-        }
-        var mResetHM = trimmed.match(/^Resets in\s+(\d+)h\s+(\d+)m$/i);
-        if (mResetHM) {
-            return lead + mResetHM[1] + "小时" + mResetHM[2] + "分钟后重置" + trail;
-        }
-        var mResetGen = trimmed.match(/^Resets in\s+(.+)$/i);
-        if (mResetGen) {
-            return lead + formatDuration(mResetGen[1]) + "后重置" + trail;
+        var mReset = trimmed.match(RE_RESETS_IN);
+        if (mReset) {
+            var resetTail = mReset[1];
+            var mDH = resetTail.match(RE_RESET_DH_TAIL);
+            if (mDH) {
+                return wrapWhitespace(original, trimmed, mDH[1] + "天" + mDH[2] + "小时后重置");
+            }
+            var mHM = resetTail.match(RE_RESET_HM_TAIL);
+            if (mHM) {
+                return wrapWhitespace(original, trimmed, mHM[1] + "小时" + mHM[2] + "分钟后重置");
+            }
+            return wrapWhitespace(original, trimmed, formatDuration(resetTail) + "后重置");
         }
 
         // C2. 相对时间识别 (如 19m ago, 2h ago, 5s ago, Just now, <1m ago 等)
-        var lowerTime = trimmed.toLowerCase();
-        if (lowerTime === "now" || lowerTime === "just now") {
-            return lead + "刚刚" + trail;
+        var lowerTrimmed = trimmed.toLowerCase();
+        if (lowerTrimmed === "now" || lowerTrimmed === "just now") {
+            return wrapWhitespace(original, trimmed, "刚刚");
         }
-        if (lowerTime === "yesterday") {
-            return lead + "昨天" + trail;
+        if (lowerTrimmed === "yesterday") {
+            return wrapWhitespace(original, trimmed, "昨天");
         }
-        if (/^<\s*1\s*(?:m|min|mins|minute|minutes)\s+ago$/i.test(trimmed) || lowerTime === "less than a minute ago") {
-            return lead + "1 分钟内" + trail;
+        if (RE_LESS_THAN_MIN.test(trimmed) || lowerTrimmed === "less than a minute ago") {
+            return wrapWhitespace(original, trimmed, "1 分钟内");
         }
-        var mCompactTime = trimmed.match(/^(\d+)\s*(s|sec|secs|second|seconds|m|min|mins|minute|minutes|h|hr|hrs|hour|hours|d|day|days|w|wk|wks|week|weeks|mo|mon|mons|month|months|y|yr|yrs|year|years)(?:\s+ago)?$/i);
+        var mCompactTime = trimmed.match(RE_COMPACT_TIME);
         if (mCompactTime) {
-            var num = mCompactTime[1];
             var u = mCompactTime[2].toLowerCase();
-            var unitZh = "";
-            if (u === "s" || u.startsWith("sec")) unitZh = "秒前";
-            else if (u === "m" || u.startsWith("min")) unitZh = "分钟前";
-            else if (u === "h" || u.startsWith("hr") || u.startsWith("hour")) unitZh = "小时前";
-            else if (u === "d" || u.startsWith("day")) unitZh = "天前";
-            else if (u === "w" || u.startsWith("wk") || u.startsWith("week")) unitZh = "周前";
-            else if (u === "mo" || u.startsWith("mon") || u.startsWith("month")) unitZh = "个月前";
-            else if (u === "y" || u.startsWith("yr") || u.startsWith("year")) unitZh = "年前";
-            if (unitZh) {
-                return lead + num + " " + unitZh + trail;
-            }
+            var u0 = u[0];
+            var unitZh = u0 === "s" ? "秒前"
+                : (u0 === "m" ? (u[1] === "o" ? "个月前" : "分钟前")
+                : (u0 === "h" ? "小时前"
+                : (u0 === "d" ? "天前"
+                : (u0 === "w" ? "周前" : "年前"))));
+            return wrapWhitespace(original, trimmed, mCompactTime[1] + " " + unitZh);
         }
 
         // C3. 语音对话状态与提示词拦截 (严谨区分 Started / Stopped / Ended)
-        var mVoiceChat = trimmed.match(/^(Started|Stopped|Ended)\s+voice\s+chat(?:\s*([·\.\u00b7\-–—])\s*(.+))?$/i);
+        var mVoiceChat = trimmed.match(RE_VOICE_CHAT);
         if (mVoiceChat) {
-            var act = mVoiceChat[1].toLowerCase();
-            var actZh = (act === "started") ? "已开启语音对话" : "已结束语音对话";
+            var actZh = mVoiceChat[1].toLowerCase() === "started" ? "已开启语音对话" : "已结束语音对话";
             var sep = mVoiceChat[2] || "·";
             var timePart = mVoiceChat[3] ? (" " + sep + " " + mVoiceChat[3]) : "";
-            return lead + actZh + timePart + trail;
+            return wrapWhitespace(original, trimmed, actZh + timePart);
         }
 
         // C4. 语速浮层与气泡拦截
-        var mVoiceSpeedX = trimmed.match(/^Voice\s+speed,?\s*([\d\.]+)x$/i);
+        var mVoiceSpeedX = trimmed.match(RE_VOICE_SPEED);
         if (mVoiceSpeedX) {
-            return lead + "语速：" + mVoiceSpeedX[1] + "x" + trail;
+            return wrapWhitespace(original, trimmed, "语速：" + mVoiceSpeedX[1] + "x");
         }
 
         // C5. 麦克风与快捷键气泡拦截
-        var mMuteWithKey = trimmed.match(/^(Mute|Unmute)\s+mic(?:\s*(\([^)]+\)))?$/i);
+        var mMuteWithKey = trimmed.match(RE_MUTE_MIC);
         if (mMuteWithKey) {
-            var isMute = mMuteWithKey[1].toLowerCase() === "mute";
-            var mZh = isMute ? "静音麦克风" : "取消麦克风静音";
+            var mZh = mMuteWithKey[1].toLowerCase() === "mute" ? "静音麦克风" : "取消麦克风静音";
             var keyPart = mMuteWithKey[2] ? (" " + mMuteWithKey[2]) : "";
-            return lead + mZh + keyPart + trail;
+            return wrapWhitespace(original, trimmed, mZh + keyPart);
         }
 
         // C6. 带图标符号的前置操作按钮 (✕ End, × End 等)
-        var mIconAction = trimmed.match(/^([✕×x\u2715\u00d7]\s*)(End|Stop|Cancel|Close)$/i);
+        var mIconAction = trimmed.match(RE_ICON_ACTION);
         if (mIconAction) {
-            var actionLower = mIconAction[2].toLowerCase();
-            var actionZh = actionLower === "end" ? "结束" : (actionLower === "stop" ? "停止" : (actionLower === "cancel" ? "取消" : "关闭"));
-            return lead + mIconAction[1] + actionZh + trail;
+            return wrapWhitespace(original, trimmed, mIconAction[1] + ACTION_ZH_MAP[mIconAction[2].toLowerCase()]);
         }
 
         // C8. 编辑状态括号标注正则
-        var mEdits = trimmed.match(/^(.+?)\s*\((all\s+agent\s+edits|all\s+edits|agent\s+edits|user\s+edits)\)$/i);
+        var mEdits = trimmed.match(RE_EDITS);
         if (mEdits) {
             var prefix = mEdits[1];
-            var editType = mEdits[2].toLowerCase();
-            var editZh = editType.indexOf("user") !== -1 ? "(用户编辑)" : "(所有智能体编辑)";
+            var editZh = mEdits[2].toLowerCase().indexOf("user") !== -1 ? "(用户编辑)" : "(所有智能体编辑)";
             var tPrefix = getTranslatedText(prefix, contextNode) || prefix;
-            return lead + tPrefix + " " + editZh + trail;
+            return wrapWhitespace(original, trimmed, tPrefix + " " + editZh);
         }
 
+        var exactMap = window.__ANTIGRAVITY_EXACT__ || EXACT;
+        var regexList = window.__ANTIGRAVITY_REGEX_RULES__ || REGEX_RULES;
+
         // C11. 方案名称精准拦截 (收紧长度与字符集，杜绝误伤包含谓词的英文聊天长句)
-        var mPlan = trimmed.match(/^Your\s+plan:\s*([A-Za-z0-9\s\+\-\.]+?)$/i);
-        if (mPlan && mPlan[1].length <= 35 && !/\b(failed|refactor|database|error|bug|issue|task)\b/i.test(mPlan[1])) {
+        var mPlan = trimmed.match(RE_PLAN);
+        if (mPlan && mPlan[1].length <= 35 && !RE_PLAN_BAD_WORDS.test(mPlan[1])) {
             var pName = mPlan[1].trim();
-            var exactMapQuick = window.__ANTIGRAVITY_EXACT__ || EXACT;
-            var tPName = exactMapQuick[pName] || pName;
-            return lead + "当前方案：" + tPName + trail;
+            return wrapWhitespace(original, trimmed, "当前方案：" + (exactMap[pName] || pName));
         }
 
         // C12. 运行状态禁用提示正则 (严格限制受控词集)
-        var mCannotChange = trimmed.match(/^(Model|Permissions?|Workspace|Settings?)\s+cannot\s+be\s+changed\s+while\s+(?:the\s+)?agent\s+is\s+running\.?$/i);
+        var mCannotChange = trimmed.match(RE_CANNOT_CHANGE);
         if (mCannotChange) {
-            var subject = mCannotChange[1];
-            var tSubject = /^Model$/i.test(subject) ? "模型" : (/^Permissions?$/i.test(subject) ? "权限设置" : (/^Workspace$/i.test(subject) ? "工作区" : "设置"));
-            return lead + "智能体运行过程中无法更改" + tSubject + trail;
+            return wrapWhitespace(original, trimmed, "智能体运行过程中无法更改" + CANNOT_CHANGE_MAP[mCannotChange[1].toLowerCase()]);
         }
 
         // C13. 协议链接拼接自愈纠偏 (兼容旧版残留 "作者： using this app...")
-        if (/^作者：\s*using\s+this\s+app,\s*you\s+agree\s+to\s+its$/i.test(trimmed)) {
-            return lead + "使用本应用即表示您同意其" + trail;
+        if (RE_LEGACY_AGREE.test(trimmed)) {
+            return wrapWhitespace(original, trimmed, "使用本应用即表示您同意其");
         }
 
-        // C14. 侧边对话前缀拼接提示 (适配悬浮 Tooltip / title 中的 "Side Question: <标题>")
-        var mSidePrefix = trimmed.match(/^(?:Side\s+Question|Side\s+Conversation):\s*(.+)$/i);
+        // C14. 侧边对话前缀拼接提示
+        var mSidePrefix = trimmed.match(RE_SIDE_PREFIX);
         if (mSidePrefix) {
-            return lead + "侧边对话：" + mSidePrefix[1] + trail;
-        }
-        var mDelSidePrefix = trimmed.match(/^Delete\s+(?:side\s+question|side\s+conversation):\s*(.+)$/i);
-        if (mDelSidePrefix) {
-            return lead + "删除侧边对话：" + mDelSidePrefix[1] + trail;
-        }
-        var mOpenSidePrefix = trimmed.match(/^Open\s+(?:side\s+question|side\s+conversation):\s*(.+)$/i);
-        if (mOpenSidePrefix) {
-            return lead + "打开侧边对话：" + mOpenSidePrefix[1] + trail;
+            var sideVerb = !mSidePrefix[1] ? "侧边对话："
+                : (mSidePrefix[1].toLowerCase() === "delete" ? "删除侧边对话：" : "打开侧边对话：");
+            return wrapWhitespace(original, trimmed, sideVerb + mSidePrefix[2]);
         }
 
         // C15. 12 小时制时段与组合定时摘要格式化 (如 "9:00 AM", "Daily at 9:00 AM", "每天 9:00 AM")
-        function formatTime12h(hourStr, minStr, ampmStr) {
-            var hourNum = parseInt(hourStr, 10);
-            var ampm = ampmStr.toUpperCase();
-            if (hourNum < 1 || hourNum > 12) return null;
-            var zhPeriod = ampm === "AM"
-                ? (hourNum === 12 ? "凌晨" : "上午")
-                : (hourNum === 12 ? "中午" : "下午");
-            return zhPeriod + " " + hourNum + ":" + minStr;
-        }
-        var mAmPm = trimmed.match(/^(\d{1,2}):(\d{2})\s*(AM|PM)$/i);
+        var mAmPm = trimmed.match(RE_AMPM);
         if (mAmPm) {
             var t12 = formatTime12h(mAmPm[1], mAmPm[2], mAmPm[3]);
-            if (t12) return lead + t12 + trail;
+            if (t12) return wrapWhitespace(original, trimmed, t12);
         }
-        var mSchedCombo = trimmed.match(/^(Daily|Every\s+day|Weekdays|Every\s+weekday|Weekly|Every\s+week|Monthly|Every\s+month|Hourly|Every\s+hour|每天|每日|每周|每月|每小时|每个工作日)(?:\s+(at|around|于|大约))?\s+(\d{1,2}):(\d{2})\s*(AM|PM)(?:\s+((?:GMT|UTC)[+-]?\d+))?$/i);
+        var mSchedCombo = trimmed.match(RE_SCHED_COMBO);
         if (mSchedCombo) {
-            var cadKey = mSchedCombo[1].toLowerCase().replace(/\s+/g, " ");
-            var cadZh = (cadKey === "daily" || cadKey === "every day" || cadKey === "每天" || cadKey === "每日") ? "每天"
-                : ((cadKey === "weekdays" || cadKey === "every weekday" || cadKey === "每个工作日") ? "每个工作日"
-                : ((cadKey === "weekly" || cadKey === "every week" || cadKey === "每周") ? "每周"
-                : ((cadKey === "monthly" || cadKey === "every month" || cadKey === "每月") ? "每月" : "每小时")));
-            var midWord = (mSchedCombo[2] && /^(around|大约)$/i.test(mSchedCombo[2])) ? "大约 " : "";
+            var cadKey = mSchedCombo[1].toLowerCase().replace(RE_SPACE_RUN, " ");
+            var cadZh = CADENCE_ZH_MAP[cadKey] || "每小时";
+            var midWord = (mSchedCombo[2] && RE_AROUND.test(mSchedCombo[2])) ? "大约 " : "";
             var t12Combo = formatTime12h(mSchedCombo[3], mSchedCombo[4], mSchedCombo[5]);
             if (t12Combo) {
                 var tzSuffix = mSchedCombo[6] ? (" " + mSchedCombo[6]) : "";
-                return lead + cadZh + " " + midWord + t12Combo + tzSuffix + trail;
+                return wrapWhitespace(original, trimmed, cadZh + " " + midWord + t12Combo + tzSuffix);
             }
         }
 
         // C16. 定时计划时间连接词与运行环境拼接 (如 "Flash · This computer", "Next run: ...")
-        var mAgentEnv = trimmed.match(/^(.+?)\s*([·•])\s*(This computer|This machine|Local|Cloud|Cloud sandbox)$/i);
+        var mAgentEnv = trimmed.match(RE_AGENT_ENV);
         if (mAgentEnv) {
-            var envRaw = mAgentEnv[3].toLowerCase();
-            var envZh = (envRaw === "this computer" || envRaw === "this machine") ? "这台电脑"
-                : (envRaw === "local" ? "本机" : (envRaw === "cloud" ? "云端" : "云端沙箱"));
-            return lead + mAgentEnv[1] + " " + mAgentEnv[2] + " " + envZh + trail;
+            return wrapWhitespace(original, trimmed, mAgentEnv[1] + " " + mAgentEnv[2] + " " + ENV_ZH_MAP[mAgentEnv[3].toLowerCase()]);
         }
-        var mNextRun = trimmed.match(/^(Next|Last)\s+run(?:\s*(?::|in))\s*(.+)$/i);
+        var mNextRun = trimmed.match(RE_NEXT_RUN);
         if (mNextRun) {
             var runDir = mNextRun[1].toLowerCase() === "next" ? "下次运行" : "上次运行";
-            var sepWord = /\bin\s*$/i.test(trimmed.slice(0, trimmed.indexOf(mNextRun[2]))) ? "将于 " : "：";
+            var sepWord = RE_NEXT_RUN_IN.test(trimmed.slice(0, trimmed.indexOf(mNextRun[2]))) ? "将于 " : "：";
             var tRest = formatDuration(mNextRun[2]) || mNextRun[2];
-            var tmRest = mNextRun[2].match(/^(\d{1,2}):(\d{2})\s*(AM|PM)$/i);
+            var tmRest = mNextRun[2].match(RE_AMPM);
             if (tmRest) {
                 tRest = formatTime12h(tmRest[1], tmRest[2], tmRest[3]) || tRest;
             }
-            return lead + runDir + sepWord + tRest + (sepWord === "将于 " ? " 后执行" : "") + trail;
+            return wrapWhitespace(original, trimmed, runDir + sepWord + tRest + (sepWord === "将于 " ? " 后执行" : ""));
         }
 
-        if ((trimmed === "at" || trimmed === "on") && contextNode && !isInsideProseFlow(contextNode)) {
+        if ((trimmed === "at" || trimmed === "on") && contextNode && !checkInProse()) {
             var schedParent = contextNode.nodeType === 3 ? contextNode.parentNode : contextNode;
             for (var sd = 0; sd < 2 && schedParent && schedParent !== document.body && schedParent !== document.documentElement; sd++) {
                 if (typeof schedParent.textContent === "string" && schedParent.textContent.length <= 160) {
-                    if (/(?:GMT|UTC|\d{1,2}:\d{2}|AM|PM|上午|下午|中午|凌晨|每天|每周|每月|每小时|工作日|Every)/i.test(schedParent.textContent)) {
-                        return lead + (trimmed === "at" ? "于" : "在") + trail;
+                    if (RE_SCHED_CONTEXT.test(schedParent.textContent)) {
+                        return wrapWhitespace(original, trimmed, trimmed === "at" ? "于" : "在");
                     }
                 }
                 schedParent = schedParent.parentNode;
@@ -580,103 +590,132 @@
         }
 
         // C17. 模型到期/下线提示与日期格式化
-        function formatEnglishDate(dateStr) {
-            var months = {
-                january: 1, jan: 1, february: 2, feb: 2, march: 3, mar: 3, april: 4, apr: 4,
-                may: 5, june: 6, jun: 6, july: 7, jul: 7, august: 8, aug: 8,
-                september: 9, sep: 9, sept: 9, october: 10, oct: 10, november: 11, nov: 11, december: 12, dec: 12
-            };
-            var dm = String(dateStr || "").trim().match(/^([A-Za-z]+)\.?\s+(\d{1,2})(?:,?\s+(\d{4}))?$/);
-            if (!dm) return dateStr;
-            var mon = months[dm[1].toLowerCase()];
-            if (!mon) return dateStr;
-            return (dm[3] ? (dm[3] + " 年 ") : "") + mon + " 月 " + parseInt(dm[2], 10) + " 日";
-        }
-        var mThirdPartyNotice = trimmed.match(/^(.+?)\s+is\s+now\s+available\s+on\s+paid\s+Pro\s+and\s+Ultra\s+plans\.\s+Third-party\s+model\s+access\s+will\s+no\s+longer\s+be\s+available\s+on\s+your\s+current\s+plan\s+starting\s+on\s+(.+?)\.?$/i);
+        var mThirdPartyNotice = trimmed.match(RE_THIRD_PARTY_NOTICE);
         if (mThirdPartyNotice) {
-            return lead + mThirdPartyNotice[1] + " 现已面向付费 Pro 和 Ultra 方案开放。自 " + formatEnglishDate(mThirdPartyNotice[2]) + "起，您当前的方案将不再提供第三方模型访问权限。" + trail;
+            return wrapWhitespace(
+                original, trimmed,
+                mThirdPartyNotice[1] + " 现已面向付费 Pro 和 Ultra 方案开放。自 " + formatEnglishDate(mThirdPartyNotice[2]) + "起，您当前的方案将不再提供第三方模型访问权限。"
+            );
         }
-        var mLeavingHydrogen = trimmed.match(/^Use\s+([A-Za-z0-9\s\.\-]+?)\s+for\s+better\s+quality\s+with\s+lower\s+quota\s+usage\.\s+Leaving\s+on\s+(.+?)\.?$/i);
+        var mLeavingHydrogen = trimmed.match(RE_LEAVING_HYDROGEN);
         if (mLeavingHydrogen) {
-            return lead + "推荐改用 " + mLeavingHydrogen[1] + "，以更低的配额消耗获得更高质量。本模型将于 " + formatEnglishDate(mLeavingHydrogen[2]) + "下线。" + trail;
+            return wrapWhitespace(
+                original, trimmed,
+                "推荐改用 " + mLeavingHydrogen[1] + "，以更低的配额消耗获得更高质量。本模型将于 " + formatEnglishDate(mLeavingHydrogen[2]) + "下线。"
+            );
         }
-        var mModelRemoved = trimmed.match(/^(.+?)\s+will\s+be\s+removed\s+from\s+Antigravity\s+on\s+(.+?)\.?$/i);
+        var mModelRemoved = trimmed.match(RE_MODEL_REMOVED);
         if (mModelRemoved) {
-            return lead + mModelRemoved[1] + " 将于 " + formatEnglishDate(mModelRemoved[2]) + "从 Antigravity 中移除。" + trail;
+            return wrapWhitespace(
+                original, trimmed,
+                mModelRemoved[1] + " 将于 " + formatEnglishDate(mModelRemoved[2]) + "从 Antigravity 中移除。"
+            );
         }
-
-        var exactMap = window.__ANTIGRAVITY_EXACT__ || EXACT;
-        var regexList = window.__ANTIGRAVITY_REGEX_RULES__ || REGEX_RULES;
 
         // 单英文单词闸门与正文流隔离检测
         var isSingleWord = (trimmed.indexOf(" ") === -1 && trimmed.indexOf("\t") === -1 && trimmed.indexOf("\n") === -1);
-        var isIsolatedStateWord = /^(Working\.\.\.|Analyzed|Thinking\.\.\.|Live|Active|Waiting|Killed|Retired|Done|Blocked|Stuck|Running|Paused|Moving|Connecting|Connected|Offline|Online)$/i.test(trimmed);
-
-        var inProse = contextNode !== null && isInsideProseFlow(contextNode);
-
-        // 策略1：若处于普通正文流中，绝不翻译任何纯单字（除非明确孤立状态词）
-        if (inProse && isSingleWord && !isIsolatedStateWord) {
-            return null;
-        }
+        var isIsolatedStateWord = isSingleWord && RE_ISOLATED_STATE_WORD.test(trimmed);
+        var blockSingleInProse = isSingleWord && !isIsolatedStateWord;
 
         // D. 精确查表
-        if (exactMap[trimmed] !== undefined) {
-            // 若为高歧义参数单字 (width, height, file, changes, open, close, default, run, new)，在正文流外仍须处于 UI 控制上下文
-            if (isSingleWord && !isIsolatedStateWord) {
-                var lowerWord = trimmed.toLowerCase();
-                if (HIGH_AMBIGUITY_SINGLE_WORDS[lowerWord]) {
-                    if (contextNode !== null && !isInUIControlContext(contextNode)) {
-                        return null;
-                    }
+        var exactHit = exactMap[trimmed];
+        if (exactHit !== undefined) {
+            if (blockSingleInProse) {
+                if (checkInProse()) return null;
+                // 高歧义参数单字 (width, height, file, changes, open, close, default, run, new)，在正文流外仍须处于 UI 控制上下文
+                if (HIGH_AMBIGUITY_SINGLE_WORDS[lowerTrimmed] && contextNode !== null && !checkInUIControl()) {
+                    return null;
                 }
             }
-            return lead + exactMap[trimmed] + trail;
+            return wrapWhitespace(original, trimmed, exactHit);
         }
 
         // D2. 空白折叠规范化查表 (针对长文案或换行)
-        var collapsed = trimmed.replace(/\s+/g, " ");
-        if (exactMap[collapsed] !== undefined) {
-            return lead + exactMap[collapsed] + trail;
+        var collapsed = trimmed.replace(RE_SPACE_RUN, " ");
+        if (collapsed !== trimmed && exactMap[collapsed] !== undefined) {
+            if (blockSingleInProse && checkInProse()) return null;
+            return wrapWhitespace(original, trimmed, exactMap[collapsed]);
         }
 
         // D3. 小写自愈查表 (仅在正文流外部且处于 UI 控制上下文或原生菜单放行)
-        if (!inProse && (contextNode === null || isInUIControlContext(contextNode))) {
-            var lowerKey = trimmed.toLowerCase();
-            if (exactMap[lowerKey] !== undefined) {
-                return lead + exactMap[lowerKey] + trail;
-            }
+        var lowerHit = exactMap[lowerTrimmed];
+        if (lowerHit === undefined) {
             var lowerCollapsed = collapsed.toLowerCase();
-            if (exactMap[lowerCollapsed] !== undefined) {
-                return lead + exactMap[lowerCollapsed] + trail;
+            if (lowerCollapsed !== lowerTrimmed) {
+                lowerHit = exactMap[lowerCollapsed];
             }
+        }
+        if (lowerHit !== undefined) {
+            if (blockSingleInProse && checkInProse()) return null;
+            if (!checkInProse() && (contextNode === null || checkInUIControl())) {
+                return wrapWhitespace(original, trimmed, lowerHit);
+            }
+        }
+
+        // 策略1：若处于普通正文流中，绝不翻译任何纯单字（除非明确孤立状态词）
+        if (blockSingleInProse && checkInProse()) {
+            return null;
         }
 
         // D4. 快捷键浮动操作按钮正则 (仅匹配单键或组合键如 Comment C / Quote Ctrl+L / Send Message Enter)
-        var mActKey = trimmed.match(/^(Comment|Quote|Copy|Edit|Send\s+Message)\s+([A-Z0-9]|Enter|Esc|Ctrl\+(?:Enter|[A-Za-z0-9])|Cmd\+(?:Enter|[A-Za-z0-9])|Alt\+(?:Enter|[A-Za-z0-9])|Shift\+(?:Enter|[A-Za-z0-9])|⌘Enter)$/i);
+        var mActKey = trimmed.match(RE_ACT_KEY);
         if (mActKey) {
-            var actKeyLower = mActKey[1].toLowerCase().replace(/\s+/g, " ");
-            var actZhKey = actKeyLower === "comment" ? "评论"
-                : (actKeyLower === "quote" ? "引用"
-                : (actKeyLower === "copy" ? "复制"
-                : (actKeyLower === "edit" ? "编辑" : "发送消息")));
-            return lead + actZhKey + " " + mActKey[2] + trail;
+            var actKeyLower = mActKey[1].toLowerCase().replace(RE_SPACE_RUN, " ");
+            return wrapWhitespace(original, trimmed, ACT_KEY_ZH_MAP[actKeyLower] + " " + mActKey[2]);
         }
 
         // E. 正则规则匹配 (长于 250 字符且不在 UI 控件内的长文直接跳过，保护 CPU)
-        if (trimmed.length > 250 && !isInUIControlContext(contextNode)) {
+        if (trimmed.length > 250 && !checkInUIControl()) {
             return null;
         }
         for (var i = 0; i < regexList.length; i++) {
-            if (regexList[i].re.test(trimmed)) {
-                var replaced = trimmed.replace(regexList[i].re, regexList[i].rep);
-                return lead + replaced + trail;
+            var rule = regexList[i];
+            if (rule.re.test(trimmed)) {
+                return wrapWhitespace(original, trimmed, trimmed.replace(rule.re, rule.rep));
             }
         }
 
         return null;
     }
 
-    // 7. Text Node & Attribute Translation with Dual-Tracking WeakMap Snapshot
+    // 7. Text Node & Attribute Translation with Unified Dual-Tracking WeakMap Snapshot
+    function resolveDualTrackedRecord(existingRec, currentVal, contextNode) {
+        var origVal = currentVal;
+        if (existingRec) {
+            // React 就地复用更新检查：当 DOM 文本既不是已翻译的中文，也不是初始英文时，更新为新英文
+            if (currentVal !== existingRec.lastZh && currentVal !== existingRec.orig) {
+                existingRec.orig = currentVal;
+                existingRec.lastZh = "";
+            }
+            origVal = existingRec.orig;
+        }
+
+        var translated = getTranslatedText(origVal, contextNode);
+        if (translated !== null) {
+            if (!existingRec) {
+                existingRec = { orig: origVal, lastZh: translated };
+            } else {
+                existingRec.lastZh = translated;
+            }
+            return {
+                rec: existingRec,
+                shouldWrite: currentVal !== translated,
+                nextVal: translated
+            };
+        }
+
+        if (existingRec && existingRec.lastZh && currentVal === existingRec.lastZh) {
+            // 热重载无损自愈：若新规则不再翻译该项，恢复无损原始英文
+            existingRec.lastZh = "";
+            return {
+                rec: existingRec,
+                shouldWrite: true,
+                nextVal: existingRec.orig
+            };
+        }
+        return null;
+    }
+
     function translateTextNode(textNode) {
         if (!textNode || textNode.nodeType !== 3) return;
         var currentVal = textNode.nodeValue;
@@ -686,27 +725,14 @@
 
         var origStore = window.__ANTIGRAVITY_ORIG_TEXT_STORE__;
         var rec = origStore.get(textNode);
-        if (!rec) {
-            rec = { orig: currentVal, lastZh: "" };
-            origStore.set(textNode, rec);
-        } else {
-            // React 就地复用更新检查：当 DOM 文本既不是已翻译的中文，也不是初始英文时，更新为新英文
-            if (currentVal !== rec.lastZh && currentVal !== rec.orig) {
-                rec.orig = currentVal;
-                rec.lastZh = "";
-            }
-        }
+        var res = resolveDualTrackedRecord(rec, currentVal, textNode);
+        if (!res) return;
 
-        var translated = getTranslatedText(rec.orig, textNode);
-        if (translated !== null) {
-            if (currentVal !== translated) {
-                textNode.nodeValue = translated;
-            }
-            rec.lastZh = translated;
-        } else if (rec.lastZh && currentVal === rec.lastZh) {
-            // 热重载无损自愈：若新规则不再翻译该项，恢复无损原始英文
-            textNode.nodeValue = rec.orig;
-            rec.lastZh = "";
+        if (!rec) {
+            origStore.set(textNode, res.rec);
+        }
+        if (res.shouldWrite) {
+            textNode.nodeValue = res.nextVal;
         }
     }
 
@@ -720,54 +746,46 @@
         "data-tooltip",
         "data-title"
     ];
+    var ATTR_SELECTOR = "[" + ATTRS_TO_TRANSLATE.join("], [") + "]";
 
-    function translateElementAttributes(el) {
+    function translateElementAttributes(el, skipExclusionCheck) {
         if (!el || el.nodeType !== 1 || typeof el.getAttribute !== "function") return;
         var tag = el.tagName;
         if (tag === "SCRIPT" || tag === "STYLE") return;
-        // 允许翻译 <input>/<textarea> 的 placeholder / aria-label / title 等属性，同时仍阻断代码编辑器/终端内的输入控件
-        if (tag === "INPUT" || tag === "TEXTAREA") {
-            if (el.parentNode && isInsideExcluded(el.parentNode)) return;
-        } else if (isInsideExcluded(el)) {
-            return;
+        if (!skipExclusionCheck) {
+            // 允许翻译 <input>/<textarea> 的 placeholder / aria-label / title 等属性，同时仍阻断代码编辑器/终端内的输入控件
+            if (tag === "INPUT" || tag === "TEXTAREA") {
+                if (el.parentNode && isInsideExcluded(el.parentNode)) return;
+            } else if (isInsideExcluded(el)) {
+                return;
+            }
         }
 
         var origAttrStore = window.__ANTIGRAVITY_ORIG_ATTR_STORE__;
         var elAttrStore = origAttrStore.get(el);
-        if (!elAttrStore) {
-            elAttrStore = {};
-            origAttrStore.set(el, elAttrStore);
-        }
-
         var hasAttrFn = typeof el.hasAttribute === "function";
+
         for (var a = 0; a < ATTRS_TO_TRANSLATE.length; a++) {
             var attr = ATTRS_TO_TRANSLATE[a];
             var hasThisAttr = hasAttrFn ? el.hasAttribute(attr) : (el.getAttribute(attr) !== null);
-            if (hasThisAttr) {
-                var currentAttrVal = el.getAttribute(attr);
-                if (!currentAttrVal || !currentAttrVal.trim()) continue;
+            if (!hasThisAttr) continue;
 
-                var attrRec = elAttrStore[attr];
-                if (!attrRec) {
-                    attrRec = { orig: currentAttrVal, lastZh: "" };
-                    elAttrStore[attr] = attrRec;
-                } else {
-                    if (currentAttrVal !== attrRec.lastZh && currentAttrVal !== attrRec.orig) {
-                        attrRec.orig = currentAttrVal;
-                        attrRec.lastZh = "";
-                    }
-                }
+            var currentAttrVal = el.getAttribute(attr);
+            if (!currentAttrVal || !currentAttrVal.trim()) continue;
 
-                var tAttr = getTranslatedText(attrRec.orig, el);
-                if (tAttr !== null) {
-                    if (currentAttrVal !== tAttr) {
-                        el.setAttribute(attr, tAttr);
-                    }
-                    attrRec.lastZh = tAttr;
-                } else if (attrRec.lastZh && currentAttrVal === attrRec.lastZh) {
-                    el.setAttribute(attr, attrRec.orig);
-                    attrRec.lastZh = "";
-                }
+            var attrRec = elAttrStore ? elAttrStore[attr] : undefined;
+            var res = resolveDualTrackedRecord(attrRec, currentAttrVal, el);
+            if (!res) continue;
+
+            if (!elAttrStore) {
+                elAttrStore = {};
+                origAttrStore.set(el, elAttrStore);
+            }
+            if (!attrRec) {
+                elAttrStore[attr] = res.rec;
+            }
+            if (res.shouldWrite) {
+                el.setAttribute(attr, res.nextVal);
             }
         }
     }
@@ -786,18 +804,18 @@
             }
             if (isInsideExcluded(root)) return;
 
-            translateElementAttributes(root);
+            translateElementAttributes(root, true);
 
-            var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
-            var node;
-            while ((node = walker.nextNode())) {
-                translateTextNode(node);
+            if (root.firstChild !== null) {
+                var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+                var node;
+                while ((node = walker.nextNode())) {
+                    translateTextNode(node);
+                }
             }
 
-            if (typeof root.querySelectorAll === "function") {
-                var elementsWithAttrs = root.querySelectorAll(
-                    "[placeholder], [data-placeholder], [title], [aria-label], [aria-description], [data-tooltip-content], [data-tooltip], [data-title]"
-                );
+            if (root.childElementCount !== 0 && typeof root.querySelectorAll === "function") {
+                var elementsWithAttrs = root.querySelectorAll(ATTR_SELECTOR);
                 for (var i = 0; i < elementsWithAttrs.length; i++) {
                     translateElementAttributes(elementsWithAttrs[i]);
                 }
@@ -806,15 +824,15 @@
     }
 
     // 8. Zero-Flash High-FPS Overlay, Tooltip & Select-Trigger Synchronization
-    var POPUP_SELECTOR = '[data-radix-popper-content-wrapper], [data-floating-ui-portal], [data-floating-ui-portal] > div, [data-testid="context-menu-popup"], [role="tooltip"], .monaco-hover, button[aria-haspopup], [role="combobox"], [data-slot="select-trigger"]';
-    var POPUP_ROOT_SELECTOR = '[data-radix-popper-content-wrapper], [data-floating-ui-portal], [data-testid="context-menu-popup"], [role="tooltip"], .monaco-hover, button[aria-haspopup], [role="combobox"], [data-slot="select-trigger"]';
+    var POPUP_SELECTOR = '[data-radix-popper-content-wrapper], [data-floating-ui-portal], [data-testid="context-menu-popup"], [role="tooltip"], .monaco-hover, button[aria-haspopup], [role="combobox"], [data-slot="select-trigger"]';
+    var HOVER_CONTROL_SELECTOR = 'button, [role="button"], [role="tooltip"], [role="menuitem"], [data-state], [aria-describedby], [data-tooltip], [data-tooltip-content], [data-title], [title]';
     var observedPopupSet = typeof WeakSet === "function" ? new WeakSet() : null;
     var isPopupTranslating = false;
     var popupObserver = null;
 
     if (typeof MutationObserver === "function") {
         popupObserver = new MutationObserver(function (mutations) {
-            if (isPopupTranslating) return;
+            if (isPopupTranslating || isCleanedUp) return;
             isPopupTranslating = true;
             try {
                 for (var i = 0; i < mutations.length; i++) {
@@ -861,11 +879,11 @@
 
     function attachPopupObservers(root) {
         if (!popupObserver || !root || root.nodeType !== 1) return;
-        if (typeof root.matches === "function" && root.matches(POPUP_ROOT_SELECTOR)) {
+        if (typeof root.matches === "function" && root.matches(POPUP_SELECTOR)) {
             observePopupContainer(root);
         }
         if (typeof root.querySelectorAll === "function" && (root.childElementCount > 0 || root === document.body)) {
-            var nested = root.querySelectorAll(POPUP_ROOT_SELECTOR);
+            var nested = root.querySelectorAll(POPUP_SELECTOR);
             for (var i = 0; i < nested.length; i++) {
                 observePopupContainer(nested[i]);
             }
@@ -876,11 +894,16 @@
     var overlayRafId = null;
     var overlayTrailingTimer = null;
 
-    function syncActiveOverlays() {
+    function syncActiveOverlays(alreadyTranslatedRoot) {
+        if (isCleanedUp) return;
         var popups = document.querySelectorAll(POPUP_SELECTOR);
+        var hasContains = alreadyTranslatedRoot && typeof alreadyTranslatedRoot.contains === "function";
         for (var i = 0; i < popups.length; i++) {
-            observePopupContainer(popups[i]);
-            translateSubtree(popups[i]);
+            var p = popups[i];
+            observePopupContainer(p);
+            if (!alreadyTranslatedRoot || (p !== alreadyTranslatedRoot && (!hasContains || !alreadyTranslatedRoot.contains(p)))) {
+                translateSubtree(p);
+            }
         }
         if (popupObserver && typeof popupObserver.takeRecords === "function") {
             popupObserver.takeRecords();
@@ -888,6 +911,7 @@
     }
 
     function scheduleActiveOverlays(immediate) {
+        if (isCleanedUp) return;
         if (immediate && !overlayMicrotaskQueued && typeof Promise === "function") {
             overlayMicrotaskQueued = true;
             Promise.resolve().then(function () {
@@ -916,12 +940,13 @@
 
     // 9. Initial Full Page Translation & Lifecycle Hooks
     function translateWholePage() {
+        if (isCleanedUp) return;
         var target = document.body || document.documentElement;
         if (target) {
             translateSubtree(target);
             attachPopupObservers(target);
         }
-        syncActiveOverlays();
+        syncActiveOverlays(target);
     }
     window.__antigravity_translateWholePage = translateWholePage;
 
@@ -935,34 +960,29 @@
         });
     }
 
+    function scheduleTrackedTimeout(fn, delay) {
+        var tid = setTimeout(fn, delay);
+        activeCleanups.push(function () { clearTimeout(tid); });
+    }
+
     if (document.readyState === "loading") {
         addTrackedListener(document, "DOMContentLoaded", translateWholePage);
     }
     addTrackedListener(window, "load", translateWholePage);
-    addTrackedListener(window, "popstate", function () {
-        var tid = setTimeout(translateWholePage, 50);
-        activeCleanups.push(function () { clearTimeout(tid); });
-    });
-    addTrackedListener(window, "hashchange", function () {
-        var tid = setTimeout(translateWholePage, 50);
-        activeCleanups.push(function () { clearTimeout(tid); });
-    });
+    addTrackedListener(window, "popstate", function () { scheduleTrackedTimeout(translateWholePage, 50); });
+    addTrackedListener(window, "hashchange", function () { scheduleTrackedTimeout(translateWholePage, 50); });
 
     // Progressive lightweight scans for React initial async rendering
     var scanDelays = [80, 400];
     for (var k = 0; k < scanDelays.length; k++) {
-        (function (delay) {
-            var tid = setTimeout(translateWholePage, delay);
-            activeCleanups.push(function () {
-                clearTimeout(tid);
-            });
-        })(scanDelays[k]);
+        scheduleTrackedTimeout(translateWholePage, scanDelays[k]);
     }
 
     // 交互触发零延迟同帧同步 (消灭悬停切换时的英文闪现)
-    addTrackedListener(document, "click", function () { scheduleActiveOverlays(true); }, true);
-    addTrackedListener(document, "contextmenu", function () { scheduleActiveOverlays(true); }, true);
-    addTrackedListener(document, "focusin", function () { scheduleActiveOverlays(true); }, true);
+    function triggerOverlaySync() { scheduleActiveOverlays(true); }
+    addTrackedListener(document, "click", triggerOverlaySync, true);
+    addTrackedListener(document, "contextmenu", triggerOverlaySync, true);
+    addTrackedListener(document, "focusin", triggerOverlaySync, true);
     addTrackedListener(document, "keydown", function (e) {
         if (e.key === "Enter" || e.key === "Escape" || e.key === "ArrowDown" || e.key === "ArrowUp") {
             scheduleActiveOverlays(true);
@@ -973,7 +993,7 @@
     function handleControlHover(e) {
         var t = e.target;
         if (!t || typeof t.closest !== "function") return;
-        var ctrl = t.closest('button, [role="button"], [role="tooltip"], [role="menuitem"], [data-state], [aria-describedby], [data-tooltip], [data-tooltip-content], [data-title], [title]');
+        var ctrl = t.closest(HOVER_CONTROL_SELECTOR);
         if (!ctrl) {
             lastHoverControl = null;
             return;
@@ -992,42 +1012,52 @@
     var SELECT_TRIGGER_SELECTOR = 'button[aria-haspopup], [role="combobox"], [data-slot="select-trigger"], select';
     var pendingSelectNodes = [];
     var selectSyncScheduled = false;
+    var selectSyncTimerId = null;
+    var selectSyncUsesRaf = false;
+
     function flushPendingSelectNodes() {
         selectSyncScheduled = false;
-        if (pendingSelectNodes.length === 0) return;
+        selectSyncTimerId = null;
+        if (isCleanedUp || pendingSelectNodes.length === 0) {
+            pendingSelectNodes = [];
+            return;
+        }
         var batch = pendingSelectNodes;
         pendingSelectNodes = [];
         for (var i = 0; i < batch.length; i++) {
             translateSubtree(batch[i]);
         }
     }
+
     function queueDelayedSelectSync(el) {
         if (!el || el.nodeType !== 1 || isInsideExcluded(el)) return;
         var found = false;
         if (typeof el.matches === "function" && el.matches(SELECT_TRIGGER_SELECTOR)) {
-            pendingSelectNodes.push(el);
+            if (pendingSelectNodes.indexOf(el) === -1) pendingSelectNodes.push(el);
             found = true;
         }
         if (typeof el.querySelectorAll === "function" && el.childElementCount > 0) {
             var triggers = el.querySelectorAll(SELECT_TRIGGER_SELECTOR);
             for (var i = 0; i < triggers.length; i++) {
-                pendingSelectNodes.push(triggers[i]);
+                if (pendingSelectNodes.indexOf(triggers[i]) === -1) pendingSelectNodes.push(triggers[i]);
                 found = true;
             }
         }
         if (found && !selectSyncScheduled) {
             selectSyncScheduled = true;
             if (typeof requestAnimationFrame === "function") {
-                requestAnimationFrame(flushPendingSelectNodes);
+                selectSyncUsesRaf = true;
+                selectSyncTimerId = requestAnimationFrame(flushPendingSelectNodes);
             } else {
-                setTimeout(flushPendingSelectNodes, 16);
+                selectSyncUsesRaf = false;
+                selectSyncTimerId = setTimeout(flushPendingSelectNodes, 16);
             }
         }
     }
 
     var isTranslating = false;
-    var observer = new MutationObserver(function (mutations) {
-        if (isTranslating) return;
+    var observer = typeof MutationObserver === "function" ? new MutationObserver(function (mutations) {
+        if (isTranslating || isCleanedUp) return;
         isTranslating = true;
         try {
             for (var i = 0; i < mutations.length; i++) {
@@ -1048,10 +1078,10 @@
         } finally {
             isTranslating = false;
         }
-    });
+    }) : null;
 
     var rootToObserve = document.documentElement || document.body;
-    if (rootToObserve) {
+    if (observer && rootToObserve) {
         observer.observe(rootToObserve, {
             childList: true,
             subtree: true
@@ -1063,6 +1093,7 @@
 
     // 11. Global Self-Teardown Handler for Hot Script Reloading
     window.__antigravity_cleanup_i18n = function () {
+        isCleanedUp = true;
         if (observer) {
             try { observer.disconnect(); } catch (e) {}
         }
@@ -1077,6 +1108,18 @@
             try { clearTimeout(overlayTrailingTimer); } catch (e) {}
             overlayTrailingTimer = null;
         }
+        if (selectSyncTimerId) {
+            try {
+                if (selectSyncUsesRaf && typeof cancelAnimationFrame === "function") {
+                    cancelAnimationFrame(selectSyncTimerId);
+                } else {
+                    clearTimeout(selectSyncTimerId);
+                }
+            } catch (e) {}
+            selectSyncTimerId = null;
+            selectSyncScheduled = false;
+        }
+        pendingSelectNodes = [];
         lastHoverControl = null;
         for (var c = 0; c < activeCleanups.length; c++) {
             try { activeCleanups[c](); } catch (e) {}
@@ -1089,26 +1132,7 @@
     window.__antigravity_reload_i18n = function (newData) {
         if (!newData || typeof newData !== "object") return;
         try {
-            var newExact = newData.exact || {};
-            var newReverse = newData.reverse_map || {};
-            var newRules = [];
-            if (Array.isArray(newData.regex_rules)) {
-                for (var i = 0; i < newData.regex_rules.length; i++) {
-                    try {
-                        newRules.push({
-                            re: new RegExp(newData.regex_rules[i].pattern),
-                            rep: newData.regex_rules[i].replacement
-                        });
-                    } catch (e) {}
-                }
-            }
-            var newExemptions = newData.exemptions || [];
-
-            window.__ANTIGRAVITY_EXACT__ = newExact;
-            window.__ANTIGRAVITY_REVERSE_MAP__ = newReverse;
-            window.__ANTIGRAVITY_REGEX_RULES__ = newRules;
-            window.__ANTIGRAVITY_EXEMPTIONS__ = newExemptions;
-
+            applyI18nData(newData);
             // 基于 WeakMap 中的原版英文快照进行 100% 无损重新评估与翻译
             translateWholePage();
             console.log("[Antigravity i18n Hot-Reload] Successfully reloaded dictionary and updated UI.");
@@ -1119,7 +1143,6 @@
 
     // 暴露核心方法
     window.__antigravity_getTranslatedText = getTranslatedText;
-    window.__antigravity_translateWholePage = translateWholePage;
 
     console.log("[Antigravity i18n] Localization runner v4.0 (Zero-Distortion High-FPS Architecture) initialized.");
 })();

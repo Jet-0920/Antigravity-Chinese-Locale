@@ -230,7 +230,6 @@
     "Refresh quota and credits data": "刷新配额与积分数据",
     "Manage your model quota and credits.": "查看与管理您的模型调用额度及 AI 积分。",
     "Plan": "当前计划",
-    "Your Plan: ": "当前方案：",
     "You can upgrade to a Google AI Ultra plan to receive higher rate limits.": "您可以升级到 Google AI Ultra 计划以获得更高并发与速率限制。",
     "Upgrade": "升级计划",
     "Model Credits": "模型积分",
@@ -246,7 +245,6 @@
     "Mcp Tools": "MCP 工具",
     "Copy path": "复制路径",
     "Global": "全局",
-    "Plugin: ": "插件：",
     "Browser Settings": "浏览器设置",
     "Browser settings have moved": "浏览器设置已迁移",
     "Browser settings have moved to the Browser section of General settings.": "浏览器设置已整合至常规设置中的“浏览器”分类下。",
@@ -557,7 +555,6 @@
     "Automatically decide if commands run.": "自动决定是否放行命令。",
     "Turbo": "完全放行",
     "Run all commands without restrictions.": "无限制运行所有命令。",
-    "Usage": "用量",
     "Weekly limit": "每周额度",
     "Daily limit": "日配额",
     "5h limit": "5 小时额度",
@@ -881,8 +878,6 @@
     "📚 Official Android Knowledge Base": "📚 官方 Android 权威知识库",
     "Search authoritative, up-to-date Android developer documentation directly from the CLI via android docs search \"<query>\" .": "直接通过命令行使用 android docs search \"<query>\" 检索最新、权威的 Android 开发者官方文档。",
     "Search authoritative, up-to-date Android developer documentation directly from the CLI via android docs search \"<query>\".": "直接通过命令行使用 android docs search \"<query>\" 检索最新、权威的 Android 开发者官方文档。",
-    "Fetch full articles and migration guides using android docs fetch kb://... .": "使用 android docs fetch kb://... 获取完整技术文章与迁移指南。",
-    "Fetch full articles and migration guides using android docs fetch kb://....": "使用 android docs fetch kb://... 获取完整技术文章与迁移指南。",
     "Device Hub & Compose Preview Panes": "设备中心与 Compose 实时预览窗格",
     "🖥️ Device Hub & Compose Preview Panes": "🖥️ 设备中心与 Compose 实时预览窗格",
     "Installation & Setup": "安装与配置指南",
@@ -945,7 +940,6 @@
     "Test complete user flows with natural language defined journey specs, combining android layout and visual verification.": "通过自然语言定义的旅程测试用例测试完整端到端用户流，结合 android layout 与视觉验证。",
     "Produce structured Markdown reports documenting pass/fail status, ADB actions, and verification screenshots.": "自动生成结构化 Markdown 测试报告，详细记录通过/失败状态、ADB 交互指令以及验证截图。",
     "Search official, up-to-date Android developer documentation directly from the command line using android docs search \"<query>\".": "直接通过命令行使用 android docs search \"<query>\" 检索最新、权威的 Android 开发者官方文档。",
-    "Fetch complete documentation articles and migration guides using android docs fetch kb://....": "使用 android docs fetch kb://... 获取完整技术文章与迁移指南。",
     "Android Device Hub: List, start, stop, create, and delete Android Virtual Devices, mirror and interact directly with adb-connected emulators and physical devices in the side pane.": "Android 设备中心 (Device Hub)：在侧边栏面板中列出、启动、停止、创建和删除 Android 虚拟设备，并实时镜像与直接操控连接到 adb 的模拟器及真实物理设备。",
     "Android Compose Preview: Render Jetpack Compose @Preview functions directly and review them in the side pane with android preview.": "Android Compose 预览：通过 android preview 直接渲染 Jetpack Compose @Preview 预览函数，并在侧边栏面板中实时审阅 UI 渲染效果。",
     "Both panes are powered by the Android CLI (android sidecar run <name>) and will automatically download when first used.": "两个面板均由 Android CLI (android sidecar run <name>) 驱动，在首次使用时会自动下载对应实现。",
@@ -1599,17 +1593,12 @@
     "If you want to customize an existing extension or create a new extension of your own, you should": "如果您希望自定义现有扩展或创建自己的新扩展，您",
     "If you want to customize an existing extension or create a new extension of your own, you should not modify the files inside the Science Plugin installation directory, as your changes will be overwritten whenever the Science Plugin is updated. Instead, place your custom or modified extensions elsewhere, e.g. skills can be placed in your": "如果您希望自定义现有扩展或创建自己的新扩展，切勿直接修改科学插件安装目录内的文件，因为插件更新时所有修改都将被覆盖。建议将自定义或修改后的扩展存放在外部独立目录，例如技能可放置在您的个人技能目录中。",
     "is the official command-line interface that standardizes core Android development competencies for agent-first workflows. It gives coding agents and developers an entry point to the official tools, skills, and documentation needed to build for Android efficiently.": "是官方命令行工具，为智能体优先的工作流规范化了核心 Android 开发能力。它为编程智能体与开发者提供了高效构建 Android 应用所需的官方工具、技能和文档的统一入口。",
-    " is the official command-line interface that standardizes core Android development competencies for agent-first workflows. It gives coding agents and developers an entry point to the official tools, skills, and documentation needed to build for Android efficiently.": "是官方命令行工具，为智能体优先的工作流规范化了核心 Android 开发能力。它为编程智能体与开发者提供了高效构建 Android 应用所需的官方工具、技能和文档的统一入口。",
     "🛠 Project Scaffolding": "🛠 项目脚手架",
     "Initialize modern Android projects from official templates using": "使用以下命令从官方模板初始化现代 Android 项目：",
-    "Initialize modern Android projects from official templates using ": "使用以下命令从官方模板初始化现代 Android 项目：",
     "Print environment information including SDK location, connected devices, and configuration variables using": "使用以下命令打印环境信息，包括 SDK 路径、已连接设备和配置变量：",
-    "Print environment information including SDK location, connected devices, and configuration variables using ": "使用以下命令打印环境信息，包括 SDK 路径、已连接设备和配置变量：",
     "(use specific fields to narrow the output).": "（可指定具体字段以缩小输出范围）。",
     "Inspect, create, and launch Android Virtual Devices (AVDs) directly from the terminal with": "直接在终端中使用以下命令检查、创建并启动 Android 虚拟设备 (AVD)：",
-    "Inspect, create, and launch Android Virtual Devices (AVDs) directly from the terminal with ": "直接在终端中使用以下命令检查、创建并启动 Android 虚拟设备 (AVD)：",
     "Deploy and launch applications with fast delta installs using": "使用以下命令通过快速增量安装部署并启动应用程序：",
-    "Deploy and launch applications with fast delta installs using ": "使用以下命令通过快速增量安装部署并启动应用程序：",
     "3s timer": "3 秒定时器",
     "1s timer": "1 秒定时器",
     "2s timer": "2 秒定时器",
@@ -1624,9 +1613,7 @@
     "PPT Study Assistant Setup": "PPT 学习助手配置",
     "Claude Model Sunset Farewell": "Claude 模型下线致别",
     "API Location Restriction Error": "API 区域限制错误",
-    "now": "刚刚",
     "just now": "刚刚",
-    "yesterday": "昨天",
     "today": "今天",
     "Voice": "音色",
     "The voice used in Voice mode. Powered by Gemini Live.": "语音模式所使用的音色。由 Gemini Live 提供支持。",
@@ -1830,10 +1817,6 @@
     "Side Question Panel": "侧边对话面板",
     "Open in side question": "在侧边对话中打开",
     "Open in Side Question": "在侧边对话中打开",
-    "Your Plan: Google AI Pro": "当前方案：Google AI Pro",
-    "Your Plan: Google AI Ultra": "当前方案：Google AI Ultra",
-    "Your Plan: Google AI Basic": "当前计划：Google AI Basic",
-    "Your Plan: Free": "当前方案：免费版",
     "Your Plan": "当前方案",
     "Your plan": "当前方案",
     "Current Plan": "当前计划",
@@ -2009,9 +1992,6 @@
     "Conversations outside of projects": "项目外部独立会话",
     "Outside of Projects": "项目外部",
     "side question": "侧边对话",
-    "Your Plan: Pro": "当前方案：Pro 专业版",
-    "Your plan: Google AI Pro": "当前方案：Google AI Pro",
-    "Your plan: Google AI Ultra": "当前方案：Google AI Ultra",
     "File Explorer": "文件资源管理器",
     "Alternate shortcut": "备用快捷键",
     "Alternate shortcut to submit prompt": "提交提示词的备用快捷键",
@@ -2420,8 +2400,6 @@
     "Read, edit, and export Google Slides presentations. Convert project notes into polished pitch decks, add speaker notes, and export to PDF.": "读取、编辑和导出 Google 幻灯片演示文稿。将项目笔记转化为精美的演讲方案、添加演讲者备注并导出为 PDF。",
     "**Android CLI** is the official command-line interface that standardizes core Android development competencies for agent-first workflows. It gives coding agents and developers an entry point to the official tools, skills, and documentation needed to build for Android efficiently.": "**Android CLI** 是专为智能体优先工作流标准化 Android 核心开发能力的官方命令行界面。它为编码智能体与开发者提供了高效构建 Android 应用所需的官方工具、技能和文档入口。",
     "If the `android` tool is not already in your `PATH`, install it using the platform-specific installer:": "若系统 `PATH` 中尚未包含 `android` 工具，请使用对应平台的安装程序进行安装：",
-    "For more documentation, visit [developer.android.com/tools/agents/android-cli](https://developer.android.com/tools/agents/android-cli).": "更多详细文档，请访问 [developer.android.com/tools/agents/android-cli](https://developer.android.com/tools/agents/android-cli)。",
-    "Equip your agent with current SDK patterns, CLI workflows, model identifiers, and live documentation lookup for building with the [Gemini API](https://aistudio.google.com/docs).": "为您的智能体配备最新的 SDK 开发模式、CLI 工作流、模型标识符以及用于 [Gemini API](https://aistudio.google.com/docs) 开发的实时文档检索能力。",
     "This plugin provides a specialized suite of skills for data engineers and database practitioners working on Google Cloud. It acts as an expert assistant, allowing you to use natural language prompts in your preferred coding agent to architect complex data pipelines, transform data with dbt, write Spark and BigQuery SQL notebooks, and orchestrate end-to-end workflows across GCP's data ecosystem.": "本插件为在 Google Cloud 上工作的数据工程师和数据库从业者提供专业技能套件。它充当专家级助手，允许您在偏好的编码智能体中使用自然语言提示，设计复杂的数据流水线、使用 dbt 进行数据转换、编写 Spark 与 BigQuery SQL Notebook，并在整个 GCP 数据生态中编排端到端工作流。",
     "Search and retrieve official documentation across Google Cloud, Gemini, Android, Firebase, Flutter, and Web. Requires Google Cloud credentials (ADC) or an API key.": "在 Google Cloud、Gemini、Android、Firebase、Flutter 和 Web 之间搜索并检索官方权威文档。需要 Google Cloud 凭据 (ADC) 或 API 密钥。",
     "Read, create, edit, and manage Google Docs. Use when the user shares a docs.google.com URL, asks to summarize or extract content from a doc, wants a doc drafted, edited, formatted, or commented on, wants tables, images, or smart chips inserted, wants markdown imported or synchronized with a doc, or wants a doc exported. Requires a known document ID — to find documents, use the gdrive skill from the Google Drive plugin; if it isn't installed, ask the user for the doc link. Don't use for Google Sheets, Slides, or Drive file management.": "读取、创建、编辑和管理 Google 文档。当用户分享 docs.google.com 链接、请求总结或提取文档内容、起草、编辑、排版或批注文档、插入表格、图片或智能条目（Smart Chips）、导入 Markdown 或与文档同步，以及导出文档时使用。需要已知文档 ID——如需查找文档，请使用 Google Drive 插件的 gdrive 技能；若未安装，请向用户索取文档链接。请勿用于 Google 表格、幻灯片或云端硬盘文件管理。",
@@ -2766,9 +2744,6 @@
     "Open in Side Panel": "在侧边面板中打开",
     "% left": "% 剩余",
     "%left": "% 剩余",
-    "61% left": "61% 剩余",
-    "94% left": "94% 剩余",
-    "100% left": "100% 剩余",
     "Side question:": "侧边对话：",
     "Create a Side Question": "创建侧边对话",
     "Ask a side question without interrupting the main conversation.": "在不打断主会话的前提下发起侧边对话。",
@@ -2925,7 +2900,6 @@
     "This cannot be undone": "此操作无法撤销",
     "Failed to delete conversation": "删除会话失败",
     "Failed to delete side question": "删除侧边对话失败",
-    "View archived in the sidebar (![filter](icon://filter_list) menu).": "可在侧边栏查看已归档内容（筛选菜单）。",
     "View archived in the sidebar (Display options menu).": "可在侧边栏查看已归档内容（显示选项菜单）。",
     "View archived in the sidebar": "在侧边栏查看已归档内容",
     "archived in the sidebar ( ⌥ menu).": "侧边栏中的已归档项 ( ⌥ 菜单)。",
@@ -2977,16 +2951,6 @@
     "Agent idle": "智能体待命",
     "Agent stopped": "智能体已停止",
     "AGENT_PAUSED: the user took over this agent": "智能体已暂停：用户已接管该智能体",
-    "USER_TAKEOVER": "用户接管",
-    "APP_NEEDS_PERMISSION": "应用需要授权",
-    "APP_NOT_ALLOWED": "应用不允许被控制",
-    "APP_NOT_FOUND": "未找到该应用程序",
-    "URL_NEEDS_PERMISSION": "访问该 URL 需要授权",
-    "URL_POLICY_BLOCKED": "受策略限制禁止访问该 URL",
-    "KEY_DENIED": "按键模拟被拒绝",
-    "SYSTEM_HOTKEY_DENIED": "系统热键被禁止模拟",
-    "SECURE_FIELD_REFUSED": "安全输入框 (密码域) 禁止自动化录入",
-    "SCREEN_LOCKED": "屏幕已锁定",
     "Accept updated host keys?": "是否接受已更新的主机密钥？",
     "Accept updated hostkeys?": "是否接受已更新的主机密钥？",
     "Touch your security key": "请轻触您的硬件安全密钥",
@@ -3033,7 +2997,6 @@
     "Undo restores your entire workspace to its state at this point.": "撤回操作将使整个工作区恢复到此状态。",
     "Undo restores your entire workspace to its state at this point": "撤回操作将使整个工作区恢复到此状态。",
     "There was an error determining the code changes that this undo action will make:": "计算本次撤回操作的代码更改时出错：",
-    "There was an error determining the code changes that this undo action will make: ": "计算本次撤回操作的代码更改时出错：",
     "undo": "撤销",
     "Delete Conversation?": "删除会话？",
     "Delete conversation?": "删除会话？",
@@ -3057,7 +3020,6 @@
     "• Watching for a swarm": "• 等待智能体集群启动",
     "Swarms started in this conversation appear here automatically, with their board, members and @mention graph. Start one with /swarm .": "在当前会话中启动的智能体集群将自动显示在此处，包含协作看板、成员列表以及 @提及拓扑图。可以通过 /swarm 发起协作。",
     "Swarms started in this conversation appear here automatically, with their board, members and @mention graph. Start one with /swarm.": "在当前会话中启动的智能体集群将自动显示在此处，包含协作看板、成员列表以及 @提及拓扑图。可以通过 /swarm 发起协作。",
-    "Swarms started in this conversation appear here automatically, with their board, members and @mention graph. Start one with ": "在当前会话中启动的智能体集群将自动显示在此处，包含协作看板、成员列表以及 @提及拓扑图。可以通过 ",
     "Open this pane from a conversation to see its swarm. Swarms started there appear here automatically; start one with /swarm.": "从正在进行智能体协作的会话中打开此面板以查看其集群动态。在此处发起集群请使用 /swarm。",
     "Start one with /swarm .": "可以通过 /swarm 发起协作。",
     "Start one with /swarm.": "可以通过 /swarm 发起协作。",
@@ -3874,10 +3836,6 @@
     "Voice Speed": "语速",
     "Speed": "速度",
     "speed": "速度",
-    "Mute mic": "静音麦克风",
-    "mute mic": "静音麦克风",
-    "Unmute mic": "取消麦克风静音",
-    "unmute mic": "取消麦克风静音",
     "Mute Antigravity": "静音 Antigravity",
     "mute antigravity": "静音 Antigravity",
     "Unmute Antigravity": "取消静音 Antigravity",
@@ -3886,10 +3844,6 @@
     "mute jetski": "静音 Jetski",
     "Unmute Jetski": "取消静音 Jetski",
     "unmute jetski": "取消静音 Jetski",
-    "Started voice chat": "已开启语音对话",
-    "started voice chat": "已开启语音对话",
-    "Stopped voice chat": "已结束语音对话",
-    "stopped voice chat": "已结束语音对话",
     "copy image": "复制图片",
     "Save Image": "保存图片",
     "save image": "保存图片",
@@ -3905,43 +3859,15 @@
     "image.jpg": "图片.jpg",
     "image.jpeg": "图片.jpeg",
     "image.webp": "图片.webp",
-    "Voice speed, 1x": "语速：1x",
-    "Voice Speed, 1x": "语速：1x",
-    "Voice speed, 1.5x": "语速：1.5x",
-    "Voice Speed, 1.5x": "语速：1.5x",
-    "Voice speed, 2x": "语速：2x",
-    "Voice Speed, 2x": "语速：2x",
-    "Voice speed, 0.75x": "语速：0.75x",
-    "Voice Speed, 0.75x": "语速：0.75x",
-    "Mute mic (Alt+M)": "静音麦克风 (Alt+M)",
-    "Unmute mic (Alt+M)": "取消麦克风静音 (Alt+M)",
     "Mute Antigravity (Alt+Shift+M)": "静音 Antigravity (Alt+Shift+M)",
     "Unmute Antigravity (Alt+Shift+M)": "取消静音 Antigravity (Alt+Shift+M)",
     "Mute Jetski (Alt+Shift+M)": "静音 Jetski (Alt+Shift+M)",
     "Unmute Jetski (Alt+Shift+M)": "取消静音 Jetski (Alt+Shift+M)",
     "Permission preset": "权限预设",
     "permission preset": "权限预设",
-    "2h ago": "2 小时前",
-    "1h ago": "1 小时前",
-    "3h ago": "3 小时前",
-    "4h ago": "4 小时前",
-    "5h ago": "5 小时前",
-    "✕ End": "✕ 结束",
-    "× End": "× 结束",
-    "x End": "x 结束",
-    "✕End": "✕结束",
-    "Voice speed, 0.5x": "语速：0.5x",
-    "Voice speed, 1.25x": "语速：1.25x",
-    "Voice speed, 1.75x": "语速：1.75x",
-    "Voice Speed, 0.5x": "语速：0.5x",
-    "Voice Speed, 1.25x": "语速：1.25x",
-    "Voice Speed, 1.75x": "语速：1.75x",
     "Voice / Speed": "音色 / 语速",
     "Voice/Speed": "音色/语速",
     "Voice & Speed": "音色与语速",
-    "Mute Mic": "静音麦克风",
-    "Unmute Mic": "取消麦克风静音",
-    "Ended voice chat": "已结束语音对话",
     "Expand Diffs": "展开差异",
     "Expand diffs": "展开差异",
     "Collapse Diffs": "折叠差异",
@@ -4264,16 +4190,6 @@
     "thinking mode": "思考模式",
     "Thinking intensity": "思考强度",
     "thinking intensity": "思考强度",
-    "Model cannot be changed while the agent is running": "智能体运行过程中无法更改模型",
-    "model cannot be changed while the agent is running": "智能体运行过程中无法更改模型",
-    "Model cannot be changed while the agent is running.": "智能体运行过程中无法更改模型",
-    "Model cannot be changed while agent is running": "智能体运行过程中无法更改模型",
-    "model cannot be changed while agent is running": "智能体运行过程中无法更改模型",
-    "Permissions cannot be changed while the agent is running": "智能体运行过程中无法更改权限设置",
-    "permissions cannot be changed while the agent is running": "智能体运行过程中无法更改权限设置",
-    "Permissions cannot be changed while the agent is running.": "智能体运行过程中无法更改权限设置",
-    "Permissions cannot be changed while agent is running": "智能体运行过程中无法更改权限设置",
-    "permissions cannot be changed while agent is running": "智能体运行过程中无法更改权限设置",
     "Artifact": "工件",
     "artifacts": "工件",
     "artifact": "工件",
@@ -4347,9 +4263,6 @@
     "Copy response": "复制回复",
     "Copy text": "复制文本",
     "Just now": "刚刚",
-    "Yesterday": "昨天",
-    "<1m ago": "1 分钟内",
-    "< 1m ago": "1 分钟内",
     "Less than a minute ago": "1 分钟内",
     "less than a minute ago": "1 分钟内",
     "Continue as a New Conversation": "作为新会话继续",
@@ -4854,10 +4767,6 @@
     "Extra high": "超高",
     "extra high": "超高",
     "XHigh": "超高",
-    "Sonnet 5.5 is now available on paid Pro and Ultra plans. Third-party model access will no longer be available on your current plan starting on November 30, 2026.": "Sonnet 5.5 现已面向付费 Pro 和 Ultra 方案开放。自 2026 年 11 月 30 日起，您当前的方案将不再提供第三方模型访问权限。",
-    "Opus 5.5 is now available on paid Pro and Ultra plans. Third-party model access will no longer be available on your current plan starting on November 30, 2026.": "Opus 5.5 现已面向付费 Pro 和 Ultra 方案开放。自 2026 年 11 月 30 日起，您当前的方案将不再提供第三方模型访问权限。",
-    "Use Hydrogen for better quality with lower quota usage. Leaving on Nov 30.": "推荐改用 Hydrogen，以更低的配额消耗获得更高质量。本模型将于 11 月 30 日下线。",
-    "GPT-OSS will be removed from Antigravity on November 30, 2026.": "GPT-OSS 将于 2026 年 11 月 30 日从 Antigravity 中移除。",
     "Applies to /btw and messages sent after this turn": "仅适用于 /btw 及本轮结束后发送的消息",
     "Applies to /btw and messages sent after this turn.": "仅适用于 /btw 及本轮结束后发送的消息。",
     "applies to /btw and messages sent after this turn": "仅适用于 /btw 及本轮结束后发送的消息",
@@ -4873,9 +4782,6 @@
     "自动继续": [
       "Always Proceed",
       "always proceed"
-    ],
-    "继承全局": [
-      "Inherit Global"
     ],
     "允许": [
       "Allow"
@@ -4896,21 +4802,12 @@
       "Disabled",
       "disabled"
     ],
-    "深色模式": [
-      "Dark"
-    ],
-    "浅色模式": [
-      "Light"
-    ],
     "跟随系统": [
       "System",
       "system"
     ],
     "继承系统": [
       "Inherit"
-    ],
-    "无正在运行的智能体": [
-      "No agents running"
     ],
     "默认浅色": [
       "Default Light"
@@ -4919,21 +4816,10 @@
       "Default Dark"
     ],
     "较窄": [
-      "Narrow",
-      "narrow"
+      "Narrow"
     ],
     "较宽": [
-      "Wide",
-      "wide"
-    ],
-    "排队等待当前轮次完成后发送。": [
-      "Queue until after the current turn."
-    ],
-    "立即打断智能体并发送。": [
-      "Interrupt the agent and send immediately."
-    ],
-    "排队": [
-      "Queue"
+      "Wide"
     ],
     "立即发送": [
       "Send Now",
@@ -4968,12 +4854,6 @@
     "高对比度": [
       "Strong"
     ],
-    "Project 4K 极简模式": [
-      "Project 4K"
-    ],
-    "自动审批 (预览版)": [
-      "Auto (Preview)"
-    ],
     "权限预设": [
       "Permission Preset",
       "Permission preset",
@@ -4983,12 +4863,6 @@
     ],
     "用量": [
       "Usage"
-    ],
-    "周配额": [
-      "Weekly limit"
-    ],
-    "5 小时配额": [
-      "5h limit"
     ],
     "无项目": [
       "No Project",
@@ -5004,9 +4878,6 @@
       "Installed",
       "installed"
     ],
-    "Turbo (极速模式)": [
-      "Turbo"
-    ],
     "自动 (预览)": [
       "Auto (Preview)"
     ],
@@ -5017,9 +4888,6 @@
       "side question",
       "Side Conversation",
       "Side conversation"
-    ],
-    "已添加 (已暂存)": [
-      "Added (Staged)"
     ],
     "未跟踪 (未暂存)": [
       "Untracked (Unstaged)"
@@ -5037,7 +4905,6 @@
     ],
     "始终允许": [
       "Always Allow",
-      "Always Proceed",
       "Always allow"
     ],
     "详细": [
@@ -5050,7 +4917,6 @@
       "System default"
     ],
     "会话": [
-      "Chat",
       "CONVERSATION",
       "Conversation",
       "Conversations"
@@ -5060,9 +4926,6 @@
     ],
     "本地检出": [
       "Local Checkout"
-    ],
-    "新建 Worktree": [
-      "New Worktree"
     ],
     "连接器": [
       "Connectors"
@@ -5088,12 +4951,6 @@
     "浏览器操作权限": [
       "Browser Actuation Permissions"
     ],
-    "铺满": [
-      "Fill"
-    ],
-    "对话布局": [
-      "Chat Layout"
-    ],
     "辅助功能": [
       "Accessibility"
     ],
@@ -5101,15 +4958,6 @@
       "Screen Reader Mode",
       "Screen reader mode",
       "screen reader mode"
-    ],
-    "提交提示词 (Enter 备用快捷键)": [
-      "Submit Prompt (Alternate to Enter)"
-    ],
-    "跳转到上一个提示词": [
-      "Jump to Previous Prompt"
-    ],
-    "跳转到下一个提示词": [
-      "Jump to Next Prompt"
     ],
     "置顶 / 取消置顶会话": [
       "Pin/Unpin Conversation",
@@ -5151,25 +4999,10 @@
       "Viewing",
       "viewing"
     ],
-    "始终继续": [
-      "Always Proceed"
-    ],
     "极速模式": [
       "Turbo Mode",
       "Turbo mode",
       "turbo mode"
-    ],
-    "自动 (预览版)": [
-      "Auto (Preview)"
-    ],
-    "自动（预览版）": [
-      "Auto (Preview)"
-    ],
-    "5小时配额": [
-      "5h limit"
-    ],
-    "工作树": [
-      "Worktree"
     ],
     "分组方式": [
       "Group By"
@@ -5184,18 +5017,6 @@
       "Fill",
       "Full",
       "full"
-    ],
-    "删除分支提问": [
-      "Delete Side Question"
-    ],
-    "提升为独立会话": [
-      "Promote to Conversation"
-    ],
-    "新建分支提问": [
-      "New Side Question"
-    ],
-    "分支提问": [
-      "Side Question"
     ],
     "归档会话": [
       "Archive Conversation",
@@ -5273,7 +5094,6 @@
       "open in external browser"
     ],
     "截取当前页面并附加到会话": [
-      "Add screenshot to conversation",
       "Attach screenshot to conversation"
     ],
     "截取屏幕": [
@@ -5341,9 +5161,6 @@
       "Write Files",
       "Write files",
       "write files"
-    ],
-    "禁止": [
-      "Deny"
     ],
     "添加规则": [
       "Add Rule",
@@ -5435,7 +5252,6 @@
       "built-in"
     ],
     "插件市场": [
-      "Marketplace",
       "marketplace"
     ],
     "概览": [
@@ -5601,27 +5417,6 @@
       "days",
       "Day"
     ],
-    "星期日": [
-      "Sunday"
-    ],
-    "星期一": [
-      "Monday"
-    ],
-    "星期二": [
-      "Tuesday"
-    ],
-    "星期三": [
-      "Wednesday"
-    ],
-    "星期四": [
-      "Thursday"
-    ],
-    "星期五": [
-      "Friday"
-    ],
-    "星期六": [
-      "Saturday"
-    ],
     "内置浏览器 (默认)": [
       "Built-in Browser (Default)"
     ],
@@ -5729,9 +5524,6 @@
       "Kill worker",
       "kill worker"
     ],
-    "开发者默认": [
-      "Default"
-    ],
     "整机访问": [
       "Full machine",
       "full machine"
@@ -5751,9 +5543,6 @@
     "上一个工作区": [
       "Last Workspace",
       "last workspace"
-    ],
-    "始终放行": [
-      "Always Proceed"
     ],
     "仅沙箱内放行": [
       "Proceed in Sandbox",
@@ -5806,19 +5595,10 @@
       "Pinned Actions",
       "pinned actions"
     ],
-    "自适应模式": [
-      "Fit Mode"
-    ],
-    "VS Code 默认": [
-      "VS Code Default"
-    ],
     "思考深度": [
       "Thinking Effort",
       "Thinking effort",
       "thinking effort"
-    ],
-    "独立终端": [
-      "Standalone Terminals"
     ],
     "分屏终端": [
       "Split Terminal",
@@ -5937,11 +5717,6 @@
       "Voice Speed, 2x",
       "Voice speed, 2x"
     ],
-    "音色 语速": [
-      "Voice Speed",
-      "Voice speed",
-      "voice speed"
-    ],
     "音色 / 语速": [
       "Voice / Speed"
     ],
@@ -5989,9 +5764,6 @@
     "折叠所有差异": [
       "Collapse All Diffs",
       "Collapse all diffs"
-    ],
-    "查看 Diff 差异": [
-      "viewing diff"
     ],
     "查看 Diff 差异...": [
       "Viewing Diff...",
@@ -6229,7 +6001,6 @@
       "checking for updates..."
     ],
     "已是最新版本": [
-      "Up to date",
       "up to date"
     ],
     "重启以应用更新": [
@@ -6358,12 +6129,6 @@
       "Verbose Agent Chat",
       "verbose agent chat"
     ],
-    "成果文档审查": [
-      "Artifact review"
-    ],
-    "控制智能体在生成或修改产物文档后是否请求您确认审查。": [
-      "Whether the agent asks you to review its documents."
-    ],
     "生成成果时请求用户确认": [
       "Request feedback on artifacts",
       "request feedback on artifacts"
@@ -6489,9 +6254,6 @@
     "变更": [
       "Changes",
       "changes"
-    ],
-    "此处": [
-      "here"
     ],
     "撤销": [
       "Undo",
@@ -6671,7 +6433,6 @@
     ],
     "添加到对话": [
       "Add to Chat",
-      "Add to Chat/Quote",
       "add to chat"
     ],
     "重做": [
@@ -6687,35 +6448,29 @@
       "quit"
     ],
     "放大": [
-      "Zoom In",
-      "zoom in"
+      "Zoom In"
     ],
     "缩小": [
-      "Zoom Out",
-      "zoom out"
+      "Zoom Out"
     ],
     "实际大小": [
-      "Actual Size",
-      "actual size"
+      "Actual Size"
     ],
     "全部置顶": [
       "Bring All to Front"
     ],
     "强制重新加载": [
-      "Force Reload",
-      "force reload"
+      "Force Reload"
     ],
     "重新加载": [
-      "Reload",
-      "reload"
+      "Reload"
     ],
     "切换开发者工具": [
       "Toggle DevTools",
       "Toggle Developer Tools"
     ],
     "切换全屏": [
-      "Toggle Full Screen",
-      "toggle full screen"
+      "Toggle Full Screen"
     ],
     "官方文档": [
       "Docs",
@@ -7033,44 +6788,8 @@
   },
   "regex_rules": [
     {
-      "pattern": "^Stopped voice chat\\s*[\\u00b7·\\.]\\s*(.+)$",
-      "replacement": "已结束语音对话 · $1"
-    },
-    {
-      "pattern": "^Started voice chat\\s*[\\u00b7·\\.]\\s*(.+)$",
-      "replacement": "已开启语音对话 · $1"
-    },
-    {
       "pattern": "^(?:Voice\\s+speed|Voice\\s+Speed),\\s*(\\d+(?:\\.\\d+)?x?)$",
       "replacement": "语速：$1"
-    },
-    {
-      "pattern": "^(\\d+)\\s*y\\s+ago$",
-      "replacement": "$1 年前"
-    },
-    {
-      "pattern": "^(\\d+)\\s*mo\\s+ago$",
-      "replacement": "$1 个月前"
-    },
-    {
-      "pattern": "^(\\d+)\\s*w\\s+ago$",
-      "replacement": "$1 周前"
-    },
-    {
-      "pattern": "^(\\d+)\\s*d\\s+ago$",
-      "replacement": "$1 天前"
-    },
-    {
-      "pattern": "^(\\d+)\\s*s\\s+ago$",
-      "replacement": "$1 秒前"
-    },
-    {
-      "pattern": "^(\\d+)\\s*h\\s+ago$",
-      "replacement": "$1 小时前"
-    },
-    {
-      "pattern": "^(\\d+)\\s*m\\s+ago$",
-      "replacement": "$1 分钟前"
     },
     {
       "pattern": "^Unmute Jetski\\s*\\((.+?)\\)$",
@@ -7097,19 +6816,7 @@
       "replacement": "静音麦克风 ($1)"
     },
     {
-      "pattern": "^Stopped voice chat\\s*[\\u00b7·]\\s*(.+)$",
-      "replacement": "已结束语音对话 · $1"
-    },
-    {
-      "pattern": "^Started voice chat\\s*[\\u00b7·]\\s*(.+)$",
-      "replacement": "已开启语音对话 · $1"
-    },
-    {
       "pattern": "^Voice speed,\\s*(.+)$",
-      "replacement": "语速：$1"
-    },
-    {
-      "pattern": "^Voice speed,\\s*(\\d+(?:\\.\\d+)?x?)$",
       "replacement": "语速：$1"
     },
     {
@@ -7177,20 +6884,8 @@
       "replacement": "写入文件"
     },
     {
-      "pattern": "^Add\\s+(?:URL\\s+)?Rule(?:\\.\\.\\.)?$",
-      "replacement": "添加规则"
-    },
-    {
-      "pattern": "^Sends?\\s+after\\s+agent\\s+finishes\\s+working$",
-      "replacement": "智能体完成工作后发送"
-    },
-    {
       "pattern": "^[sS]end\\s+(?:now|刚刚)$",
       "replacement": "立即发送"
-    },
-    {
-      "pattern": "^Sends?\\s+after\\s+current\\s+(?:turn|step)$",
-      "replacement": "当前轮次结束后发送"
     },
     {
       "pattern": "^[sS]top\\s+[eE]xecution$",
@@ -7213,10 +6908,6 @@
       "replacement": "录制语音"
     },
     {
-      "pattern": "^[oO]pen\\s+in\\s+external\\s+browser$",
-      "replacement": "在外部浏览器中打开"
-    },
-    {
       "pattern": "^[oO]pen\\s+in\\s+default\\s+browser$",
       "replacement": "在默认浏览器中打开"
     },
@@ -7227,10 +6918,6 @@
     {
       "pattern": "^(?:View|查看)\\s+site\\s+information$",
       "replacement": "查看网站信息"
-    },
-    {
-      "pattern": "^Connection\\s+is\\s+secure\\.\\s+View\\s+site\\s+information$",
-      "replacement": "连接安全。查看网站信息"
     },
     {
       "pattern": "^[eE]dit\\s+[cC]onversation\\s+[tT]itle$",
@@ -7301,74 +6988,6 @@
       "replacement": "跳转至下一条提示词"
     },
     {
-      "pattern": "^Started\\s+during\\s+([“\\\"].*?[”\\\"])$",
-      "replacement": "发起于 $1"
-    },
-    {
-      "pattern": "^(\\d+)\\s*y$",
-      "replacement": "$1年前"
-    },
-    {
-      "pattern": "^(\\d+)\\s*w$",
-      "replacement": "$1周前"
-    },
-    {
-      "pattern": "^(\\d+)\\s*d$",
-      "replacement": "$1天前"
-    },
-    {
-      "pattern": "^(\\d+)\\s*h$",
-      "replacement": "$1小时前"
-    },
-    {
-      "pattern": "^(\\d+)\\s*m$",
-      "replacement": "$1分钟前"
-    },
-    {
-      "pattern": "^(\\d+)\\s*s$",
-      "replacement": "$1秒前"
-    },
-    {
-      "pattern": "^(\\d+)\\s*mo$",
-      "replacement": "$1个月前"
-    },
-    {
-      "pattern": "^You have used some of your weekly limit, it will fully refresh in (\\d+) hours?, (\\d+) minutes?\\.$",
-      "replacement": "您已使用部分周配额，将在 $1 小时 $2 分钟后完全恢复。"
-    },
-    {
-      "pattern": "^You have used some of your 5-hour limit, it will fully refresh in (\\d+) hours?, (\\d+) minutes?\\.$",
-      "replacement": "您已使用部分 5 小时滑动窗口配额，将在 $1 小时 $2 分钟后完全恢复。"
-    },
-    {
-      "pattern": "^You have used some of your weekly limit, it will fully refresh in (\\d+) days?, (\\d+) hours?\\.$",
-      "replacement": "您已使用部分周配额，将在 $1 天 $2 小时后完全恢复。"
-    },
-    {
-      "pattern": "^You have used some of your 5-hour limit, it will fully refresh in (\\d+) days?, (\\d+) hours?\\.$",
-      "replacement": "您已使用部分 5 小时滑动窗口配额，将在 $1 天 $2 小时后完全恢复。"
-    },
-    {
-      "pattern": "^You have used some of your weekly limit, it will fully refresh in (\\d+) minutes?\\.$",
-      "replacement": "您已使用部分周配额，将在 $1 分钟后完全恢复。"
-    },
-    {
-      "pattern": "^You have used some of your 5-hour limit, it will fully refresh in (\\d+) minutes?\\.$",
-      "replacement": "您已使用部分 5 小时滑动窗口配额，将在 $1 分钟后完全恢复。"
-    },
-    {
-      "pattern": "^You have used some of your weekly limit, it will fully refresh in (\\d+) hours?\\.$",
-      "replacement": "您已使用部分周配额，将在 $1 小时后完全恢复。"
-    },
-    {
-      "pattern": "^You have used some of your 5-hour limit, it will fully refresh in (\\d+) hours?\\.$",
-      "replacement": "您已使用部分 5 小时滑动窗口配额，将在 $1 小时后完全恢复。"
-    },
-    {
-      "pattern": "^You have used some of your weekly limit, it will fully refresh in (\\d+) days?\\.$",
-      "replacement": "您已使用部分周配额，将在 $1 天后完全恢复。"
-    },
-    {
       "pattern": "^Permanently delete\\s+(.*?)\\s+including\\s+(\\d+)\\s+active\\s+conversations?$",
       "replacement": "永久删除 $1，包括其中的 $2 个活跃会话"
     },
@@ -7393,28 +7012,12 @@
       "replacement": "加载更早历史消息 (当前 $1 / 共 $2 条)"
     },
     {
-      "pattern": "^You have used some of your (.+?) limit, it will fully refresh in (.+?)\\.$",
-      "replacement": "您已使用部分 $1 配额，将在 $2 后完全恢复。"
-    },
-    {
-      "pattern": "^You have used some of your 5-hour limit, it will fully refresh in (.*)\\.$",
-      "replacement": "您已使用部分 5 小时限额，将在 $1 后完全刷新恢复。"
-    },
-    {
-      "pattern": "^You have used some of your weekly limit, it will fully refresh in (.*)\\.$",
-      "replacement": "您已使用部分每周限额，将在 $1 后完全刷新恢复。"
-    },
-    {
       "pattern": "^Explored (\\d+) files?, ran (\\d+) commands?$",
       "replacement": "已检索 $1 个文件，执行了 $2 条命令"
     },
     {
       "pattern": "^Automatically create a new (.+?) workspace when the conversation starts$",
       "replacement": "会话开始时自动创建新的 $1 工作区"
-    },
-    {
-      "pattern": "^You have used some of your (.+) limit, it will fully refresh in (.+)\\.$",
-      "replacement": "您已使用部分 $1 配额，将在 $2 后完全恢复。"
     },
     {
       "pattern": "^(\\d+)\\s+files?,\\s*(\\d+)\\s+search(?:es)?$",
@@ -7431,14 +7034,6 @@
     {
       "pattern": "^Worked for (\\d+)m (\\d+)s$",
       "replacement": "耗时 $1 分 $2 秒"
-    },
-    {
-      "pattern": "^Resets in (\\d+)d (\\d+)h$",
-      "replacement": "$1 天 $2 小时后重置"
-    },
-    {
-      "pattern": "^Resets in (\\d+)h (\\d+)m$",
-      "replacement": "$1 小时 $2 分钟后重置"
     },
     {
       "pattern": "^Welcome back,\\s*(.+)\\.\\s*Where should we pick up\\?$",
@@ -7469,10 +7064,6 @@
       "replacement": "$1 个活跃会话"
     },
     {
-      "pattern": "^(>\\s*)?(\\d+)\\s+tools?\\s+enabled$",
-      "replacement": "$1已启用 $2 个工具"
-    },
-    {
       "pattern": "^Initialize (.+?) from official templates using$",
       "replacement": "使用以下命令从官方模板初始化 $1："
     },
@@ -7495,10 +7086,6 @@
     {
       "pattern": "^(\\d+)\\s*subagents?\\s*running$",
       "replacement": "$1 个子智能体正在运行"
-    },
-    {
-      "pattern": "^(\\d+) active conversations?$",
-      "replacement": "$1 个活跃会话"
     },
     {
       "pattern": "^Show (\\d+) breakdown(s?)$",
@@ -7535,10 +7122,6 @@
     {
       "pattern": "^DeepCoderWorkerL(\\d+)$",
       "replacement": "DeepCoder L$1 编码工作者"
-    },
-    {
-      "pattern": "^(\\d+(?:\\.\\d+)?)% left$",
-      "replacement": "剩余 $1%"
     },
     {
       "pattern": "^(\\d+) files? changed$",
@@ -7599,18 +7182,6 @@
     {
       "pattern": "^Commands\\s+(\\d+)$",
       "replacement": "$1 个可用指令"
-    },
-    {
-      "pattern": "^Resets in (\\d+)d$",
-      "replacement": "$1 天后重置"
-    },
-    {
-      "pattern": "^Resets in (\\d+)h$",
-      "replacement": "$1 小时后重置"
-    },
-    {
-      "pattern": "^Resets in (\\d+)m$",
-      "replacement": "$1 分钟后重置"
     },
     {
       "pattern": "^Execute (.+?) on updated client$",
@@ -7705,10 +7276,6 @@
       "replacement": "$1 天配额"
     },
     {
-      "pattern": "^Skills (\\d+)$",
-      "replacement": "技能列表 ($1)"
-    },
-    {
       "pattern": "^(?:搜索|Search) (.*?) on disk$",
       "replacement": "在磁盘中搜索 $1"
     },
@@ -7721,36 +7288,12 @@
       "replacement": "$1 模型下线致别"
     },
     {
-      "pattern": "^Rules (\\d+)$",
-      "replacement": "规则列表 ($1)"
-    },
-    {
       "pattern": "^Deploy (.*?) to production$",
       "replacement": "部署 $1 到生产环境"
     },
     {
       "pattern": "^(?:检查|Check) (.*?) in asar$",
       "replacement": "检查 asar 中的 $1"
-    },
-    {
-      "pattern": "^Deploy (.+?) to production$",
-      "replacement": "部署 $1 到生产环境"
-    },
-    {
-      "pattern": "^(\\d+)mo ago$",
-      "replacement": "$1 个月前"
-    },
-    {
-      "pattern": "^(\\d+)m ago$",
-      "replacement": "$1 分钟前"
-    },
-    {
-      "pattern": "^(\\d+)h ago$",
-      "replacement": "$1 小时前"
-    },
-    {
-      "pattern": "^(\\d+)d ago$",
-      "replacement": "$1 天前"
     },
     {
       "pattern": "^(.+?) Task Creation Guide$",
@@ -7789,36 +7332,8 @@
       "replacement": "使用 $1"
     },
     {
-      "pattern": "^(\\d+)mo$",
-      "replacement": "$1 个月"
-    },
-    {
-      "pattern": "^New\\s+side\\s+question$",
-      "replacement": "新建侧边对话"
-    },
-    {
-      "pattern": "^New\\s+Side\\s+Question$",
-      "replacement": "新建侧边对话"
-    },
-    {
       "pattern": "^Search (.*?) in (.*?)$",
       "replacement": "在 $2 中搜索 $1"
-    },
-    {
-      "pattern": "^(\\d+)s$",
-      "replacement": "$1秒"
-    },
-    {
-      "pattern": "^(\\d+)m$",
-      "replacement": "$1分钟"
-    },
-    {
-      "pattern": "^(\\d+)h$",
-      "replacement": "$1小时"
-    },
-    {
-      "pattern": "^(\\d+)d$",
-      "replacement": "$1天"
     },
     {
       "pattern": "^Review (.+?) Contents$",
@@ -7837,10 +7352,6 @@
       "replacement": "检查 $2 的 $1"
     },
     {
-      "pattern": "^Search (.+?) on disk$",
-      "replacement": "在磁盘上搜索 $1"
-    },
-    {
       "pattern": "^Check (.+?) Contents$",
       "replacement": "检查 $1 内容"
     },
@@ -7851,10 +7362,6 @@
     {
       "pattern": "^Debug (.+?) in (.+?)$",
       "replacement": "调试 $2 中的 $1"
-    },
-    {
-      "pattern": "^Check (.+?) in asar$",
-      "replacement": "检查 asar 中的 $1"
     },
     {
       "pattern": "^Worktree from (.+?)$",
@@ -7879,10 +7386,6 @@
     {
       "pattern": "^(.+?) Tutorial$",
       "replacement": "$1 教程"
-    },
-    {
-      "pattern": "^Resets in <1m$",
-      "replacement": "1 分钟内重置"
     },
     {
       "pattern": "^Work in (.+?)$",
@@ -7973,10 +7476,6 @@
       "replacement": "还原面板 $1"
     },
     {
-      "pattern": "^Search text in (.*)$",
-      "replacement": "在 $1 中搜索文本"
-    },
-    {
       "pattern": "^Daily around (.+)$",
       "replacement": "每日大约 $1"
     },
@@ -7995,10 +7494,6 @@
     {
       "pattern": "^Weekly on (.+)$",
       "replacement": "每周 $1"
-    },
-    {
-      "pattern": "^Resets in (.+)$",
-      "replacement": "$1 后重置"
     },
     {
       "pattern": "^Plugin:\\s*(.*)$",
@@ -8053,18 +7548,6 @@
       "replacement": "嘿，$1，我们今天打算构建什么？"
     },
     {
-      "pattern": "^This\\s+subagent\\s+was\\s+killed\\s+and\\s+can\\s+no\\s+longer\\s+be\\s+messaged\\.?$",
-      "replacement": "该子智能体已被终止，无法再发送消息。"
-    },
-    {
-      "pattern": "^This\\s+agent\\s+was\\s+killed\\s+and\\s+can\\s+no\\s+longer\\s+be\\s+messaged\\.?$",
-      "replacement": "该智能体已被终止，无法再发送消息。"
-    },
-    {
-      "pattern": "^This\\s+worker\\s+was\\s+killed\\s+and\\s+can\\s+no\\s+longer\\s+be\\s+messaged\\.?$",
-      "replacement": "该工作者已被终止，无法再发送消息。"
-    },
-    {
       "pattern": "^(.+)\\s+was\\s+killed\\s+and\\s+can\\s+no\\s+longer\\s+be\\s+messaged\\.?$",
       "replacement": "$1 已被终止，无法再发送消息。"
     },
@@ -8087,10 +7570,6 @@
     {
       "pattern": "^Are you sure you want to delete this conversation\\?\\s*This action cannot be undone\\.?$",
       "replacement": "确定要删除此会话吗？此操作无法撤销。"
-    },
-    {
-      "pattern": "^This undo action will not make any code changes\\.?$",
-      "replacement": "本次撤回操作不会产生任何代码改动。"
     },
     {
       "pattern": "^AGY is controlling your (?:Mac|PC|computer)\\.?$",
@@ -8173,10 +7652,6 @@
       "replacement": "智能体将继续在 $1 上保持运行。"
     },
     {
-      "pattern": "^Agents keep running on (.+) unless its server stopped\\.$",
-      "replacement": "除非服务端停止，否则智能体将持续在 $1 上运行。"
-    },
-    {
       "pattern": "^Its server on (.+) stopped, and its agents with it\\.$",
       "replacement": "$1 上的服务端已停止，其关联的智能体亦随之停止。"
     },
@@ -8195,10 +7670,6 @@
     {
       "pattern": "^Open Keyboard Shortcuts\\.?$",
       "replacement": "打开键盘快捷键"
-    },
-    {
-      "pattern": "^Side Question Selection\\.?$",
-      "replacement": "对选中文本发起侧边对话"
     },
     {
       "pattern": "^(?:Ask\\s+)?Side\\s+Question\\s+(?:on|from)?\\s*Selection\\.?$",
@@ -8281,10 +7752,6 @@
       "replacement": "$1 的密钥"
     },
     {
-      "pattern": "^Secret\\ for\\ a\\ new\\ (.+?)\\ account$",
-      "replacement": "新 $1 账户的密钥"
-    },
-    {
       "pattern": "^Sign\\ in\\ to\\ (.+?)\\ remotely$",
       "replacement": "远程登录 $1"
     },
@@ -8319,10 +7786,6 @@
     {
       "pattern": "^Delete\\ cookies\\ for\\ (.+?)$",
       "replacement": "删除 $1 的 Cookie"
-    },
-    {
-      "pattern": "^Delete\\ side\\ question:\\ (.+?)$",
-      "replacement": "删除侧边对话：$1"
     },
     {
       "pattern": "^Duplicate\\ (.+?)\\ name$",
@@ -8365,52 +7828,8 @@
       "replacement": "知识库搜索结果：$1"
     },
     {
-      "pattern": "^Started\\s+voice\\s+chat(?:\\s*([·\\.\\u00b7\\-–—])\\s*(.+))?$",
-      "replacement": "已开启语音对话 $2 $3"
-    },
-    {
-      "pattern": "^(?:Stopped|Ended)\\s+voice\\s+chat(?:\\s*([·\\.\\u00b7\\-–—])\\s*(.+))?$",
-      "replacement": "已结束语音对话 $2 $3"
-    },
-    {
-      "pattern": "^Voice\\s+speed,?\\s*([\\d\\.]+)x$",
-      "replacement": "语速：$1x"
-    },
-    {
-      "pattern": "^Mute\\s+mic(?:\\s*(\\([^)]+\\)))?$",
-      "replacement": "静音麦克风 $2"
-    },
-    {
-      "pattern": "^Unmute\\s+mic(?:\\s*(\\([^)]+\\)))?$",
-      "replacement": "取消麦克风静音 $2"
-    },
-    {
-      "pattern": "^([✕×x\\u2715\\u00d7]\\s*)End$",
-      "replacement": "$1结束"
-    },
-    {
-      "pattern": "^\\((?:all\\s+agent\\s+edits|all\\s+edits|agent\\s+edits)\\)$",
-      "replacement": "(所有智能体编辑)"
-    },
-    {
-      "pattern": "^\\(user\\s+edits\\)$",
-      "replacement": "(用户编辑)"
-    },
-    {
       "pattern": "^(Comment|Quote|Copy|Edit)\\s+([A-Za-z0-9\\+\\-]+)$",
       "replacement": "$1 $2"
-    },
-    {
-      "pattern": "^[Ss]ide\\s+[Qq]uestion:\\s*(.+)$",
-      "replacement": "侧边对话：$1"
-    },
-    {
-      "pattern": "^[Ss]ide\\s+[Cc]onversation:\\s*(.+)$",
-      "replacement": "侧边对话：$1"
-    },
-    {
-      "pattern": "^Delete\\s+[Ss]ide\\s+[Qq]uestion:\\s*(.+)$",
-      "replacement": "删除侧边对话：$1"
     }
   ],
   "exemptions": []
