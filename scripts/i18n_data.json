@@ -4857,7 +4857,13 @@
     "Sonnet 5.5 is now available on paid Pro and Ultra plans. Third-party model access will no longer be available on your current plan starting on November 30, 2026.": "Sonnet 5.5 现已面向付费 Pro 和 Ultra 方案开放。自 2026 年 11 月 30 日起，您当前的方案将不再提供第三方模型访问权限。",
     "Opus 5.5 is now available on paid Pro and Ultra plans. Third-party model access will no longer be available on your current plan starting on November 30, 2026.": "Opus 5.5 现已面向付费 Pro 和 Ultra 方案开放。自 2026 年 11 月 30 日起，您当前的方案将不再提供第三方模型访问权限。",
     "Use Hydrogen for better quality with lower quota usage. Leaving on Nov 30.": "推荐改用 Hydrogen，以更低的配额消耗获得更高质量。本模型将于 11 月 30 日下线。",
-    "GPT-OSS will be removed from Antigravity on November 30, 2026.": "GPT-OSS 将于 2026 年 11 月 30 日从 Antigravity 中移除。"
+    "GPT-OSS will be removed from Antigravity on November 30, 2026.": "GPT-OSS 将于 2026 年 11 月 30 日从 Antigravity 中移除。",
+    "Applies to /btw and messages sent after this turn": "仅适用于 /btw 及本轮结束后发送的消息",
+    "Applies to /btw and messages sent after this turn.": "仅适用于 /btw 及本轮结束后发送的消息。",
+    "applies to /btw and messages sent after this turn": "仅适用于 /btw 及本轮结束后发送的消息",
+    "Applies to messages sent after this turn": "仅适用于本轮结束后发送的消息",
+    "Applies to messages sent after this turn.": "仅适用于本轮结束后发送的消息。",
+    "Applies to the next turn": "仅适用于下一轮对话"
   },
   "reverse_map": {
     "始终询问": [
