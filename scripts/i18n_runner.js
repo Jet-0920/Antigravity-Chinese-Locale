@@ -361,6 +361,26 @@
     var RE_THIRD_PARTY_NOTICE = /^(.+?)\s+is\s+now\s+available\s+on\s+paid\s+Pro\s+and\s+Ultra\s+plans\.\s+Third-party\s+model\s+access\s+will\s+no\s+longer\s+be\s+available\s+on\s+your\s+current\s+plan\s+starting\s+on\s+(.+?)\.?$/i;
     var RE_LEAVING_HYDROGEN = /^Use\s+([A-Za-z0-9\s\.\-]+?)\s+for\s+better\s+quality\s+with\s+lower\s+quota\s+usage\.\s+Leaving\s+on\s+(.+?)\.?$/i;
     var RE_MODEL_REMOVED = /^(.+?)\s+will\s+be\s+removed\s+from\s+Antigravity\s+on\s+(.+?)\.?$/i;
+    var RE_SHOW_MORE_COUNT = /^Show\s+(\d+)\s+more(?:\s+([A-Za-z][A-Za-z\s\-]*?))?$/i;
+    var SHOW_MORE_NOUN_MAP = {
+        "subagent": "个子智能体", "subagents": "个子智能体",
+        "conversation": "个对话", "conversations": "个对话",
+        "chat": "个对话", "chats": "个对话",
+        "side conversation": "个侧边对话", "side conversations": "个侧边对话",
+        "side question": "个侧边对话", "side questions": "个侧边对话",
+        "background task": "个后台任务", "background tasks": "个后台任务",
+        "task": "个任务", "tasks": "个任务",
+        "file": "个文件", "files": "个文件",
+        "modified file": "个已修改文件", "modified files": "个已修改文件",
+        "uploaded file": "个上传文件", "uploaded files": "个上传文件",
+        "artifact": "个工件", "artifacts": "个工件",
+        "goal": "个目标", "goals": "个目标",
+        "doc": "份文档", "docs": "份文档", "document": "份文档", "documents": "份文档",
+        "link": "个链接", "links": "个链接",
+        "skill": "个技能", "skills": "个技能",
+        "pull request": "个拉取请求 (PR)", "pull requests": "个拉取请求 (PR)",
+        "item": "项", "items": "项", "result": "条结果", "results": "条结果"
+    };
     var RE_ISOLATED_STATE_WORD = /^(Working\.\.\.|Analyzed|Thinking\.\.\.|Live|Active|Waiting|Killed|Retired|Done|Blocked|Stuck|Running|Paused|Moving|Connecting|Connected|Offline|Online)$/i;
     var RE_ACT_KEY = /^(Comment|Quote|Copy|Edit|Send\s+Message)\s+([A-Z0-9]|Enter|Esc|Ctrl\+(?:Enter|[A-Za-z0-9])|Cmd\+(?:Enter|[A-Za-z0-9])|Alt\+(?:Enter|[A-Za-z0-9])|Shift\+(?:Enter|[A-Za-z0-9])|⌘Enter)$/i;
     var ACT_KEY_ZH_MAP = {
@@ -610,6 +630,18 @@
                 original, trimmed,
                 mModelRemoved[1] + " 将于 " + formatEnglishDate(mModelRemoved[2]) + "从 Antigravity 中移除。"
             );
+        }
+
+        // C18. 展开剩余条目计数按钮 (Show N more subagents / files / tasks / ...)
+        var mShowMore = trimmed.match(RE_SHOW_MORE_COUNT);
+        if (mShowMore) {
+            var moreCount = mShowMore[1];
+            var moreNounRaw = mShowMore[2] ? mShowMore[2].toLowerCase().replace(RE_SPACE_RUN, " ") : "";
+            var moreNounZh = moreNounRaw ? SHOW_MORE_NOUN_MAP[moreNounRaw] : "项";
+            if (!moreNounZh) {
+                return wrapWhitespace(original, trimmed, "显示其余 " + moreCount + " 项 (" + mShowMore[2] + ")");
+            }
+            return wrapWhitespace(original, trimmed, "显示其余 " + moreCount + " " + moreNounZh);
         }
 
         // 单英文单词闸门与正文流隔离检测
@@ -978,9 +1010,27 @@
         scheduleTrackedTimeout(translateWholePage, scanDelays[k]);
     }
 
-    // 交互触发零延迟同帧同步 (消灭悬停切换时的英文闪现)
+    // 交互触发零延迟同帧同步 (消灭悬停切换与点击就地切换按钮文案内联更新时的英文残留)
     function triggerOverlaySync() { scheduleActiveOverlays(true); }
-    addTrackedListener(document, "click", triggerOverlaySync, true);
+    function handleControlClick(e) {
+        scheduleActiveOverlays(true);
+        var t = e && e.target;
+        if (!t || typeof t.closest !== "function") return;
+        var clickedCtrl = t.closest('button, [role="button"]');
+        if (clickedCtrl) {
+            if (typeof Promise === "function") {
+                Promise.resolve().then(function () {
+                    if (!isCleanedUp) translateSubtree(clickedCtrl);
+                });
+            }
+            if (typeof requestAnimationFrame === "function") {
+                requestAnimationFrame(function () {
+                    if (!isCleanedUp) translateSubtree(clickedCtrl);
+                });
+            }
+        }
+    }
+    addTrackedListener(document, "click", handleControlClick, true);
     addTrackedListener(document, "contextmenu", triggerOverlaySync, true);
     addTrackedListener(document, "focusin", triggerOverlaySync, true);
     addTrackedListener(document, "keydown", function (e) {

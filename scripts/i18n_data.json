@@ -4788,7 +4788,16 @@
     "ONLY for the native-swarm worker whose brief says it is the narrator. It watches the board and keeps the facts behind the user's Overview (view.json) current. Coordinators and other workers: do not load this.": "仅供职责为记录员（narrator）的 Swarm 成员使用：持续关注看板动态并维护用户概览视图（view.json）中的事实状态。（协调员与其他成员请勿加载）",
     "ONLY for the coordinator of an active /swarm session. What the coordinator writes so the Swarm UI's Overview can show the swarm's goal, its groups of work and a screenshot timeline; load it before you brief and add the first workers. Outside /swarm, do not load this.": "仅供活跃 /swarm 会话的协调员使用：指导如何编写计划视图与截图时间线，以便在 Swarm UI 概览中清晰展示协作目标与分组进展。",
     "Reflect on recent successes or corrections to capture reusable skills or rules.": "总结近期成功经验或纠错过程，沉淀为可复用的技能（Skills）或规则（Rules）。",
-    "Invoke the Boost multi-agent orchestrator for complex tasks.": "调用 Boost 多智能体编排引擎处理复杂高难度任务。"
+    "Invoke the Boost multi-agent orchestrator for complex tasks.": "调用 Boost 多智能体编排引擎处理复杂高难度任务。",
+    "Show more": "显示更多",
+    "Show More": "显示更多",
+    "show more": "显示更多",
+    "Pull Requests": "拉取请求 (PR)",
+    "Pull requests": "拉取请求 (PR)",
+    "Pull Request": "拉取请求 (PR)",
+    "Skills Used": "已使用的技能",
+    "Skills used": "已使用的技能",
+    "skills used": "已使用的技能"
   },
   "reverse_map": {
     "始终询问": [
@@ -6800,6 +6809,16 @@
       "Extra high",
       "extra high",
       "XHigh"
+    ],
+    "拉取请求 (PR)": [
+      "Pull Requests",
+      "Pull requests",
+      "Pull Request"
+    ],
+    "已使用的技能": [
+      "Skills Used",
+      "Skills used",
+      "skills used"
     ]
   },
   "regex_rules": [
