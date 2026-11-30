@@ -381,6 +381,15 @@
         "pull request": "个拉取请求 (PR)", "pull requests": "个拉取请求 (PR)",
         "item": "项", "items": "项", "result": "条结果", "results": "条结果"
     };
+    var RE_MODELS_IN_GROUP = /^Models\s+within\s+this\s+group:\s*(.+)$/i;
+    var RE_QUEUE_KEY_ACTION = /^(Enter|Ctrl\+Enter|Cmd\+Enter|Alt\+Enter|Shift\+Enter|⌘Enter|⌥Enter)\s+(Queues\s+after\s+the\s+turn|Sends\s+immediately|On\s+empty\s+prompt,\s+sends\s+next\s+in\s+queue|Sends\s+after\s+the\s+turn|Queues\s+next\s+in\s+queue)\.?$/i;
+    var QUEUE_ACTION_ZH_MAP = {
+        "queues after the turn": "当前轮次结束后排队发送",
+        "sends immediately": "立即发送",
+        "on empty prompt, sends next in queue": "输入框为空时，立即发送队列中的下一条",
+        "sends after the turn": "当前轮次结束后发送",
+        "queues next in queue": "在队列中排队等待下一条发送"
+    };
     var RE_ISOLATED_STATE_WORD = /^(Working\.\.\.|Analyzed|Thinking\.\.\.|Live|Active|Waiting|Killed|Retired|Done|Blocked|Stuck|Running|Paused|Moving|Connecting|Connected|Offline|Online)$/i;
     var RE_ACT_KEY = /^(Comment|Quote|Copy|Edit|Send\s+Message)\s+([A-Z0-9]|Enter|Esc|Ctrl\+(?:Enter|[A-Za-z0-9])|Cmd\+(?:Enter|[A-Za-z0-9])|Alt\+(?:Enter|[A-Za-z0-9])|Shift\+(?:Enter|[A-Za-z0-9])|⌘Enter)$/i;
     var ACT_KEY_ZH_MAP = {
@@ -642,6 +651,20 @@
                 return wrapWhitespace(original, trimmed, "显示其余 " + moreCount + " 项 (" + mShowMore[2] + ")");
             }
             return wrapWhitespace(original, trimmed, "显示其余 " + moreCount + " " + moreNounZh);
+        }
+
+        // C19. 模型限额分组包含列表与排队快捷键悬浮说明
+        var mModelsInGroup = trimmed.match(RE_MODELS_IN_GROUP);
+        if (mModelsInGroup) {
+            return wrapWhitespace(original, trimmed, "该分组包含模型：" + mModelsInGroup[1]);
+        }
+        var mQueueKeyAct = trimmed.match(RE_QUEUE_KEY_ACTION);
+        if (mQueueKeyAct) {
+            var qActKey = mQueueKeyAct[2].toLowerCase().replace(RE_SPACE_RUN, " ");
+            var qActZh = QUEUE_ACTION_ZH_MAP[qActKey];
+            if (qActZh) {
+                return wrapWhitespace(original, trimmed, mQueueKeyAct[1] + " " + qActZh);
+            }
         }
 
         // 单英文单词闸门与正文流隔离检测

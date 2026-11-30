@@ -4809,7 +4809,18 @@
     "Configure allowed and denied URLs for the browser subagent (invoked with /browser). Requires": "配置允许或禁止浏览器子智能体（通过 /browser 调用）访问的网址规则。此功能依赖于",
     "Configure allowed and denied URLs for the browser subagent (invoked with /browser). Requires Google Chrome.": "配置允许或禁止浏览器子智能体（通过 /browser 调用）访问的网址规则。此功能依赖于 Google Chrome。",
     "Automatic updates": "自动更新",
-    "automatic updates": "自动更新"
+    "automatic updates": "自动更新",
+    "Models within this group:": "该分组包含模型：",
+    "models within this group:": "该分组包含模型：",
+    "Queues after the turn": "当前轮次结束后排队发送",
+    "queues after the turn": "当前轮次结束后排队发送",
+    "Sends immediately": "立即发送",
+    "sends immediately": "立即发送",
+    "On empty prompt, sends next in queue": "输入框为空时，立即发送队列中的下一条",
+    "on empty prompt, sends next in queue": "输入框为空时，立即发送队列中的下一条",
+    "Sends after the turn": "当前轮次结束后发送",
+    "sends after the turn": "当前轮次结束后发送",
+    "Queues next in queue": "在队列中排队等待下一条发送"
   },
   "reverse_map": {
     "始终询问": [
