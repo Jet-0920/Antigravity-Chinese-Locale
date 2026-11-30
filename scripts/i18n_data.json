@@ -4797,7 +4797,19 @@
     "Pull Request": "拉取请求 (PR)",
     "Skills Used": "已使用的技能",
     "Skills used": "已使用的技能",
-    "skills used": "已使用的技能"
+    "skills used": "已使用的技能",
+    "Conversation steps": "会话执行步骤",
+    "conversation steps": "会话执行步骤",
+    "Custom context menus": "自定义右键菜单",
+    "custom context menus": "自定义右键菜单",
+    "Within each group, models share a weekly limit and a 5-hour limit. Quota is consumed proportionally to the cost of the tokens. Thus, limits will last longer with shorter tasks or using more cost-effective models. The 5-hour limit smooths out aggregate demand to fairly distribute global capacity across all users, while your weekly limit is tied directly to your individual tier.": "在同一分组内，各模型共享每周限额与 5 小时滑动窗口限额。配额按所用 Token 成本等比例消耗，因此执行较短任务或选用性价比更高的模型可让额度使用更持久。5 小时限额用于平抑高峰需求以公平分配全网算力，而每周限额则与您的个人订阅档位直接绑定。",
+    "Within each group, models share a weekly limit and a 5-hour limit. Quota is consumed proportionally to the cost of the tokens. Thus, limits will last longer with shorter tasks or using more cost-effective models. The 5-hour limit smoothes out aggregate demand to fairly distribute global capacity across all users, while your weekly limit is tied directly to your individual tier.": "在同一分组内，各模型共享每周限额与 5 小时滑动窗口限额。配额按所用 Token 成本等比例消耗，因此执行较短任务或选用性价比更高的模型可让额度使用更持久。5 小时限额用于平抑高峰需求以公平分配全网算力，而每周限额则与您的个人订阅档位直接绑定。",
+    "Browser JavaScript execution policy": "浏览器 JavaScript 执行策略",
+    "browser javascript execution policy": "浏览器 JavaScript 执行策略",
+    "Configure allowed and denied URLs for the browser subagent (invoked with /browser). Requires": "配置允许或禁止浏览器子智能体（通过 /browser 调用）访问的网址规则。此功能依赖于",
+    "Configure allowed and denied URLs for the browser subagent (invoked with /browser). Requires Google Chrome.": "配置允许或禁止浏览器子智能体（通过 /browser 调用）访问的网址规则。此功能依赖于 Google Chrome。",
+    "Automatic updates": "自动更新",
+    "automatic updates": "自动更新"
   },
   "reverse_map": {
     "始终询问": [
