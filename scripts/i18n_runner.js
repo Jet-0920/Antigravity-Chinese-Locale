@@ -186,6 +186,7 @@
     // 5. Prose Flow & UI Control Context Gatekeepers
     var PROSE_EXEMPT_ROLES = { button: true, tooltip: true, tab: true, menuitem: true };
     var RE_PROSE_EXEMPT_CLS = /copy-code-button|monaco-hover|badge/;
+    var RE_CURSOR_POINTER = /\bcursor-pointer\b/;
     var RE_PROSE_CLS = /markdown-body|prose|chat-message-content|conversation-turn/;
 
     var UI_CONTEXT_TAGS = { BUTTON: true, NAV: true, LABEL: true, LEGEND: true };
@@ -207,11 +208,16 @@
                     var role = curr.getAttribute("role");
                     if (role && PROSE_EXEMPT_ROLES[role]) return false;
                 }
+                var hasAttrFn = typeof curr.hasAttribute === "function";
+                if (hasAttrFn && curr.hasAttribute("aria-describedby")) return false;
                 var clsStr = typeof curr.className === "string" ? curr.className : "";
                 if (clsStr && RE_PROSE_EXEMPT_CLS.test(clsStr)) return false;
+                if (clsStr && RE_CURSOR_POINTER.test(clsStr) && typeof curr.textContent === "string" && curr.textContent.length <= 32) {
+                    return false;
+                }
 
                 if (tag === "ARTICLE" || (clsStr && RE_PROSE_CLS.test(clsStr)) ||
-                    (typeof curr.hasAttribute === "function" && curr.hasAttribute("data-message-id"))) {
+                    (hasAttrFn && curr.hasAttribute("data-message-id"))) {
                     return true;
                 }
             }
