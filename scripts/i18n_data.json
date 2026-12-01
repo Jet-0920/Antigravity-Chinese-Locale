@@ -4853,7 +4853,17 @@
     "Add SSH Host": "添加 SSH 主机",
     "Add SSH host": "添加 SSH 主机",
     "Configure SSH Hosts": "配置 SSH 主机",
-    "No SSH hosts configured": "暂未配置 SSH 主机"
+    "No SSH hosts configured": "暂未配置 SSH 主机",
+    "Higher limits on AI Ultra": "AI Ultra 享有更高限额",
+    "higher limits on ai ultra": "AI Ultra 享有更高限额",
+    "Higher limits on AI Pro": "AI Pro 享有更高限额",
+    "higher limits on ai pro": "AI Pro 享有更高限额",
+    "Higher limits on Google AI Ultra": "Google AI Ultra 享有更高限额",
+    "Higher limits on Google AI Pro": "Google AI Pro 享有更高限额",
+    "Higher limits on Ultra": "Ultra 享有更高限额",
+    "Higher limits on Pro": "Pro 享有更高限额",
+    "Higher rate limits on AI Ultra": "AI Ultra 享有更高速率限制",
+    "Higher rate limits on AI Pro": "AI Pro 享有更高速率限制"
   },
   "reverse_map": {
     "始终询问": [
