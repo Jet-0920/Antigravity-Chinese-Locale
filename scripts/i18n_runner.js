@@ -391,6 +391,9 @@
         "queues next in queue": "在队列中排队等待下一条发送"
     };
     var RE_ISOLATED_STATE_WORD = /^(Working\.\.\.|Analyzed|Thinking\.\.\.|Live|Active|Waiting|Killed|Retired|Done|Blocked|Stuck|Running|Paused|Moving|Connecting|Connected|Offline|Online)$/i;
+    var RE_RECOMMENDED_PREFIX = /^\(Recommended\)\s*(.+)$/i;
+    var RE_ENTER_ACTION = /^(Continue|Skip|Submit|Confirm)\s*([↵⏎\u21b5\u23ce])$/i;
+    var ENTER_ACTION_ZH_MAP = { "continue": "继续", "skip": "跳过", "submit": "提交", "confirm": "确认" };
     var RE_ACT_KEY = /^(Comment|Quote|Copy|Edit|Send\s+Message)\s+([A-Z0-9]|Enter|Esc|Ctrl\+(?:Enter|[A-Za-z0-9])|Cmd\+(?:Enter|[A-Za-z0-9])|Alt\+(?:Enter|[A-Za-z0-9])|Shift\+(?:Enter|[A-Za-z0-9])|⌘Enter)$/i;
     var ACT_KEY_ZH_MAP = {
         "comment": "评论", "quote": "引用", "copy": "复制", "edit": "编辑", "send message": "发送消息"
@@ -664,6 +667,21 @@
             var qActZh = QUEUE_ACTION_ZH_MAP[qActKey];
             if (qActZh) {
                 return wrapWhitespace(original, trimmed, mQueueKeyAct[1] + " " + qActZh);
+            }
+        }
+
+        // C20. 交互提问卡片推荐前缀与带回车符号按钮
+        var mRecPrefix = trimmed.match(RE_RECOMMENDED_PREFIX);
+        if (mRecPrefix) {
+            var recRest = mRecPrefix[1].trim();
+            var tRecRest = getTranslatedText(recRest, contextNode) || recRest;
+            return wrapWhitespace(original, trimmed, "（推荐）" + tRecRest);
+        }
+        var mEnterAct = trimmed.match(RE_ENTER_ACTION);
+        if (mEnterAct) {
+            var enterActZh = ENTER_ACTION_ZH_MAP[mEnterAct[1].toLowerCase()];
+            if (enterActZh) {
+                return wrapWhitespace(original, trimmed, enterActZh + " " + mEnterAct[2]);
             }
         }
 

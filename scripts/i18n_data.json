@@ -4881,7 +4881,22 @@
     "No hosts found": "未找到主机",
     "No matching hosts": "无匹配主机",
     "No SSH hosts found": "未找到 SSH 主机",
-    "Recent Hosts": "最近使用的主机"
+    "Recent Hosts": "最近使用的主机",
+    "(Recommended)": "（推荐）",
+    "(recommended)": "（推荐）",
+    "Other (write your answer)": "其他（请填写您的回答）",
+    "other (write your answer)": "其他（请填写您的回答）",
+    "Write your answer": "请填写您的回答",
+    "Type your answer": "请输入您的回答",
+    "Skip": "跳过",
+    "skip": "跳过",
+    "Continue": "继续",
+    "continue": "继续",
+    "Select all that apply": "可多选",
+    "select all that apply": "可多选",
+    "Skip question": "跳过此问题",
+    "Previous question": "上一题",
+    "Next question": "下一题"
   },
   "reverse_map": {
     "始终询问": [
