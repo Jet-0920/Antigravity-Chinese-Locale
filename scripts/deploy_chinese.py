@@ -120,12 +120,20 @@ SWARM_SIDECAR_PATCHES = (
             ('aria-label="Replay position" title="Scrub through board posts"', 'aria-label="回放进度" title="拖动查看发言回放"'),
             ('title="Show everything and follow live"', 'title="显示全部并跟随实时动态"'),
             ('>Live</button>', '>实时</button>'),
+            ('role="group" aria-label="Graph view"', 'role="group" aria-label="关系图视图"'),
+            ('title="Threads as cells, with each worker where it works">Hive</button>', 'title="将各工作流展示为蜂巢格，并在其中显示各智能体位置">蜂巢图</button>'),
+            ('title="Who @mentions whom">Mentions</button>', 'title="展示成员间的 @提及关系">提及图</button>'),
             ('title="Hide killed and inactive members from the graph"', 'title="在关系图中隐藏已终止和非活跃成员"'),
             ('<span>Hide inactive</span>', '<span>隐藏非活跃</span>'),
             ('title="Draw @all as an edge to every member"', 'title="将 @all 展开连线到所有成员"'),
             ('<span>Expand @all</span>', '<span>展开 @all</span>'),
+            ('<select id="replay-timing" aria-label="Replay pacing" title="Replay pacing">', '<select id="replay-timing" aria-label="回放节奏" title="回放节奏">'),
             ('<option value="even">Even pacing</option>', '<option value="even">均匀节奏</option>'),
             ('<option value="real">Real-time gaps</option>', '<option value="real">真实时间间隔</option>'),
+            ('<select id="replay-speed" aria-label="Replay speed" title="Replay speed">', '<select id="replay-speed" aria-label="回放速度" title="回放速度">'),
+            ('title="Export graph replay as an animated GIF"', 'title="将关系图回放导出为 GIF 动图"'),
+            ('<span id="graph-export-gif-label">Export GIF</span>', '<span id="graph-export-gif-label">导出 GIF</span>'),
+            ('aria-label="Who @mentions whom"></svg>', 'aria-label="成员 @提及关系图"></svg>'),
             ('>@mention, width = count<', '>@提及，粗细 = 频次<'),
             ('>via @all<', '>通过 @all 广播<'),
             ('>posted with no mention<', '>普通发言（未提及他人）<'),
@@ -168,6 +176,35 @@ SWARM_SIDECAR_PATCHES = (
             ('<div class="feed-empty-title">No posts yet</div>', '<div class="feed-empty-title">暂无发言</div>'),
             ("label.textContent = 'Copied';", "label.textContent = '已复制';"),
             ("const label = stale ? 'Reconnecting' : 'Live';", "const label = stale ? '重新连接中' : '实时';"),
+            (
+                "  function fmtDur(ms) {\n"
+                "    const s = Math.max(0, Math.round((ms || 0) / 1000));\n"
+                "    if (s < 60) return `${s}s`;\n"
+                "    if (s < 3600)\n"
+                "      return `${Math.floor(s / 60)}m ${String(s % 60).padStart(2, '0')}s`;\n"
+                "    return `${Math.floor(s / 3600)}h ${String(Math.floor((s % 3600) / 60)).padStart(2, '0')}m`;\n"
+                "  }",
+                "  function fmtDur(ms) {\n"
+                "    const s = Math.max(0, Math.round((ms || 0) / 1000));\n"
+                "    if (s < 60) return `${s}秒`;\n"
+                "    if (s < 3600)\n"
+                "      return `${Math.floor(s / 60)}分 ${String(s % 60).padStart(2, '0')}秒`;\n"
+                "    return `${Math.floor(s / 3600)}时 ${String(Math.floor((s % 3600) / 60)).padStart(2, '0')}分`;\n"
+                "  }",
+            ),
+            (
+                "label.innerHTML = `<b>${plural(total, 'post')}</b>` + (total > 1 && all.length ? ` over ${esc(fmtDur(msgMs(all[all.length - 1]) - t0))}` : '');",
+                "label.innerHTML = `<b>${total} 条发言</b>` + (total > 1 && all.length ? ` · 耗时 ${esc(fmtDur(msgMs(all[all.length - 1]) - t0))}` : '');",
+            ),
+            (
+                "label.innerHTML = `<b>${upto}</b> of ${all.length}` + (current ? ` · #${current.seq} at ${esc(fmtClock(msgMs(current)))} (+${esc(fmtDur(msgMs(current) - t0))})` : '');",
+                "label.innerHTML = `<b>${upto}</b> / ${all.length}` + (current ? ` · #${current.seq} · ${esc(fmtClock(msgMs(current)))} (+${esc(fmtDur(msgMs(current) - t0))})` : '');",
+            ),
+            ("if (lbl) lbl.textContent = 'Exporting…';", "if (lbl) lbl.textContent = '导出中…';"),
+            ("if (lbl) lbl.textContent = `Exporting ${Math.round(((i + 1) / plan.length) * 100)}%`;", "if (lbl) lbl.textContent = `导出中 ${Math.round(((i + 1) / plan.length) * 100)}%`;"),
+            ("if (lbl) lbl.textContent = 'Export GIF';", "if (lbl) lbl.textContent = '导出 GIF';"),
+            ("const ago = (ms) => (Number.isFinite(ms) && ms > 0 ? `${fmtDur(Date.now() - ms)} ago` : '');", "const ago = (ms) => (Number.isFinite(ms) && ms > 0 ? `${fmtDur(Date.now() - ms)}前` : '');"),
+            ("const since = it.kind === 'stuck' && it.since ? ` for ${fmtDur(Date.now() - it.since)}` : '';", "const since = it.kind === 'stuck' && it.since ? `（已持续 ${fmtDur(Date.now() - it.since)}）` : '';"),
         ),
         True,
     ),
@@ -220,6 +257,55 @@ SWARM_SIDECAR_PATCHES = (
                 "statTag = x.title ? `<span class=\"o2-mstat\">${esc(x.title)}</span>` : `<span class=\"o2-mstat\">已离队</span>`;",
             ),
             ("statTag = `<span class=\"o2-mstat info\">Working</span>`;", "statTag = `<span class=\"o2-mstat info\">工作中</span>`;"),
+            (
+                "if (rest.length) cells.push({id: '_other', title: 'Other', bees: rest, total: rest.length, done: rest.filter(settled).length});",
+                "if (rest.length) cells.push({id: '_other', title: '其他', bees: rest, total: rest.length, done: rest.filter(settled).length});",
+            ),
+            (
+                "      [['Working', n => hs.st[n].st === 'working'], ['Waiting', n => ['wait', 'issue'].includes(hs.st[n].st)],\n"
+                "       ['Resting', n => hs.st[n].st === 'idle'], ['Done', settled]].forEach(([title, pick]) => {\n"
+                "        const bees = workers.filter(pick); if (bees.length) cells.push({id: '_' + title, title, bees, total: bees.length, done: title === 'Done' ? bees.length : 0, count: bees.length}); });",
+                "      [['Working', '工作中', n => hs.st[n].st === 'working'], ['Waiting', '等待中', n => ['wait', 'issue'].includes(hs.st[n].st)],\n"
+                "       ['Resting', '空闲待命', n => hs.st[n].st === 'idle'], ['Done', '已完成', settled]].forEach(([key, title, pick]) => {\n"
+                "        const bees = workers.filter(pick); if (bees.length) cells.push({id: '_' + key, title, bees, total: bees.length, done: key === 'Done' ? bees.length : 0, count: bees.length}); });",
+            ),
+            (
+                "cell(ox, oy, allTot ? allDone / allTot : 0, mode === 'tiny' ? 'hub' : '', `Coordinator · ${allDone} of ${allTot} done${you ? ' · ' + ui('needs') : ''}`, -1);",
+                "cell(ox, oy, allTot ? allDone / allTot : 0, mode === 'tiny' ? 'hub' : '', `协调员 · 已完成 ${allDone} / ${allTot} 项${you ? ' · ' + ui('needs') : ''}`, -1);",
+            ),
+            (
+                'textSvg += `<text class="hv-t" x="${ox}" y="${(oy + R * .44).toFixed(1)}">Coordinator</text><text class="hv-n${you ? \' warn\' : \'\'}" x="${ox}" y="${(oy + R * .44 + 15).toFixed(1)}">${you ? ui(\'needs\') : `${allDone} of ${allTot} done`}</text>`;',
+                'textSvg += `<text class="hv-t" x="${ox}" y="${(oy + R * .44).toFixed(1)}">协调员</text><text class="hv-n${you ? \' warn\' : \'\'}" x="${ox}" y="${(oy + R * .44 + 15).toFixed(1)}">${you ? ui(\'needs\') : `已完成 ${allDone} / ${allTot} 项`}</text>`;',
+            ),
+            (
+                "const tip = `${c.title} · ${c.count ?? (c.total ? `${c.done}/${c.total} done` : 'no tasks')}${c.bees.length ? ' · ' + c.bees.slice(0, 6).map(n => '@' + n).join(', ') + (c.bees.length > 6 ? ` +${c.bees.length - 6}` : '') : ''}`;",
+                "const tip = `${c.title} · ${c.count ?? (c.total ? `已完成 ${c.done}/${c.total}` : '暂无任务')}${c.bees.length ? ' · ' + c.bees.slice(0, 6).map(n => '@' + n).join(', ') + (c.bees.length > 6 ? ` +${c.bees.length - 6}` : '') : ''}`;",
+            ),
+            (
+                "if (many) sum.innerHTML = `<span><b>${cells.length}</b> thread${cells.length === 1 ? '' : 's'}</span>` +\n"
+                "        [['busy', 'working'], ['warn', 'waiting'], ['bad', 'stuck']].map(([k, l]) => tally(k) ? `<span class=\"${k}\"><i></i>${tally(k)} ${l}</span>` : '').join('') + (doneT ? `<span class=\"ok\"><i></i>${doneT} done</span>` : '');",
+                "if (many) sum.innerHTML = `<span><b>${cells.length}</b> 个主题</span>` +\n"
+                "        [['busy', '工作中'], ['warn', '等待中'], ['bad', '卡滞']].map(([k, l]) => tally(k) ? `<span class=\"${k}\"><i></i>${tally(k)} ${l}</span>` : '').join('') + (doneT ? `<span class=\"ok\"><i></i>${doneT} 个已完成</span>` : '');",
+            ),
+            (
+                "const label = s => ({working: s.who ? `Working for @${s.who}` : 'Working', wait: `Waiting on @${s.who}`, needs: ui('needs'), issue: 'Stuck', done: 'Done', idle: 'Resting', retired: 'Retired', unborn: 'Not started'}[s.st]);",
+                "const label = s => ({working: s.who ? `正在响应 @${s.who}` : '工作中', wait: `等待 @${s.who} 响应`, needs: ui('needs'), issue: '卡滞', done: '已完成', idle: '空闲待命', retired: '已离队', unborn: '未开始'}[s.st]);",
+            ),
+            (
+                "`<span class=\"hv-cc\">${selC.count == null && selC.total ? `${selC.done} of ${selC.total} done` : `${selC.bees.length} bee${selC.bees.length === 1 ? '' : 's'}`}</span>` +",
+                "`<span class=\"hv-cc\">${selC.count == null && selC.total ? `已完成 ${selC.done} / ${selC.total} 项` : `${selC.bees.length} 个成员`}</span>` +",
+            ),
+            ('title="Close" aria-label="Close"', 'title="关闭" aria-label="关闭"'),
+            ('title="Open @${esc(n)}"', 'title="查看 @${esc(n)}"'),
+            ('No one is on this thread yet.', '当前主题暂未分配成员。'),
+            (
+                '<div class="btn-group hv-zoom" role="group" aria-label="Zoom" hidden><button type="button" class="icon-btn" data-hvz="out" title="Zoom out" aria-label="Zoom out"><svg class="icon" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h9"/></svg></button><button type="button" class="icon-btn" data-hvz="in" title="Zoom in" aria-label="Zoom in"><svg class="icon" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h9M8 3.5v9"/></svg></button><button type="button" class="icon-btn" data-hvz="fit" title="Fit the whole swarm" aria-label="Fit the whole swarm"><svg class="icon" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6V3h3M10 3h3v3M13 10v3h-3M6 13H3v-3"/></svg></button></div></div><div class="hv-view"><div class="hv-stage"><svg class="hv-svg" role="img" aria-label="Where each worker is, by thread"></svg>',
+                '<div class="btn-group hv-zoom" role="group" aria-label="缩放" hidden><button type="button" class="icon-btn" data-hvz="out" title="缩小" aria-label="缩小"><svg class="icon" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h9"/></svg></button><button type="button" class="icon-btn" data-hvz="in" title="放大" aria-label="放大"><svg class="icon" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h9M8 3.5v9"/></svg></button><button type="button" class="icon-btn" data-hvz="fit" title="自适应全览" aria-label="自适应全览"><svg class="icon" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6V3h3M10 3h3v3M13 10v3h-3M6 13H3v-3"/></svg></button></div></div><div class="hv-view"><div class="hv-stage"><svg class="hv-svg" role="img" aria-label="按主题展示各成员当前状态"></svg>',
+            ),
+            (
+                '<div class="hv-key" aria-hidden="true"><span><i class="hv-kd"></i>Tasks done</span><span><i class="hv-km"></i>Message just sent</span><span><i class="hv-kw"></i>Waiting on</span><span class="hv-tk"><i class="hv-sw busy"></i>Working</span><span class="hv-tk"><i class="hv-sw warn"></i>Waiting</span><span class="hv-tk"><i class="hv-sw ok"></i>Done</span></div>',
+                '<div class="hv-key" aria-hidden="true"><span><i class="hv-kd"></i>任务已完成</span><span><i class="hv-km"></i>刚发送消息</span><span><i class="hv-kw"></i>正在等待响应</span><span class="hv-tk"><i class="hv-sw busy"></i>工作中</span><span class="hv-tk"><i class="hv-sw warn"></i>等待中</span><span class="hv-tk"><i class="hv-sw ok"></i>已完成</span></div>',
+            ),
         ),
         True,
     ),
