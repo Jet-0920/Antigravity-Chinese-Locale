@@ -4820,7 +4820,40 @@
     "on empty prompt, sends next in queue": "输入框为空时，立即发送队列中的下一条",
     "Sends after the turn": "当前轮次结束后发送",
     "sends after the turn": "当前轮次结束后发送",
-    "Queues next in queue": "在队列中排队等待下一条发送"
+    "Queues next in queue": "在队列中排队等待下一条发送",
+    "Upgrade to AI Ultra": "升级到 AI Ultra",
+    "upgrade to ai ultra": "升级到 AI Ultra",
+    "Upgrade to AI Pro": "升级到 AI Pro",
+    "upgrade to ai pro": "升级到 AI Pro",
+    "Upgrade to Google AI Ultra": "升级到 Google AI Ultra",
+    "Upgrade to Google AI Pro": "升级到 Google AI Pro",
+    "Upgrade to Ultra": "升级到 Ultra",
+    "Upgrade to Pro": "升级到 Pro",
+    "From settings": "来自设置",
+    "From Settings": "来自设置",
+    "from settings": "来自设置",
+    "Inherited from settings": "继承自设置",
+    "From global settings": "来自全局设置",
+    "From user settings": "来自用户设置",
+    "From workspace settings": "来自工作区设置",
+    "From project settings": "来自项目设置",
+    "From defaults": "来自默认配置",
+    "From workspace": "来自工作区",
+    "From policy": "来自策略配置",
+    "Runs on this machine": "在本机上运行",
+    "runs on this machine": "在本机上运行",
+    "This machine": "这台电脑",
+    "this machine": "这台电脑",
+    "This Machine": "这台电脑",
+    "SSH Host": "SSH 主机",
+    "SSH host": "SSH 主机",
+    "ssh host": "SSH 主机",
+    "SSH Hosts": "SSH 主机",
+    "ssh hosts": "SSH 主机",
+    "Add SSH Host": "添加 SSH 主机",
+    "Add SSH host": "添加 SSH 主机",
+    "Configure SSH Hosts": "配置 SSH 主机",
+    "No SSH hosts configured": "暂未配置 SSH 主机"
   },
   "reverse_map": {
     "始终询问": [
@@ -6842,6 +6875,20 @@
       "Skills Used",
       "Skills used",
       "skills used"
+    ],
+    "SSH 主机": [
+      "SSH Host",
+      "SSH host",
+      "ssh host",
+      "SSH Hosts"
+    ],
+    "这台电脑": [
+      "This Computer",
+      "This computer",
+      "this computer",
+      "This Machine",
+      "This machine",
+      "this machine"
     ]
   },
   "regex_rules": [
