@@ -4917,7 +4917,15 @@
     "Expand Questionnaire": "展开问卷",
     "expand questionnaire": "展开问卷",
     "Previous Question": "上一题",
-    "Next Question": "下一题"
+    "Next Question": "下一题",
+    "Cannot continue as a new conversation while side question is running": "侧边对话运行期间无法作为新会话继续",
+    "cannot continue as a new conversation while side question is running": "侧边对话运行期间无法作为新会话继续",
+    "Cannot continue as a new conversation while side question is running.": "侧边对话运行期间无法作为新会话继续。",
+    "Cannot continue as a new conversation while side conversation is running": "侧边对话运行期间无法作为新会话继续",
+    "Cannot continue as a new conversation while a side question is running": "侧边对话运行期间无法作为新会话继续",
+    "Cannot continue a subagent's side question as a new conversation": "无法将子智能体的侧边对话作为新会话继续",
+    "Stop side conversation": "停止侧边对话",
+    "Stop Side Conversation": "停止侧边对话"
   },
   "reverse_map": {
     "始终询问": [
