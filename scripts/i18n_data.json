@@ -4925,7 +4925,15 @@
     "Cannot continue as a new conversation while a side question is running": "侧边对话运行期间无法作为新会话继续",
     "Cannot continue a subagent's side question as a new conversation": "无法将子智能体的侧边对话作为新会话继续",
     "Stop side conversation": "停止侧边对话",
-    "Stop Side Conversation": "停止侧边对话"
+    "Stop Side Conversation": "停止侧边对话",
+    "Search settings": "搜索设置",
+    "Search Settings": "搜索设置",
+    "search settings": "搜索设置",
+    "Search settings...": "搜索设置...",
+    "Search Settings...": "搜索设置...",
+    "No settings found": "未找到匹配设置",
+    "No matching settings": "无匹配设置项",
+    "No results found": "未找到相关结果"
   },
   "reverse_map": {
     "始终询问": [
