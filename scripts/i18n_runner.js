@@ -234,14 +234,28 @@
                 var tag = curr.tagName;
                 var clsStr = typeof curr.className === "string" ? curr.className : "";
                 var role = typeof curr.getAttribute === "function" ? curr.getAttribute("role") : null;
+                var hasAttrFn = typeof curr.hasAttribute === "function";
 
-                // Message body prose containers: block single-word translation unless directly in a button
+                // Message body prose containers: block single-word translation unless directly in a button or tooltip trigger
                 if (clsStr && RE_PROSE_CLS.test(clsStr)) {
-                    return tag === "BUTTON" || role === "button";
+                    return tag === "BUTTON" || role === "button" || (hasAttrFn && curr.hasAttribute("aria-describedby"));
                 }
                 if (UI_CONTEXT_TAGS[tag]) return true;
                 if (role && UI_CONTEXT_ROLES[role]) return true;
                 if (clsStr && RE_UI_CONTEXT_CLS.test(clsStr)) return true;
+                if (hasAttrFn && (
+                    curr.hasAttribute("data-radix-popper-content-wrapper") ||
+                    curr.hasAttribute("data-floating-ui-portal") ||
+                    curr.hasAttribute("data-side") ||
+                    curr.hasAttribute("data-tooltip") ||
+                    curr.hasAttribute("data-tooltip-content") ||
+                    curr.hasAttribute("title")
+                )) {
+                    return true;
+                }
+                if (typeof curr.getAttribute === "function" && curr.getAttribute("data-slot") === "tooltip-content") {
+                    return true;
+                }
             }
             curr = curr.parentNode;
         }
@@ -400,9 +414,13 @@
     var RE_RECOMMENDED_PREFIX = /^\(Recommended\)\s*(.+)$/i;
     var RE_ENTER_ACTION = /^(Continue|Skip|Submit|Confirm)\s*([↵⏎\u21b5\u23ce])$/i;
     var ENTER_ACTION_ZH_MAP = { "continue": "继续", "skip": "跳过", "submit": "提交", "confirm": "确认" };
-    var RE_ACT_KEY = /^(Comment|Quote|Copy|Edit|Send\s+Message)\s+([A-Z0-9]|Enter|Esc|Ctrl\+(?:Enter|[A-Za-z0-9])|Cmd\+(?:Enter|[A-Za-z0-9])|Alt\+(?:Enter|[A-Za-z0-9])|Shift\+(?:Enter|[A-Za-z0-9])|⌘Enter)$/i;
+    var RE_ACT_KEY = /^(Comment|Quote|Copy(?:\s+image)?|Edit|Send\s+Message|Download(?:\s+image)?|Close(?:\s+preview)?|Zoom\s+in|Zoom\s+out|Reset\s+zoom|Actual\s+size|Fit\s+to\s+(?:screen|window))\s+(\((?:[A-Z0-9+\-=↵]|100%|Esc|Escape|Enter|Space|(?:Ctrl|Cmd|Alt|Shift|Option|Meta|⌘|⌥|⌃|⇧)\s*\+?\s*(?:Enter|Esc|Escape|Space|[A-Za-z0-9+\-=]))\)|[A-Z0-9+\-=↵]|Enter|Esc|Escape|(?:Ctrl|Cmd|Alt|Shift|Option|Meta)\+(?:Enter|Esc|Escape|[A-Za-z0-9+\-=])|⌘(?:Enter|Esc|[A-Za-z0-9+\-=]))$/i;
     var ACT_KEY_ZH_MAP = {
-        "comment": "评论", "quote": "引用", "copy": "复制", "edit": "编辑", "send message": "发送消息"
+        "comment": "评论", "quote": "引用", "copy": "复制", "copy image": "复制图片",
+        "edit": "编辑", "send message": "发送消息", "download": "下载",
+        "download image": "下载图片", "close": "关闭", "close preview": "关闭预览",
+        "zoom in": "放大", "zoom out": "缩小", "reset zoom": "重置缩放",
+        "actual size": "实际大小", "fit to screen": "适应屏幕", "fit to window": "适应窗口"
     };
 
     function getTranslatedText(original, contextNode) {
@@ -903,7 +921,7 @@
     }
 
     // 8. Zero-Flash High-FPS Overlay, Tooltip & Select-Trigger Synchronization
-    var POPUP_SELECTOR = '[data-radix-popper-content-wrapper], [data-floating-ui-portal], [data-testid="context-menu-popup"], [role="tooltip"], .monaco-hover, button[aria-haspopup], [role="combobox"], [data-slot="select-trigger"]';
+    var POPUP_SELECTOR = '[data-radix-popper-content-wrapper], [data-floating-ui-portal], [data-side], [data-testid="context-menu-popup"], [role="tooltip"], .monaco-hover, button[aria-haspopup], [role="combobox"], [data-slot="select-trigger"]';
     var HOVER_CONTROL_SELECTOR = 'button, [role="button"], [role="tooltip"], [role="menuitem"], [data-state], [aria-describedby], [data-tooltip], [data-tooltip-content], [data-title], [title]';
     var observedPopupSet = typeof WeakSet === "function" ? new WeakSet() : null;
     var isPopupTranslating = false;
