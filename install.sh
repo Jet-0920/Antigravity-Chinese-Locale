@@ -50,7 +50,7 @@ DEPLOY_SCRIPT="$SCRIPT_DIR/scripts/deploy_chinese.py"
 
 if [ -f "$DEPLOY_SCRIPT" ]; then
     echo "[*] 正在安装中文汉化包..."
-    "$PY_BIN" "$DEPLOY_SCRIPT"
+    "$PY_BIN" "$DEPLOY_SCRIPT" "$@"
     if [ "$IS_TEMP" -eq 1 ]; then
         rm -rf "$SCRIPT_DIR"
     fi

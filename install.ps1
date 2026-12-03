@@ -1,6 +1,7 @@
 ﻿# Google Antigravity 客户端一键汉化脚本 (PowerShell)
 # Project: https://github.com/Jet-0920/Antigravity-Chinese-Locale
 
+$passArgs = @($args)
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 Write-Host "============================================================" -ForegroundColor Cyan
 Write-Host "  Google Antigravity 客户端一键中文汉化安装器" -ForegroundColor Cyan
@@ -47,7 +48,7 @@ $deployScript = Join-Path $scriptDir "scripts\deploy_chinese.py"
 
 if (Test-Path $deployScript) {
     Write-Host "[*] 正在安装中文汉化包..." -ForegroundColor Yellow
-    python $deployScript
+    python $deployScript @passArgs
     if ($isTemp) {
         Remove-Item -Path $scriptDir -Recurse -Force -ErrorAction SilentlyContinue
     }

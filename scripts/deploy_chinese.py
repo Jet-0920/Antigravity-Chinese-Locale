@@ -859,12 +859,30 @@ def patchSwarmSidecar():
             try:
                 with open(target, "r", encoding="utf-8") as f:
                     original = f.read()
+                unmatched = [src for src, rep in replacements if src not in original and rep not in original]
                 updated = apply_replacements(original, replacements)
                 if updated != original:
+                    if filename.endswith(".js"):
+                        chk_fd, chk_path = tempfile.mkstemp(suffix=".js", prefix="swarm_chk_")
+                        try:
+                            with os.fdopen(chk_fd, "w", encoding="utf-8") as tf:
+                                tf.write(updated)
+                            chk = subprocess.run(["node", "--check", chk_path], capture_output=True, text=True)
+                            if chk.returncode != 0:
+                                print(f"[!] Swarm board {filename} syntax check failed; skipping write:\n{chk.stderr}")
+                                continue
+                        finally:
+                            try:
+                                os.remove(chk_path)
+                            except OSError:
+                                pass
                     with open(target, "w", encoding="utf-8") as f:
                         f.write(updated)
                 if log_success:
                     print(f"[✓] Swarm board {filename} localized: {sb_dir}")
+                if unmatched:
+                    preview = unmatched[0].splitlines()[0][:60]
+                    print(f"[!] Notice: Swarm board {filename}: {len(unmatched)} rule(s) unmatched (first: {preview!r})")
             except Exception as e:
                 print(f"[!] Notice: Swarm board {filename} patch skipped: {e}")
 

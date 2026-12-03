@@ -28,10 +28,10 @@ if %errorlevel% neq 0 (
     exit /b 1
 )
 
-:: 3. 运行核心安装脚本
+:: 3. 运行核心安装脚本（支持透传 --hot / --dry-run / --offline 等参数）
 echo [*] 正在安装中文汉化包...
 echo.
-python "%~dp0scripts\deploy_chinese.py"
+python "%~dp0scripts\deploy_chinese.py" %*
 
 echo.
 echo ============================================================
