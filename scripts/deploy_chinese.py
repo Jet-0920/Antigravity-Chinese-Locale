@@ -19,10 +19,12 @@ Features:
 - Atomic replacement of app.asar & app.asar.unpacked
 """
 
+import argparse
 import json
 import os
 import re
 import shutil
+import struct
 import subprocess
 import sys
 import tempfile
@@ -348,7 +350,35 @@ UTILS_INJECT_CODE = (
     "        '        if (typeof window.__antigravity_cleanup_i18n === \"function\") {\\n' +\n"
     "        '            try { window.__antigravity_cleanup_i18n(); } catch(e) {}\\n' +\n"
     "        '        }\\n' +\n"
+    "        '        if (window.__antigravity_live_i18n_instance && typeof window.__antigravity_live_i18n_instance.stop === \"function\") {\\n' +\n"
+    "        '            try { window.__antigravity_live_i18n_instance.stop(); } catch(e) {}\\n' +\n"
+    "        '            window.__antigravity_live_i18n_instance = null;\\n' +\n"
+    "        '        }\\n' +\n"
+    "        '        window.__antigravity_i18n_runner_active = false;\\n' +\n"
     "        runnerCode + '\\n' +\n"
+    "        '        if (!window.__antigravity_i18n_runner_active && typeof globalThis !== \"undefined\" && globalThis.LiveI18n && typeof globalThis.LiveI18n.start === \"function\") {\\n' +\n"
+    "        '            var _liveRoot = (typeof document !== \"undefined\") ? (document.documentElement || document.body) : null;\\n' +\n"
+    "        '            if (_liveRoot) {\\n' +\n"
+    "        '                var _liveInst = globalThis.LiveI18n.start({ root: _liveRoot, dictionary: _i18n_data, patchMapPrototype: true, preserveSourcesOnStop: true });\\n' +\n"
+    "        '                window.__antigravity_live_i18n_instance = _liveInst;\\n' +\n"
+    "        '                window.__antigravity_i18n_runner_active = true;\\n' +\n"
+    "        '                window.__antigravity_reload_i18n = function(nextDict) {\\n' +\n"
+    "        '                    var next = (nextDict && typeof nextDict === \"object\") ? nextDict : window.__ANTIGRAVITY_I18N_DATA__;\\n' +\n"
+    "        '                    window.__ANTIGRAVITY_I18N_DATA__ = next;\\n' +\n"
+    "        '                    if (_liveInst && typeof _liveInst.reload === \"function\") _liveInst.reload(next);\\n' +\n"
+    "        '                };\\n' +\n"
+    "        '                window.__antigravity_translateWholePage = function() {\\n' +\n"
+    "        '                    if (_liveInst && typeof _liveInst.refresh === \"function\") _liveInst.refresh();\\n' +\n"
+    "        '                };\\n' +\n"
+    "        '                window.__antigravity_getTranslatedText = function(text, ctx) {\\n' +\n"
+    "        '                    return (_liveInst && typeof _liveInst.translateText === \"function\") ? _liveInst.translateText(text, ctx) : text;\\n' +\n"
+    "        '                };\\n' +\n"
+    "        '                window.__antigravity_cleanup_i18n = function() {\\n' +\n"
+    "        '                    if (_liveInst && typeof _liveInst.stop === \"function\") _liveInst.stop();\\n' +\n"
+    "        '                    window.__antigravity_i18n_runner_active = false;\\n' +\n"
+    "        '                };\\n' +\n"
+    "        '            }\\n' +\n"
+    "        '        }\\n' +\n"
     "        '    } catch(e) {\\n' +\n"
     "        '        console.error(' + JSON.stringify(errPrefix) + ', e);\\n' +\n"
     "        '    }\\n' +\n"
@@ -453,7 +483,9 @@ UTILS_INJECT_CODE = (
     "                        '    try {\\n' +\n"
     "                        '        var d = ' + JSON.stringify(dict) + ';\\n' +\n"
     "                        '        window.__ANTIGRAVITY_I18N_DATA__ = d;\\n' +\n"
-    "                        '        if (typeof window.__antigravity_reload_i18n === \"function\") {\\n' +\n"
+    "                        '        if (window.__antigravity_live_i18n_instance && typeof window.__antigravity_live_i18n_instance.reload === \"function\") {\\n' +\n"
+    "                        '            window.__antigravity_live_i18n_instance.reload(d);\\n' +\n"
+    "                        '        } else if (typeof window.__antigravity_reload_i18n === \"function\") {\\n' +\n"
     "                        '            window.__antigravity_reload_i18n(d);\\n' +\n"
     "                        '        } else if (typeof window.__antigravity_translateWholePage === \"function\") {\\n' +\n"
     "                        '            window.__antigravity_translateWholePage();\\n' +\n"
@@ -855,10 +887,27 @@ def broadcast_cdp(script_dir):
             rn_str = f.read()
 
         full_code = (
-            "window.__ANTIGRAVITY_I18N_DATA__ = " + dt_str + ";\n"
+            "(function(){\n"
+            + "var _i18n_data = " + dt_str + ";\n"
+            + "window.__ANTIGRAVITY_I18N_DATA__ = _i18n_data;\n"
             + "if (typeof window.__antigravity_cleanup_i18n === 'function') { try { window.__antigravity_cleanup_i18n(); } catch(e) {} }\n"
+            + "if (window.__antigravity_live_i18n_instance && typeof window.__antigravity_live_i18n_instance.stop === 'function') { try { window.__antigravity_live_i18n_instance.stop(); } catch(e) {} window.__antigravity_live_i18n_instance = null; }\n"
+            + "window.__antigravity_i18n_runner_active = false;\n"
             + rn_str
             + "\n"
+            + "if (!window.__antigravity_i18n_runner_active && typeof globalThis !== 'undefined' && globalThis.LiveI18n && typeof globalThis.LiveI18n.start === 'function') {\n"
+            + "    var _liveRoot = (typeof document !== 'undefined') ? (document.documentElement || document.body) : null;\n"
+            + "    if (_liveRoot) {\n"
+            + "        var _liveInst = globalThis.LiveI18n.start({ root: _liveRoot, dictionary: _i18n_data, patchMapPrototype: true, preserveSourcesOnStop: true });\n"
+            + "        window.__antigravity_live_i18n_instance = _liveInst;\n"
+            + "        window.__antigravity_i18n_runner_active = true;\n"
+            + "        window.__antigravity_reload_i18n = function(nextDict) { var next = (nextDict && typeof nextDict === 'object') ? nextDict : window.__ANTIGRAVITY_I18N_DATA__; window.__ANTIGRAVITY_I18N_DATA__ = next; if (_liveInst && typeof _liveInst.reload === 'function') _liveInst.reload(next); };\n"
+            + "        window.__antigravity_translateWholePage = function() { if (_liveInst && typeof _liveInst.refresh === 'function') _liveInst.refresh(); };\n"
+            + "        window.__antigravity_getTranslatedText = function(text, ctx) { return (_liveInst && typeof _liveInst.translateText === 'function') ? _liveInst.translateText(text, ctx) : text; };\n"
+            + "        window.__antigravity_cleanup_i18n = function() { if (_liveInst && typeof _liveInst.stop === 'function') _liveInst.stop(); window.__antigravity_i18n_runner_active = false; };\n"
+            + "    }\n"
+            + "}\n"
+            + "})();\n"
         )
 
         hot_targets = [
@@ -983,11 +1032,264 @@ def ensure_pristine_backup(target_asar, backup_asar):
         print("[✓] Pristine official backup detected (app.asar.bak).")
 
 
+def parse_args(argv=None):
+    """Parse CLI flags before probing Antigravity paths or mutating backups."""
+    parser = argparse.ArgumentParser(
+        description="Google Antigravity Chinese Localization Installer",
+        add_help=False,
+    )
+    parser.add_argument("--help", action="help", help="Show this help message and exit.")
+    parser.add_argument("-h", "--hot", action="store_true", dest="hot", help="Hot-reload i18n sources and broadcast via CDP.")
+    parser.add_argument("--dry-run", action="store_true", help="Run patching and syntax gatekeepers in a temp sandbox without touching production files.")
+    parser.add_argument("--offline", action="store_true", help="Run strictly offline without network npx calls or touching installed Antigravity when using synthetic fixture / --dist-dir.")
+    parser.add_argument("--source-asar", default=None, help="Path to a source app.asar to inspect/patch.")
+    parser.add_argument("--dist-dir", default=None, help="Path to an extracted dist directory to copy into sandbox, patch, and syntax-check.")
+    parser.add_argument("--resources-dir", default=None, help="Explicit Antigravity resources directory path.")
+    return parser.parse_args(argv)
+
+
+def _resolve_resources_dir(explicit_dir=None, allow_prompt=True):
+    """Resolve and validate the Antigravity resources directory."""
+    if explicit_dir:
+        if is_valid_resources_dir(explicit_dir):
+            return explicit_dir
+        print(f"[Error] Invalid --resources-dir or app.asar / app.asar.bak not found: {explicit_dir}")
+        sys.exit(1)
+
+    resources_dir = find_antigravity_resources()
+    if not resources_dir:
+        print("[!] Antigravity installation not detected in standard path.")
+        if not allow_prompt:
+            print("[Error] Cannot prompt for resources path in offline mode; pass --resources-dir, --source-asar, or --dist-dir.")
+            sys.exit(1)
+        user_in = input("Please input the 'resources' folder path of Antigravity: ").strip()
+        if is_valid_resources_dir(user_in):
+            resources_dir = user_in
+        else:
+            print("[Error] Invalid path or app.asar / app.asar.bak not found.")
+            sys.exit(1)
+    return resources_dir
+
+
+def _extract_asar_python(asar_path, extract_dir):
+    """Pure-Python read-only ASAR archive extractor for offline environments."""
+    root_abs = os.path.abspath(extract_dir)
+    unpacked_root = asar_path + ".unpacked"
+
+    with open(asar_path, "rb") as af:
+        prefix = af.read(16)
+        if len(prefix) < 16:
+            raise ValueError(f"Invalid ASAR header in {asar_path}")
+        _, header_size, _, json_len = struct.unpack("<IIII", prefix)
+        header_json = af.read(json_len).decode("utf-8")
+        tree = json.loads(header_json)
+        data_offset = 8 + header_size
+
+        def walk_node(node, rel_parts):
+            files = node.get("files")
+            if isinstance(files, dict):
+                if rel_parts:
+                    dir_path = os.path.abspath(os.path.join(root_abs, *rel_parts))
+                    if os.path.commonpath([root_abs, dir_path]) != root_abs:
+                        raise ValueError(f"Unsafe ASAR directory path: {rel_parts}")
+                    os.makedirs(dir_path, exist_ok=True)
+                for name, child in files.items():
+                    walk_node(child, rel_parts + [name])
+                return
+
+            if node.get("link") is not None:
+                return
+
+            dest_path = os.path.abspath(os.path.join(root_abs, *rel_parts))
+            if os.path.commonpath([root_abs, dest_path]) != root_abs:
+                raise ValueError(f"Unsafe ASAR file path: {rel_parts}")
+            os.makedirs(os.path.dirname(dest_path), exist_ok=True)
+
+            if node.get("unpacked"):
+                src_unpacked = os.path.join(unpacked_root, *rel_parts)
+                if os.path.exists(src_unpacked):
+                    shutil.copy2(src_unpacked, dest_path)
+                return
+
+            size = int(node.get("size", 0))
+            offset = int(node.get("offset", 0))
+            af.seek(data_offset + offset)
+            payload = af.read(size)
+            with open(dest_path, "wb") as out_f:
+                out_f.write(payload)
+
+        walk_node(tree, [])
+
+
+def extract_asar_archive(asar_path, extract_dir, offline=False):
+    """Extract an ASAR archive without network calls when offline."""
+    local_asar = shutil.which("asar")
+    if local_asar:
+        subprocess.run([local_asar, "extract", asar_path, extract_dir], check=True)
+        return
+    if offline:
+        _extract_asar_python(asar_path, extract_dir)
+        return
+    npx_bin = shutil.which("npx") or ("npx.cmd" if sys.platform == "win32" else "npx")
+    subprocess.run([npx_bin, "--yes", "@electron/asar", "extract", asar_path, extract_dir], check=True)
+
+
+def pack_asar_archive(extract_dir, output_asar, unpack_dir="node_modules/chrome-devtools-mcp", offline=False):
+    """Pack extracted files into an ASAR archive."""
+    local_asar = shutil.which("asar")
+    if local_asar:
+        subprocess.run([local_asar, "pack", extract_dir, output_asar, "--unpack-dir", unpack_dir], check=True)
+        return
+    if offline:
+        print("[Error] Local 'asar' CLI is required to pack app.asar in --offline mode without network npx.")
+        sys.exit(1)
+    npx_bin = shutil.which("npx") or ("npx.cmd" if sys.platform == "win32" else "npx")
+    subprocess.run(
+        [npx_bin, "--yes", "@electron/asar", "pack", extract_dir, output_asar, "--unpack-dir", unpack_dir],
+        check=True,
+    )
+
+
+def _create_synthetic_dist_fixture(dist_dir):
+    """Create a minimal synthetic dist/ fixture covering all patch targets for offline dry-run verification."""
+    files = {
+        "utils.js": (
+            "function registerWindowWebContents(win, hubContents) {\n"
+            "    return Boolean(win && hubContents);\n"
+            "}\n"
+            "function getHubWebContents(win) {\n"
+            "    return win ? win.webContents : null;\n"
+            "}\n"
+            "function initWindow(win, hubContents) {\n"
+            "    registerWindowWebContents(win, hubContents);\n"
+            "    if (win && win.webContents) {\n"
+            "        win.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));\n"
+            "    }\n"
+            "    const wins = [win];\n"
+            "    if (wins[0]) {\n"
+            "        wins[0].focus();\n"
+            "    }\n"
+            "}\n"
+            "exports.initWindow = initWindow;\n"
+        ),
+        "main.js": (
+            "const electron_1 = require('electron');\n"
+            "const utils_1 = require('./utils');\n"
+            "electron_1.app.whenReady().then(async () => {\n"
+            "    const trayItems = [\n"
+            "        { label: 'No agents running', enabled: false },\n"
+            "        { label: `Open ${electron_1.app.getName()}` },\n"
+            "        { label: 'New Window' },\n"
+            "        { label: 'Quit' }\n"
+            "    ];\n"
+            "    const dialogs = [\n"
+            "        { title: 'Confirm Quit', message: 'Are you sure you want to quit?', detail: 'There may be agents or background tasks running.' },\n"
+            "        { title: 'WSL distro not found', detail: 'Antigravity opened on Windows instead.' }\n"
+            "    ];\n"
+            "    return { trayItems, dialogs, utils_1 };\n"
+            "});\n"
+        ),
+        "menu.js": (
+            "const electron_1 = require('electron');\n"
+            "function addItemToSubmenu(appMenu, submenuLabel, position, item) {\n"
+            "    const submenuItem = appMenu.items.find((item) => item.label === submenuLabel);\n"
+            "    if (!submenuItem?.submenu) {\n"
+            "        return;\n"
+            "    }\n"
+            "    submenuItem.submenu.insert(position, item);\n"
+            "}\n"
+            "function setupApplicationMenu() {\n"
+            "    const template = [\n"
+            "        { label: 'File', submenu: [{ label: 'New Window' }, { label: 'Connect to WSL' }, { label: 'Reopen Locally' }] },\n"
+            "        { label: 'Help', submenu: [{ label: 'Docs' }] }\n"
+            "    ];\n"
+            "    const menu = electron_1.Menu.buildFromTemplate(template);\n"
+            "    electron_1.Menu.setApplicationMenu(menu);\n"
+            "    // Asynchronously adds \"Connect to WSL\"\n"
+            "    electron_1.Menu.setApplicationMenu(menu);\n"
+            "}\n"
+            "exports.setupApplicationMenu = setupApplicationMenu;\n"
+        ),
+        "tray.js": (
+            "let tray = null;\n"
+            "let contextMenu = null;\n"
+            "function updateTrayAgentCount(count) {\n"
+            "    const label = (count > 0 ? `${count}` : 'No') + ' agent' + (count === 1 ? '' : 's') + ' running';\n"
+            "    const fallback = 'No agents running';\n"
+            "    return { label, fallback };\n"
+            "}\n"
+            "exports.updateTrayAgentCount = updateTrayAgentCount;\n"
+        ),
+        "updater.js": (
+            "var MenuUpdateStep;\n"
+            "(function (MenuUpdateStep) {\n"
+            "    MenuUpdateStep[\"CheckForUpdates\"] = \"Check for Updates\";\n"
+            "    MenuUpdateStep[\"CheckingForUpdates\"] = \"Checking for Updates...\";\n"
+            "    MenuUpdateStep[\"DownloadingUpdate\"] = \"Downloading Update...\";\n"
+            "    MenuUpdateStep[\"RestartToUpdate\"] = \"Restart to Update\";\n"
+            "})(MenuUpdateStep || (MenuUpdateStep = {}));\n"
+            "function showNoUpdatesDialog() {\n"
+            "    return {\n"
+            "        title: 'Check for Updates',\n"
+            "        message: 'No updates available',\n"
+            "    };\n"
+            "}\n"
+            "exports.MenuUpdateStep = MenuUpdateStep;\n"
+            "exports.showNoUpdatesDialog = showNoUpdatesDialog;\n"
+        ),
+        "ipcHandlers.js": (
+            "function showContextMenu(win, activeContextMenu, items) {\n"
+            "    activeContextMenu?.closePopup?.(win);\n"
+            "    return items;\n"
+            "}\n"
+            "exports.showContextMenu = showContextMenu;\n"
+        ),
+        "computer/hud.js": (
+            "const hudHtml = `<!doctype html><html><head><title>AGY Desktop HUD</title></head><body><div id=\"status\">AGY is controlling your computer</div><button id=\"stop\" type=\"button\">Stop</button><button id=\"resume\" type=\"button\">Resume</button></body></html>`;\n"
+            "function updateEndButton(end, stopped) {\n"
+            "    if (stopped) { end.textContent = 'Stopped'; } else { end.textContent = 'Stop'; }\n"
+            "}\n"
+            "const hudWindowOptions = { title: 'AGY Desktop HUD' };\n"
+            "exports.hudHtml = hudHtml;\n"
+            "exports.updateEndButton = updateEndButton;\n"
+            "exports.hudWindowOptions = hudWindowOptions;\n"
+        ),
+        "computer/hudState.js": (
+            "function formatHudStatus(state, name) {\n"
+            "    if (state === 'takeover') return 'You took over — agent stopped';\n"
+            "    if (state === 'stopped') return 'Agent stopped';\n"
+            "    if (state === 'idle') return 'Agent idle';\n"
+            "    if (state === 'bg_app') return `AGY working in ${name} (background)`;\n"
+            "    if (state === 'bg') return 'AGY working in the background';\n"
+            "    return 'AGY is controlling your computer';\n"
+            "}\n"
+            "exports.formatHudStatus = formatHudStatus;\n"
+        ),
+    }
+    for rel_path, content in files.items():
+        full_path = os.path.join(dist_dir, *rel_path.split("/"))
+        os.makedirs(os.path.dirname(full_path), exist_ok=True)
+        with open(full_path, "w", encoding="utf-8") as f:
+            f.write(content)
+
+
 def main():
+    args = parse_args()
+
     print("=" * 60)
     print("  Google Antigravity Chinese Localization Installer")
     print("  Google Antigravity 客户端一键中文汉化工具")
     print("=" * 60)
+
+    if args.hot and args.dry_run:
+        print("[Error] --hot cannot be combined with --dry-run.")
+        sys.exit(1)
+    if args.hot and args.offline:
+        print("[Error] --hot cannot be combined with --offline.")
+        sys.exit(1)
+    if args.dist_dir and not args.dry_run:
+        print("[Error] --dist-dir is only supported with --dry-run.")
+        sys.exit(1)
 
     # 1. 检查 Node.js 环境
     try:
@@ -1000,25 +1302,7 @@ def main():
         print("[Error] Node.js executable not found in PATH. Please install Node.js.")
         sys.exit(1)
 
-    # 2. 定位资源目录
-    resources_dir = find_antigravity_resources()
-    if not resources_dir:
-        print("[!] Antigravity installation not detected in standard path.")
-        user_in = input("Please input the 'resources' folder path of Antigravity: ").strip()
-        if is_valid_resources_dir(user_in):
-            resources_dir = user_in
-        else:
-            print("[Error] Invalid path or app.asar / app.asar.bak not found.")
-            sys.exit(1)
-
-    print(f"[✓] Antigravity resources found: {resources_dir}")
-    target_asar = os.path.join(resources_dir, "app.asar")
-    backup_asar = os.path.join(resources_dir, "app.asar.bak")
-
-    # 3. 官方原版纯净备份确立 (app.asar.bak 作为不可变源语料；若检测到官方版本更新覆盖了 app.asar 则自动刷新备份)
-    ensure_pristine_backup(target_asar, backup_asar)
-
-    # 4. 校验本地词库与执行脚本
+    # 2. 校验本地词库与执行脚本
     script_dir = os.path.dirname(os.path.abspath(__file__))
     i18n_runner_src = os.path.join(script_dir, "i18n_runner.js")
     i18n_data_src = os.path.join(script_dir, "i18n_data.json")
@@ -1027,23 +1311,70 @@ def main():
         print("[Error] Missing i18n_runner.js or i18n_data.json in scripts directory.")
         sys.exit(1)
 
-    # 检查是否为极速热更新模式 (--hot)
-    if "--hot" in sys.argv or "-h" in sys.argv:
-        print("[*] 正在执行极速无缝热更新 (--hot模式)...")
-        patchSwarmSidecar()
-        live_json, live_runner = sync_live_sources(resources_dir, i18n_data_src, i18n_runner_src)
-        print(f"[✓] 外部双物理热重载源已就绪: {live_json} & {live_runner}")
-        broadcast_cdp(script_dir)
-        print("=" * 60)
-        print("  [✓] 极速热更新完成！修改已推送至物理热更新源与全部活跃页面。")
-        print("=" * 60)
-        return
+    resources_dir = None
+    target_asar = None
+    backup_asar = None
+    source_asar = None
+    dry_run_mode = None
 
-    is_dry_run = "--dry-run" in sys.argv
-    if is_dry_run:
-        print("[*] 正在以 Dry-Run 沙箱模拟模式运行，绝不覆盖生产环境 app.asar ...")
+    if args.dry_run:
+        print("[*] 正在以 Dry-Run 沙箱模拟模式运行，绝不修改生产环境或创建 app.asar.bak ...")
+        if args.dist_dir:
+            if not os.path.isdir(args.dist_dir):
+                print(f"[Error] Invalid --dist-dir directory: {args.dist_dir}")
+                sys.exit(1)
+            dry_run_mode = "dist_dir"
+            print(f"[✓] Dry-run using sandbox copy of --dist-dir: {args.dist_dir}")
+        elif args.source_asar:
+            if not os.path.isfile(args.source_asar):
+                print(f"[Error] Invalid --source-asar file: {args.source_asar}")
+                sys.exit(1)
+            source_asar = args.source_asar
+            dry_run_mode = "source_asar"
+            print(f"[✓] Dry-run inspecting --source-asar (read-only): {source_asar}")
+        elif args.offline and not args.resources_dir:
+            dry_run_mode = "synthetic"
+            print("[✓] Dry-run offline synthetic fixture mode (zero reads/writes to installed client).")
+        else:
+            resources_dir = _resolve_resources_dir(args.resources_dir, allow_prompt=not args.offline)
+            print(f"[✓] Antigravity resources found (read-only dry-run): {resources_dir}")
+            target_asar = os.path.join(resources_dir, "app.asar")
+            backup_asar = os.path.join(resources_dir, "app.asar.bak")
+            source_asar = backup_asar if os.path.exists(backup_asar) else target_asar
+            if not os.path.exists(source_asar):
+                print(f"[Error] Neither app.asar.bak nor app.asar found in {resources_dir}")
+                sys.exit(1)
+            dry_run_mode = "resources_asar"
+            print(f"[✓] Dry-run inspecting read-only ASAR: {source_asar}")
+    else:
+        resources_dir = _resolve_resources_dir(args.resources_dir, allow_prompt=not args.offline)
+        print(f"[✓] Antigravity resources found: {resources_dir}")
+        target_asar = os.path.join(resources_dir, "app.asar")
+        backup_asar = os.path.join(resources_dir, "app.asar.bak")
 
-    npx_bin = "npx.cmd" if sys.platform == "win32" else "npx"
+        # 官方原版纯净备份确立 (仅在非 dry-run 模式下运行；若检测到官方版本更新覆盖了 app.asar 则自动刷新备份)
+        if os.path.exists(target_asar) or not args.source_asar:
+            ensure_pristine_backup(target_asar, backup_asar)
+
+        if args.hot:
+            print("[*] 正在执行极速无缝热更新 (--hot模式)...")
+            patchSwarmSidecar()
+            live_json, live_runner = sync_live_sources(resources_dir, i18n_data_src, i18n_runner_src)
+            print(f"[✓] 外部双物理热重载源已就绪: {live_json} & {live_runner}")
+            broadcast_cdp(script_dir)
+            print("=" * 60)
+            print("  [✓] 极速热更新完成！修改已推送至物理热更新源与全部活跃页面。")
+            print("=" * 60)
+            return
+
+        if args.source_asar:
+            if not os.path.isfile(args.source_asar):
+                print(f"[Error] Invalid --source-asar file: {args.source_asar}")
+                sys.exit(1)
+            source_asar = args.source_asar
+        else:
+            source_asar = backup_asar
+
     work_dir = tempfile.mkdtemp(prefix="antigravity_i18n_")
     clean_sandbox = os.path.join(work_dir, "sandbox")
     extract_dir = os.path.join(work_dir, "extract")
@@ -1051,21 +1382,31 @@ def main():
     os.makedirs(extract_dir, exist_ok=True)
 
     try:
-        # 4.1 纯净解包：从不可变的 backup_asar 解包，从物理根源彻底消除 6 重监听器泄漏与累积污染
-        clean_src_asar = os.path.join(clean_sandbox, "clean_src.asar")
-        shutil.copy2(backup_asar, clean_src_asar)
-
-        target_unpacked = target_asar + ".unpacked"
-        clean_src_unpacked = clean_src_asar + ".unpacked"
-        # 严禁使用 mklink /J 或 symlink！采用安全的物理隔离 copytree，杜绝 finally rmtree 穿透删除生产环境
-        if os.path.exists(target_unpacked):
-            shutil.copytree(target_unpacked, clean_src_unpacked)
-
-        print("[*] Extracting pristine official backup (clean_src.asar) into temporary sandbox...")
-        subprocess.run(f'{npx_bin} --yes @electron/asar extract "{clean_src_asar}" "{extract_dir}"', shell=True, check=True)
-
         dist_dir = os.path.join(extract_dir, "dist")
-        os.makedirs(dist_dir, exist_ok=True)
+        if dry_run_mode == "dist_dir":
+            shutil.copytree(args.dist_dir, dist_dir)
+        elif dry_run_mode == "synthetic":
+            os.makedirs(dist_dir, exist_ok=True)
+            _create_synthetic_dist_fixture(dist_dir)
+        else:
+            # 纯净解包：从不可变的 source_asar/backup_asar 解包，从物理根源彻底消除多重监听器泄漏与累积污染
+            clean_src_asar = os.path.join(clean_sandbox, "clean_src.asar")
+            shutil.copy2(source_asar, clean_src_asar)
+
+            source_unpacked = (
+                (target_asar + ".unpacked")
+                if (dry_run_mode == "resources_asar" or (not args.dry_run and not args.source_asar))
+                else (source_asar + ".unpacked")
+            )
+            clean_src_unpacked = clean_src_asar + ".unpacked"
+            # 严禁使用 mklink /J 或 symlink！采用安全的物理隔离 copytree，杜绝 finally rmtree 穿透删除生产环境
+            if source_unpacked and os.path.exists(source_unpacked):
+                shutil.copytree(source_unpacked, clean_src_unpacked)
+
+            print("[*] Extracting source archive (clean_src.asar) into temporary sandbox...")
+            extract_asar_archive(clean_src_asar, extract_dir, offline=args.offline)
+            os.makedirs(dist_dir, exist_ok=True)
+
         shutil.copy2(i18n_runner_src, os.path.join(dist_dir, "i18n_runner.js"))
         shutil.copy2(i18n_data_src, os.path.join(dist_dir, "i18n_data.json"))
 
@@ -1080,7 +1421,7 @@ def main():
         # 5. 严格语法检查门禁 (node --check + vm.Script)
         run_syntax_gatekeepers(modified_files, i18n_data_src, i18n_runner_src)
 
-        if is_dry_run:
+        if args.dry_run:
             print("[*] [Dry-Run] 沙箱全流程模拟与语法门禁验证 100% 成功！")
             return
 
@@ -1091,13 +1432,10 @@ def main():
         temp_unpacked = temp_pack + ".unpacked"
 
         print("[*] Packaging modified files into asar...")
-        subprocess.run(
-            f'{npx_bin} --yes @electron/asar pack "{extract_dir}" "{temp_pack}" --unpack-dir "node_modules/chrome-devtools-mcp"',
-            shell=True,
-            check=True,
-        )
+        pack_asar_archive(extract_dir, temp_pack, offline=args.offline)
 
         # 7. 原子替换生产文件
+        target_unpacked = target_asar + ".unpacked"
         if os.path.exists(temp_unpacked):
             if os.path.exists(target_unpacked):
                 shutil.rmtree(target_unpacked)
@@ -1114,7 +1452,8 @@ def main():
             print("[!] Warning initializing live sources:", e)
 
         # 8. 触发 CDP 实时全量热注入（覆盖所有 page 与 swarm 插件 iframe）
-        broadcast_cdp(script_dir)
+        if not args.offline:
+            broadcast_cdp(script_dir)
 
         print("\n" + "=" * 60)
         print("  汉化部署成功！欢迎体验全中文版 Antigravity。")
