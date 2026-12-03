@@ -2,24 +2,26 @@
 
 # Antigravity Chinese Locale
 
-**Google Antigravity 客户端中文汉化补丁**
+**Google Antigravity 客户端深度中文汉化工程**
 
-[![Release](https://img.shields.io/badge/Release-v2.5-10B981.svg?style=flat-square)](https://github.com/Jet-0920/Antigravity-Chinese-Locale/releases)
-[![Dictionary](https://img.shields.io/badge/Dictionary-4%2C000%2B%20Terms-2563EB.svg?style=flat-square)](scripts/i18n_data.json)
+[![Engine](https://img.shields.io/badge/Engine-v5.0%20Time--Sliced-10B981.svg?style=flat-square)](#核心特色)
+[![Dictionary](https://img.shields.io/badge/Dictionary-4%2C959%20Exact%20%7C%20261%20Regex-2563EB.svg?style=flat-square)](scripts/i18n_data.json)
 [![Hot Reload](https://img.shields.io/badge/Hot%20Reload-Live%20Bridge%20(--hot)-059669.svg?style=flat-square)](#核心特色)
+[![Offline Tests](https://img.shields.io/badge/Tests-Rule%20Parity%20%26%20Playwright-0EA5E9.svg?style=flat-square)](#离线验证与性能基准)
 [![License](https://img.shields.io/badge/License-MIT-4B5563.svg?style=flat-square)](LICENSE)
 [![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20macOS%20%7C%20Linux-6366F1.svg?style=flat-square)](#运行环境要求)
 
 <p align="center">
-  专为 Google Antigravity 打造的中文汉化包。<br>
-  重点解决普通汉化常见的“重启变回英文”、“下拉菜单卡死”、“滑动时偶发闪现英文”等问题，装完即用、长久稳定。
+  专为 Google Antigravity 打造的持久化中文汉化与低卡顿运行时调度套件。<br>
+  采用限时分批 DOM 调度引擎、可逆状态追踪与双物理热重载通道，兼顾全界面中文覆盖与丝滑交互体验。
 </p>
 
 [核心特色](#核心特色) • 
 [让智能体自动汉化](#让智能体自动汉化) • 
 [手动安装指南](#手动安装指南) • 
 [方案对比](#方案对比) • 
-[它是怎么工作的？](#它是怎么工作的安全机制) • 
+[工作原理与安全机制](#工作原理与安全机制) • 
+[离线验证与性能基准](#离线验证与性能基准) • 
 [常见问题](#常见问题)
 
 </div>
@@ -66,10 +68,9 @@
 > ```
 > 
 > **脚本保障**：
-> - 自动查找 Windows / macOS / Linux 客户端安装目录；
-> - 安装前自动创建官方原版备份 `app.asar.bak`；
-> - 写入前会自动运行 `node --check` 语法检查，确保客户端 100% 能正常启动；
-> - 尝试通过 CDP 协议向当前活跃窗口发送实时更新信号。
+> - 自动查找 Windows / macOS / Linux 客户端安装目录，检测到官方版本更新时自动刷新原版备份 `app.asar.bak`；
+> - 写入前执行双阶段语法门禁（`node --check` + 注入载荷 `vm.Script` 编译校验），零报错才允许替换；
+> - 支持 `--hot` 外部物理热重载、Swarm 协作看板联动汉化，以及 `--dry-run` / `--offline` 沙箱预检。
 <!-- ANTIGRAVITY_AGENT_INSTRUCTIONS_END -->
 
 ---
@@ -108,9 +109,15 @@
 git clone https://github.com/Jet-0920/Antigravity-Chinese-Locale.git
 cd Antigravity-Chinese-Locale
 
-# Windows 执行：
+# 常规全量部署：
 python scripts\deploy_chinese.py
 # 或运行：.\install.ps1
+
+# 仅推送词库与执行器热更新（无需重启客户端）：
+python scripts\deploy_chinese.py --hot
+
+# 离线安全预检（不探测也不写入客户端安装目录）：
+python scripts\deploy_chinese.py --offline --dry-run
 
 # macOS / Linux 执行：
 chmod +x install.sh && ./install.sh
@@ -121,55 +128,78 @@ chmod +x install.sh && ./install.sh
 
 ## 核心特色
 
-| 常见痛点 | 本项目解决效果 |
+| 常见痛点 | 本项目解决效果（v5.0 架构） |
 | :--- | :--- |
-| **覆盖全面 (4,000+ 精准词条)** | 汉化了常规设置、快捷键、模型用量、定时任务、插件市场、右键菜单、语音通话控制面板以及最新版桌面悬浮条（HUD）等全部界面。 |
-| **外部物理热重载与闭环自愈** | 构建了外部物理热重载桥梁（`resources/i18n_live.json` 物理文件监听 + 跨窗口原生广播 + 闭环自愈重译算法）。支持 `python scripts/deploy_chinese.py --hot` 秒级无感热更新，免退出托盘，界面即刻原地换成新中文。 |
-| **三键滑动不闪退英文** | 鼠标在“复制”、“好评”、“差评”几个紧挨着的按钮间快速划过时，提示文字依然稳定显示中文，绝不闪现英文。 |
-| **重启 / 唤醒不失效** | 无论彻底退出重新打开软件、最小化到托盘后再点开，还是在页面之间来回跳转，都能长久保持全中文。 |
-| **下拉菜单与弹窗不卡死** | 底层做了双向数据桥接，选择中文选项时程序能正确识别对应英文，彻底杜绝下拉菜单选不中、弹窗点不动或界面卡死的问题。 |
-| **页面切换自动重译** | 采用动态比对算法，无论在会话之间来回切换，还是异步加载新内容，都能自动把新出现的英文替换为中文。 |
-| **安全代码检查** | 每次安装前都会自动做代码检查，确保零报错后才替换文件，绝不会把软件搞坏导致打不开。 |
+| **全覆盖词库与多面协同** | 收录 **4,959 条精确词条 + 494 条受控反向映射 + 261 条动态正则 + 多项上下文动态规则**，覆盖设置搜索、模型限额与分组提示、斜杠指令、排队快捷键、SSH 主机子菜单、交互提问卡片、图片预览浮层、原生菜单/托盘、以及 **Swarm 协作看板与蜂巢关系图（Hive）**。 |
+| **限时分批调度（零悬停全页扫描）** | 采用单一 `MutationObserver` + 祖先合并队列 + 支持子树剪枝（`FILTER_REJECT`）的 `TreeWalker`，通过 `requestAnimationFrame`（每帧 4 ms / 512 步上限）按 8:1 高低优先级分片排水。彻底移除悬停全页 `querySelectorAll` 扫描（次数降至 **0**），在 4× CPU 降速压力测试下 `>50ms` 长任务降至 **0**。 |
+| **外部双物理热重载与可逆恢复** | 通过 `resources/i18n_live.json` & `i18n_runner_live.js` 物理文件监听（`fs.watch`）配合 `python scripts/deploy_chinese.py --hot` 实现秒级热更；依托 `WeakMap` 保存源文/输出/版本并过滤脚本自身回声，删词重载时可无损还原原英文，动态添加 `data-no-translate` 即刻回退。 |
+| **受控组件与接口双模式兼容** | 暴露标准模块化接口 `LiveI18n.start({ root, dictionary, portals })`（搭配显式适配器 `lookupLabel(map, label)`，不触碰全局 `Map.prototype`）；宿主注入自动挂载时则提供引用计数可逆的键值透传，彻底杜绝下拉菜单与弹窗选不中、假死问题。 |
+| **严谨隔离与安全保护区** | 在 `pre`、`code`、`kbd`、`script`、`style`、`[data-no-translate]`、可编辑区、Monaco 代码编辑器及终端区直接整棵子树剪枝跳过；对正文流采用单词保护与技术标识符拦截，仅对明确的交互按钮和悬浮提示放行。 |
+| **严格双阶段打包门禁** | 安装与打包前自动对所有修改后的主进程 JS 执行 `node --check`，并对拼接后的渲染注入载荷执行 `vm.Script` 编译校验；支持 `--offline --dry-run` 纯沙箱预检，绝不触碰生产客户端。 |
 
 ---
 
 ## 方案对比
 
-| 对比项目 | 普通简单替换 | 常见油猴 / 页面注入插件 | **Antigravity-Chinese-Locale (本项目)** |
+| 对比项目 | 普通简单替换 | 常见页面注入脚本 | **Antigravity-Chinese-Locale (v5.0)** |
 | :--- | :---: | :---: | :---: |
-| **词库完整度** | < 800 条，中英夹杂严重 | 仅覆盖主聊天区域 | **4,000+ 条精准词条 + 350+ 条动态匹配规则** |
-| **热刷新能力** | 不支持热刷新，必须退出重启 | 仅限单页局部生效 | **支持外部物理热重载 (--hot)，免关客户端即时生效** |
-| **重启后是否失效** | 退出托盘重开立即变回英文 | 每次页面跳转需重新加载 | **不管是重启电脑还是重新开软件，中文都长久有效** |
-| **下拉菜单和弹窗是否卡死** | 下拉选不中、弹窗关不掉 | 容易破坏内部状态导致报错 | **点击下拉选项、点弹窗都丝滑正常，绝不卡死** |
-| **滑动按钮是否闪现英文** | 鼠标快速划过时经常闪回英文 | 无法监听动态变化的文字 | **提示文字 100% 稳定，滑动无任何闪烁** |
-| **软件运行稳定性** | 容易因代码格式错误导致打不开 | 复杂页面容易引发高 CPU 占用 | **安装前自动代码安检，零报错才写入，绝不崩溃** |
-| **安装与生效方式** | 必须手动结束进程再重启 | 依赖三方脚本环境 | **支持终端一行秒装、极速热更或双击运行，免去各种折腾** |
+| **词库与规则完整度** | < 800 条，中英夹杂 | 仅覆盖局部聊天界面 | **4,959 精准词条 + 494 反向映射 + 261 正则 + Swarm 看板** |
+| **悬停与大对话流畅度** | 同步全树阻塞或闪回英文 | 高频遍历导致掉帧卡顿 | **悬停全页查询 0 次，4ms 分片调度，4× 降速零长任务** |
+| **热刷新与可逆能力** | 必须退出重装 | 删词后残留脏节点 | **物理文件热重载 (`--hot`)，删词/隔离区无损退回原英文** |
+| **下拉菜单 / 原生接口兼容** | 键值失配易卡死 | 污染全局或状态丢失 | **原生 `Map` 可隔离，`lookupLabel` / 宿主桥接双模式** |
+| **打包与预检安全性** | 易因语法破坏无法启动 | 无法本地预检打包 | **`node --check` + `vm.Script` 双门禁，支持 `--offline --dry-run`** |
 
 ---
 
 ## 运行环境要求
 
 - **操作系统**：Windows 10 / 11、macOS、Linux
-- **Google Antigravity 客户端**：任何官方版本
-- **Node.js**：v18.0.0 或更高版本（需支持 `npx`）
-- **Python**：3.8 或更高版本（仅使用 Python 自带的标准库，**无需额外安装任何第三方包**）
+- **Google Antigravity 客户端**：任何官方版本（部署脚本会在原版升级后自动刷新 `app.asar.bak`）
+- **Node.js**：v18.0.0 或更高版本（部署打包需支持 `npx`；离线模式支持本地 `asar` CLI）
+- **Python**：3.8 或更高版本（常规安装与 `--offline --dry-run` 仅依赖 Python 标准库；运行浏览器自动化压测脚本 `tests/i18n_offline_test.py` 时另需安装 `playwright` 与本地 Chrome/Chromium）
 
 ---
 
-## 它是怎么工作的？（安全机制）
+## 工作原理与安全机制
 
 <div align="center">
   <img src="assets/architecture.png" alt="Antigravity Chinese Locale Architecture Pipeline" width="100%" style="border-radius: 8px; border: 1px solid #E2E8F0; margin-top: 12px; margin-bottom: 12px;" />
 </div>
 
-| 处理步骤 | 怎么做的，如何保障安全？ |
+| 处理阶段 | 实现细节与安全保障 |
 | :--- | :--- |
-| **1. 原版自动备份** | 第一次运行时会自动把官方原版文件备份为 `app.asar.bak`。随时都能一键恢复官方英文，不用担心把软件搞坏。 |
-| **2. 独立词库管理** | 所有汉化内容都单独存放在 `i18n_data.json` 字典里，干净清爽，不乱改软件核心逻辑。 |
-| **3. 窗口自动补译** | 软件每次打开窗口或切换界面时都会自动补上中文，彻底解决关闭重开变回英文的问题。 |
-| **4. 语法严格检验** | 写入前自动执行 `node --check` 语法检查，确保零错误才准许打包替换。 |
-| **5. 完整依赖打包** | 自动打包所有需要的支持文件，绝不缺斤少两，保证软件功能原汁原味。 |
-| **6. 尽量免重启生效** | 安装完成后会自动通知正在运行的窗口刷新，尽量让你不用退出客户端就能即刻看到中文。 |
+| **1. 原包自动备份与识别** | 非 `--dry-run` 部署时自动检测官方原包：首次创建 `app.asar.bak`，若发现官方升级覆盖了已汉化的 `app.asar` 则自动刷新纯净备份。 |
+| **2. 数据与执行绝对解耦** | 词典（`scripts/i18n_data.json`）与执行器（`scripts/i18n_runner.js`）完全分离，采用 `Object.create(null)` 查找表与受限正则缓存，杜绝原型键冲突。 |
+| **3. 全生命周期与双热重载** | 主进程在 `web-contents-created` 及窗口创建链路挂载，并通过 `fs.watch` 监听外部 `i18n_live.json` 与 `i18n_runner_live.js`，变更毫秒级广播至所有页面与 Swarm 看板。 |
+| **4. 限时分片 + 子树剪枝** | 观察 `childList`/`characterData`/上下文属性差分，遇到代码区与 `data-no-translate` 整子树剪枝，并通过 rAF 时间片预算保证主线程随时响应滚动和点击。 |
+| **5. 双阶段语法门禁** | 修改后的 `dist/*.js` 全部通过 `node --check`，组装的运行时负载额外通过 `vm.Script` 沙箱预编译校验后才原子替换生产 `app.asar` 与 `.unpacked`。 |
+| **6. 严格预检沙箱隔离** | 使用 `--dry-run`（或 `--offline --dry-run --dist-dir ...`）时绝不新建或改写生产 `app.asar.bak` 与插件目录，所有解包/校验均在系统临时沙箱目录完成并自动清理。 |
+
+---
+
+## 离线验证与性能基准
+
+仓库 `tests/` 目录内建独立、可重跑的规则一致性与 Chromium 离线回归套件（测试全程阻断外网请求，不修改客户端）：
+
+```powershell
+# 1. 静态语法与部署脚本沙箱离线预检
+node --check .\scripts\i18n_runner.js
+python -m py_compile .\scripts\deploy_chinese.py .\tests\i18n_offline_test.py
+python .\scripts\deploy_chinese.py --offline --dry-run
+
+# 2. 全量规则等价测试（覆盖 4,959 精确词条 × 多上下文、494 反向映射、261 正则与动态规则）
+node .\tests\test_rule_parity.js --optimized .\scripts\i18n_runner.js
+
+# 3. 离线 Chromium 回归、泄漏校验与性能对比（需已安装 playwright）
+git show HEAD~1:scripts/i18n_runner.js > $env:TEMP\i18n_runner_prev.js
+python .\tests\i18n_offline_test.py $env:TEMP\i18n_runner_prev.js .\scripts\i18n_runner.js .\scripts\i18n_data.json --repeats 5 --hide-insertion
+```
+
+**实测离线基准摘要**（Headless Chrome `158.0.8127.89`，v4 同步版 vs v5.0 限时分批版）：
+- **设置悬停（120 控件 ×2，`--hide-insertion` 中位数）**：`document.querySelectorAll` 从 `41` 降至 **`0`**，`Element.querySelectorAll` / `createTreeWalker` 从 `30,870` 降至 **`0`**，总耗时由 `245 ms` 降至 **`212 ms`**。
+- **快速开关浮层（30 轮，`--hide-insertion` 中位数）**：`document.querySelectorAll` 从 `13` 降至 **`0`**，总耗时由 `70 ms` 降至 **`30 ms`**。
+- **大批量挂载（8,000 正文段 + 450 按钮，`--hide-insertion` 中位数）**：首个计时器响应从 `27 ms` 提前至 **`0 ms`**，高优控件就绪仅 **`5 ms`**，主线程 `>50 ms` 长任务 **`0`**。
+- **4× CPU 降速压力测试（`--cpu-throttling 4 --hide-insertion` 中位数）**：旧版在悬停、大批挂载与快速开关下分别产生 `20`、`1`、`7` 次长任务（悬停总耗时 `1,712 ms`）；新版在全部三个场景下长任务均为 **`0` 次**（悬停总耗时降至 **`367 ms`**）。
 
 ---
 
