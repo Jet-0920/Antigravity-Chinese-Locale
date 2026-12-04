@@ -4762,7 +4762,12 @@
     "to use Gemini models at API pricing for chats on this machine.": "，即可在本机对话中按 API 计费标准使用 Gemini 模型。",
     "Add your Google AI Studio key to use Gemini models at API pricing for chats on this computer.": "添加您的 Google AI Studio 密钥，即可在本机对话中按 API 计费标准使用 Gemini 模型。",
     "Hide snow": "隐藏飘雪",
-    "hide snow": "隐藏飘雪"
+    "hide snow": "隐藏飘雪",
+    "Your Google AI Pro trial has lower rate limits and fewer models than paid Pro. You can upgrade to a paid Google AI Pro or Ultra plan for full access.": "您的 Google AI Pro 试用版在速率限制与可用模型数量上低于付费 Pro 方案。您可以升级到付费 Google AI Pro 或 Ultra 计划以解锁完整访问权限。",
+    "your google ai pro trial has lower rate limits and fewer models than paid pro. you can upgrade to a paid google ai pro or ultra plan for full access.": "您的 Google AI Pro 试用版在速率限制与可用模型数量上低于付费 Pro 方案。您可以升级到付费 Google AI Pro 或 Ultra 计划以解锁完整访问权限。",
+    "Google AI Pro · Trial": "Google AI Pro · 试用版",
+    "Google AI Pro · trial": "Google AI Pro · 试用版",
+    "Google AI Pro trial": "Google AI Pro 试用版"
   },
   "reverse_map": {
     "始终询问": [

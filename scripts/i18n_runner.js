@@ -21,9 +21,11 @@
 
     const FRAME_BUDGET_MS = 4;
     const FRAME_WORK_LIMIT = 512;
+    const PREPAINT_BUDGET_MS = 8;
+    const PREPAINT_WORK_LIMIT = 640;
     const RULE_CACHE_LIMIT = 512;
-    const URGENT_BURST_LIMIT = 8;
-    const WALK_QUANTUM = 16;
+    const URGENT_BURST_LIMIT = 16;
+    const WALK_QUANTUM = 32;
 
     function nullMap(entries) {
         return Object.assign(Object.create(null), entries);
@@ -62,7 +64,7 @@
         dialog: true, navigation: true
     });
     const URGENT_ROLES = nullMap({
-        button: true, menuitem: true, menu: true, tab: true,
+        button: true, menuitem: true, menu: true, tab: true, tabpanel: true,
         tooltip: true, "switch": true, status: true, option: true,
         dialog: true, alertdialog: true, listbox: true, combobox: true,
         navigation: true
@@ -110,8 +112,11 @@
     const RE_QUOTA_REFRESH = /^You have (used some of|reached) your (weekly|5-hour) limit, it will fully refresh in (.+?)\.?$/i;
     const RE_PCT_LEFT = /^(\d+(?:\.\d+)?)%\s*left$/i;
     const RE_PCT_USED = /^(\d+(?:\.\d+)?)%\s*used$/i;
+    const RE_PCT_USED_SPLIT_CTX = /\d+(?:\.\d+)?%\s*used/i;
     const RE_CTX_USED_RATIO = /^(\d[\d,.]*[KMBkmb]?)\s+of\s+(\d[\d,.]*[KMBkmb]?)(?:\s+(tokens?))?$/i;
+    const RE_CTX_OF_SPLIT_CTX = /\d[\d,.]*[KMBkmb]?\s+of\s+\d[\d,.]*[KMBkmb]?(?:\s*(?:tokens?|Token))?/i;
     const RE_HAS_UNIT_SUFFIX = /[KMB]$/i;
+    const RE_HAS_UNIT_ANY = /\d+(?:\.\d+)?[KMB]|\btokens?\b|\bToken\b/i;
     const RE_CTX_FREE_CONTEXT = /Context\s+Window|上下文窗口|Instructions\s+and\s+tools|指令与工具|%\s*used|%\s*已用/i;
     const RE_SMALL_HOLIDAY = /^Small\s+holiday\s+details\s+through\s+(.+?)\.?$/i;
     const RE_HIDE_SNOW_BTN = /^(?:Hide\s+snow|隐藏飘雪)(?:\s*[×✕x\u00d7\u2715])?$/i;
@@ -724,6 +729,9 @@
             if (trimmed === "% left" || trimmed === "%left") {
                 return wrapWhitespace(original, trimmed, "% 剩余");
             }
+            if (trimmed === "% used" || trimmed === "%used") {
+                return wrapWhitespace(original, trimmed, "% 已用");
+            }
             const mLeft = trimmed.match(RE_PCT_LEFT);
             if (mLeft) {
                 return wrapWhitespace(original, trimmed, mLeft[1] + "% 剩余");
@@ -735,6 +743,21 @@
             const mCtxRatio = trimmed.match(RE_CTX_USED_RATIO);
             if (mCtxRatio && (RE_HAS_UNIT_SUFFIX.test(mCtxRatio[1]) || RE_HAS_UNIT_SUFFIX.test(mCtxRatio[2]) || mCtxRatio[3])) {
                 return wrapWhitespace(original, trimmed, mCtxRatio[1] + " / " + mCtxRatio[2] + (mCtxRatio[3] ? " Token" : ""));
+            }
+            if ((trimmed === "used" || trimmed === "of") && contextNode && !checkInProse()) {
+                let cChk = contextNode.nodeType === 3 ? contextNode.parentNode : contextNode;
+                for (let cd = 0; cd < 2 && cChk && cChk !== document.body && cChk !== document.documentElement; cd++) {
+                    const tc = typeof cChk.textContent === "string" ? cChk.textContent : "";
+                    if (tc.length <= 80) {
+                        if (trimmed === "used" && tc.length <= 40 && RE_PCT_USED_SPLIT_CTX.test(tc)) {
+                            return wrapWhitespace(original, trimmed, "已用");
+                        }
+                        if (trimmed === "of" && RE_CTX_OF_SPLIT_CTX.test(tc) && RE_HAS_UNIT_ANY.test(tc)) {
+                            return wrapWhitespace(original, trimmed, "/");
+                        }
+                    }
+                    cChk = cChk.parentNode;
+                }
             }
             const mNumLeft = trimmed.match(RE_NUM_LEFT);
             if (mNumLeft) {
@@ -1277,14 +1300,20 @@
             const parent = textNode.parentNode;
             if (!parent || parent.nodeType !== 1) return;
             const tc = parent.textContent;
-            if (typeof tc !== "string" || tc.length > 160 || !RE_SCHED_CONTEXT.test(tc)) return;
+            if (typeof tc !== "string" || tc.length > 160) return;
+            const isSched = RE_SCHED_CONTEXT.test(tc);
+            const isCtxWin = tc.length <= 80 && (RE_PCT_USED_SPLIT_CTX.test(tc) || RE_CTX_OF_SPLIT_CTX.test(tc));
+            if (!isSched && !isCtxWin) return;
             const children = parent.childNodes;
             if (!children || children.length > 8) return;
             for (let i = 0; i < children.length; i++) {
                 const ch = children[i];
                 if (ch !== textNode && ch.nodeType === 3) {
                     const t = ch.data && ch.data.trim();
-                    if (t === "at" || t === "on") translateTextNode(ch, true);
+                    if ((isSched && (t === "at" || t === "on")) ||
+                        (isCtxWin && (t === "used" || t === "of" || t === "% used" || t === "%used"))) {
+                        translateTextNode(ch, true);
+                    }
                 }
             }
         }
@@ -1413,12 +1442,10 @@
             }
         }
 
-        function drain() {
-            frame = null;
-            if (stopped) return;
-            const deadline = view.performance.now() + FRAME_BUDGET_MS;
+        function drainBudget(budgetMs, workLimit) {
+            const deadline = view.performance.now() + budgetMs;
             let work = 0;
-            while (work < FRAME_WORK_LIMIT) {
+            while (work < workLimit) {
                 if (!mutations.length && !urgentWalks.length && !normalWalks.length) return;
                 if (mutations.length) {
                     advanceMutation();
@@ -1432,13 +1459,56 @@
                 }
                 if (view.performance.now() >= deadline) break;
             }
+        }
+
+        function drain() {
+            frame = null;
+            if (stopped) return;
+            drainBudget(FRAME_BUDGET_MS, FRAME_WORK_LIMIT);
             if (mutations.length || urgentWalks.length || normalWalks.length) schedule();
+        }
+
+        function isPrepaintElement(el) {
+            if (!el || el.nodeType !== 1 || el.tagName === "P" || el.tagName === "ARTICLE") return false;
+            if (isUrgentElement(el)) return true;
+            if (typeof el.getAttribute === "function") {
+                const tid = el.getAttribute("data-testid") || "";
+                if (tid.indexOf("setting") !== -1 || tid.indexOf("dialog") !== -1 || tid.indexOf("modal") !== -1) return true;
+            }
+            if (typeof el.closest === "function" && el.closest('[role="dialog"], [role="tabpanel"], [role="menu"], [role="tooltip"], [data-radix-popper-content-wrapper], [data-floating-ui-portal]')) {
+                return true;
+            }
+            if (el.childElementCount > 0 && el.childElementCount <= 4 && el.firstElementChild && isUrgentElement(el.firstElementChild)) {
+                return true;
+            }
+            return false;
+        }
+
+        function hasUrgentMutation(records) {
+            if (!records || records.length > 24) return false;
+            for (let i = 0; i < records.length; i++) {
+                const r = records[i];
+                if (r.type === "characterData") return true;
+                if (r.type === "attributes" && LABEL_NAMES.has(r.attributeName)) return true;
+                if (r.type === "childList" && r.addedNodes.length > 0 && r.addedNodes.length <= 12) {
+                    for (let j = 0; j < r.addedNodes.length; j++) {
+                        if (isPrepaintElement(r.addedNodes[j])) return true;
+                    }
+                }
+            }
+            return false;
         }
 
         const observer = new view.MutationObserver((records) => {
             if (!records.length || stopped) return;
+            const wasIdle = frame === null && !mutations.length && !urgentWalks.length && !normalWalks.length;
             mutations.push({ records, index: 0, addedIndex: 0 });
-            schedule();
+            if (wasIdle && hasUrgentMutation(records)) {
+                drainBudget(PREPAINT_BUDGET_MS, PREPAINT_WORK_LIMIT);
+            }
+            if (mutations.length || urgentWalks.length || normalWalks.length) {
+                schedule();
+            }
         });
 
         function refresh() {
@@ -1450,7 +1520,10 @@
             for (let i = 0; i < observedRoots.length; i++) {
                 queueWalk(observedRoots[i], { force: true, urgent: false });
             }
-            schedule();
+            drainBudget(PREPAINT_BUDGET_MS, PREPAINT_WORK_LIMIT);
+            if (mutations.length || urgentWalks.length || normalWalks.length) {
+                schedule();
+            }
         }
 
         function reload(nextDictionary) {
