@@ -109,6 +109,12 @@
     const RE_HEADING_TAG = /^H[1-6]$/i;
     const RE_QUOTA_REFRESH = /^You have (used some of|reached) your (weekly|5-hour) limit, it will fully refresh in (.+?)\.?$/i;
     const RE_PCT_LEFT = /^(\d+(?:\.\d+)?)%\s*left$/i;
+    const RE_PCT_USED = /^(\d+(?:\.\d+)?)%\s*used$/i;
+    const RE_CTX_USED_RATIO = /^(\d[\d,.]*[KMBkmb]?)\s+of\s+(\d[\d,.]*[KMBkmb]?)(?:\s+(tokens?))?$/i;
+    const RE_HAS_UNIT_SUFFIX = /[KMB]$/i;
+    const RE_CTX_FREE_CONTEXT = /Context\s+Window|上下文窗口|Instructions\s+and\s+tools|指令与工具|%\s*used|%\s*已用/i;
+    const RE_SMALL_HOLIDAY = /^Small\s+holiday\s+details\s+through\s+(.+?)\.?$/i;
+    const RE_HIDE_SNOW_BTN = /^(?:Hide\s+snow|隐藏飘雪)(?:\s*[×✕x\u00d7\u2715])?$/i;
     const RE_NUM_LEFT = /^(\d+)\s*left$/i;
     const RE_RESETS_IN = /^Resets in\s+(.+)$/i;
     const RE_RESET_DH_TAIL = /^(\d+)d\s+(\d+)h$/i;
@@ -373,6 +379,7 @@
             portals = null,
             patchMapPrototype = false,
             preserveSourcesOnStop = false,
+            hideSnowButton = false,
             _textSources = null,
             _attributeSources = null
         } = options || {};
@@ -411,6 +418,7 @@
         const normalWalks = createQueue();
         const mutations = createQueue();
         const ruleResults = new Map();
+        const hiddenControls = [];
         let queuedRoots = new WeakMap();
         let revision = 0;
         let frame = null;
@@ -671,7 +679,7 @@
                 return inUIControlCache;
             }
 
-            // A. Context-sensitive disambiguation: Usage
+            // A. Context-sensitive disambiguation: Usage & Free
             if (trimmed === "Usage") {
                 if (contextNode) {
                     const curr = contextNode.nodeType === 3 ? contextNode.parentNode : contextNode;
@@ -693,6 +701,15 @@
                 }
                 return wrapWhitespace(original, trimmed, "用量");
             }
+            if (trimmed === "Free" && contextNode && !checkInProse()) {
+                let fChk = contextNode.nodeType === 3 ? contextNode.parentNode : contextNode;
+                for (let fd = 0; fd < 4 && fChk && fChk !== document.body && fChk !== document.documentElement; fd++) {
+                    if (typeof fChk.textContent === "string" && fChk.textContent.length <= 400 && RE_CTX_FREE_CONTEXT.test(fChk.textContent)) {
+                        return wrapWhitespace(original, trimmed, "空闲可用");
+                    }
+                    fChk = fChk.parentNode;
+                }
+            }
 
             // B. Sliding window & quota refresh notices
             const mQuota = trimmed.match(RE_QUOTA_REFRESH);
@@ -703,13 +720,21 @@
                 return wrapWhitespace(original, trimmed, "您已" + qAct + qScope + qSuffix + "，将在 " + formatDuration(mQuota[3]) + " 后完全刷新。");
             }
 
-            // C. Remaining percentage and reset countdown
+            // C. Remaining/used percentage, token ratio, and reset countdown
             if (trimmed === "% left" || trimmed === "%left") {
                 return wrapWhitespace(original, trimmed, "% 剩余");
             }
             const mLeft = trimmed.match(RE_PCT_LEFT);
             if (mLeft) {
                 return wrapWhitespace(original, trimmed, mLeft[1] + "% 剩余");
+            }
+            const mUsed = trimmed.match(RE_PCT_USED);
+            if (mUsed) {
+                return wrapWhitespace(original, trimmed, mUsed[1] + "% 已用");
+            }
+            const mCtxRatio = trimmed.match(RE_CTX_USED_RATIO);
+            if (mCtxRatio && (RE_HAS_UNIT_SUFFIX.test(mCtxRatio[1]) || RE_HAS_UNIT_SUFFIX.test(mCtxRatio[2]) || mCtxRatio[3])) {
+                return wrapWhitespace(original, trimmed, mCtxRatio[1] + " / " + mCtxRatio[2] + (mCtxRatio[3] ? " Token" : ""));
             }
             const mNumLeft = trimmed.match(RE_NUM_LEFT);
             if (mNumLeft) {
@@ -926,6 +951,12 @@
                 }
             }
 
+            // C21. Seasonal holiday notice
+            const mHoliday = trimmed.match(RE_SMALL_HOLIDAY);
+            if (mHoliday) {
+                return wrapWhitespace(original, trimmed, "在 " + formatEnglishDate(mHoliday[1]) + "前显示节日小装饰效果");
+            }
+
             // Single-word gate & prose isolation
             const isSingleWord = (trimmed.indexOf(" ") === -1 && trimmed.indexOf("\t") === -1 && trimmed.indexOf("\n") === -1);
             const isIsolatedStateWord = isSingleWord && RE_ISOLATED_STATE_WORD.test(trimmed);
@@ -994,6 +1025,32 @@
             return { source, output, revision };
         }
 
+        function hideFloatingSnowPill(node, parent) {
+            if (!hideSnowButton || isInsideProseFlow(node)) return;
+            let ctrl = (typeof parent.closest === "function") ? parent.closest('button, [role="button"]') : null;
+            if (!ctrl) {
+                const pText = (parent.textContent || "").trim();
+                if (pText.length <= 24 && RE_HIDE_SNOW_BTN.test(pText)) {
+                    ctrl = parent;
+                    const gp = parent.parentElement;
+                    if (gp && gp !== document.body && gp !== document.documentElement && gp.childElementCount <= 3) {
+                        const gpText = (gp.textContent || "").trim();
+                        if (gpText.length <= 24 && RE_HIDE_SNOW_BTN.test(gpText)) ctrl = gp;
+                    }
+                }
+            }
+            if (!ctrl || !ctrl.style) return;
+            const cText = (ctrl.textContent || "").trim();
+            if (cText.length > 24 || !RE_HIDE_SNOW_BTN.test(cText)) return;
+            if (ctrl.style.getPropertyValue("display") === "none" && ctrl.style.getPropertyPriority("display") === "important") return;
+            hiddenControls.push({
+                el: ctrl,
+                prevDisplay: ctrl.style.getPropertyValue("display"),
+                prevPriority: ctrl.style.getPropertyPriority("display")
+            });
+            ctrl.style.setProperty("display", "none", "important");
+        }
+
         function translateTextNode(node, force) {
             const previous = normalizeRecord(textSources.get(node));
             const current = node.data;
@@ -1002,6 +1059,9 @@
             const parent = node.parentElement || node.parentNode;
             if (!parent || parent.nodeType !== 1 || (!previous && !/\S/.test(current))) return;
             const allowed = !isInsideExcluded(node);
+            if (allowed && RE_HIDE_SNOW_BTN.test(current.trim())) {
+                hideFloatingSnowPill(node, parent);
+            }
             const result = nextValue(current, previous, node, allowed);
             if (!result || result.source === result.output) textSources.delete(node);
             else textSources.set(node, result);
@@ -1421,6 +1481,14 @@
             queuedRoots = new WeakMap();
             ruleResults.clear();
             if (releaseMapHook) releaseMapHook();
+            for (let i = 0; i < hiddenControls.length; i++) {
+                const rec = hiddenControls[i];
+                try {
+                    if (rec.prevDisplay) rec.el.style.setProperty("display", rec.prevDisplay, rec.prevPriority || "");
+                    else rec.el.style.removeProperty("display");
+                } catch (e) {}
+            }
+            hiddenControls.length = 0;
             if (!preserveSourcesOnStop) {
                 preservedRootStores.delete(root);
                 textSources = new WeakMap();
@@ -1499,6 +1567,7 @@
                 dictionary: window.__ANTIGRAVITY_I18N_DATA__,
                 patchMapPrototype: true,
                 preserveSourcesOnStop: true,
+                hideSnowButton: window.__ANTIGRAVITY_HIDE_SNOW_BUTTON__ !== false,
                 _textSources: window.__ANTIGRAVITY_ORIG_TEXT_STORE__,
                 _attributeSources: window.__ANTIGRAVITY_ORIG_ATTR_STORE__
             });
