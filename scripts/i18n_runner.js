@@ -80,7 +80,8 @@
 
     const HIGH_AMBIGUITY_SINGLE_WORDS = nullMap({
         "width": true, "height": true, "file": true, "changes": true,
-        "open": true, "close": true, "default": true, "run": true, "new": true
+        "open": true, "close": true, "default": true, "run": true, "new": true,
+        "none": true
     });
 
     // Dynamic duration, time, and date helpers
@@ -132,7 +133,7 @@
     const RE_ICON_ACTION = /^([✕×x\u2715\u00d7]\s*)(End|Stop|Cancel|Close)$/i;
     const ACTION_ZH_MAP = nullMap({ end: "结束", stop: "停止", cancel: "取消", close: "关闭" });
     const RE_EDITS = /^(.+?)\s*\((all\s+agent\s+edits|all\s+edits|agent\s+edits|user\s+edits)\)$/i;
-    const RE_PLAN = /^Your\s+plan:\s*([A-Za-z0-9\s\+\-\.]+?)$/i;
+    const RE_PLAN = /^Your\s+plan:\s*([A-Za-z0-9\s\+\-\.·()]+?)$/i;
     const RE_PLAN_BAD_WORDS = /\b(failed|refactor|database|error|bug|issue|task)\b/i;
     const RE_CANNOT_CHANGE = /^(Model|Permissions?|Workspace|Settings?)\s+cannot\s+be\s+changed\s+while\s+(?:the\s+)?agent\s+is\s+running\.?$/i;
     const CANNOT_CHANGE_MAP = nullMap({
@@ -842,7 +843,8 @@
             const mPlan = trimmed.match(RE_PLAN);
             if (mPlan && mPlan[1].length <= 35 && !RE_PLAN_BAD_WORDS.test(mPlan[1])) {
                 const pName = mPlan[1].trim();
-                return wrapWhitespace(original, trimmed, "当前方案：" + (exact[pName] || pName));
+                const zhPlan = exact[pName] || pName.replace(/·\s*Trial$/i, "· 试用版");
+                return wrapWhitespace(original, trimmed, "当前方案：" + zhPlan);
             }
 
             // C12. Disabled-while-running warnings

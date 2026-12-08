@@ -4767,7 +4767,115 @@
     "your google ai pro trial has lower rate limits and fewer models than paid pro. you can upgrade to a paid google ai pro or ultra plan for full access.": "您的 Google AI Pro 试用版在速率限制与可用模型数量上低于付费 Pro 方案。您可以升级到付费 Google AI Pro 或 Ultra 计划以解锁完整访问权限。",
     "Google AI Pro · Trial": "Google AI Pro · 试用版",
     "Google AI Pro · trial": "Google AI Pro · 试用版",
-    "Google AI Pro trial": "Google AI Pro 试用版"
+    "Google AI Pro trial": "Google AI Pro 试用版",
+    "Your plan: Google AI Pro · Trial": "当前方案：Google AI Pro · 试用版",
+    "your plan: google ai pro · trial": "当前方案：Google AI Pro · 试用版",
+    "Your plan: Google AI Pro": "当前方案：Google AI Pro",
+    "your plan: google ai pro": "当前方案：Google AI Pro",
+    "Your plan: Google AI Ultra": "当前方案：Google AI Ultra",
+    "your plan: google ai ultra": "当前方案：Google AI Ultra",
+    "Your plan: Free": "当前方案：免费版",
+    "your plan: free": "当前方案：免费版",
+    "Hide name and email": "隐藏姓名与邮箱",
+    "hide name and email": "隐藏姓名与邮箱",
+    "Hide your name, email, and profile photo from the greeting, settings, and feedback screens.": "在欢迎页、设置与反馈界面中隐藏您的姓名、邮箱与头像。",
+    "hide your name, email, and profile photo from the greeting, settings, and feedback screens.": "在欢迎页、设置与反馈界面中隐藏您的姓名、邮箱与头像。",
+    "Customize Sidebar": "自定义侧边栏",
+    "customize sidebar": "自定义侧边栏",
+    "Manual Order": "手动排序",
+    "Manual order": "手动排序",
+    "manual order": "手动排序",
+    "Subtitle": "副标题",
+    "subtitle": "副标题",
+    "Decorations": "状态标识",
+    "decorations": "状态标识",
+    "Last Activity": "最近活跃",
+    "Last activity": "最近活跃",
+    "last activity": "最近活跃",
+    "Any time": "不限时间",
+    "Any Time": "不限时间",
+    "any time": "不限时间",
+    "Show Automations": "显示自动化",
+    "Show automations": "显示自动化",
+    "show automations": "显示自动化",
+    "Show Plugins": "显示插件",
+    "Show plugins": "显示插件",
+    "show plugins": "显示插件",
+    "Zoom": "缩放",
+    "zoom": "缩放",
+    "Last 24 hours": "最近 24 小时",
+    "Last 24 Hours": "最近 24 小时",
+    "last 24 hours": "最近 24 小时",
+    "Last 7 days": "最近 7 天",
+    "Last 7 Days": "最近 7 天",
+    "last 7 days": "最近 7 天",
+    "Last 30 days": "最近 30 天",
+    "Last 30 Days": "最近 30 天",
+    "last 30 days": "最近 30 天",
+    "Past 24 hours": "过去 24 小时",
+    "Past 7 days": "过去 7 天",
+    "Past 30 days": "过去 30 天",
+    "Most Recent": "最近更新",
+    "Most recent": "最近更新",
+    "most recent": "最近更新",
+    "Alphabetical": "按字母顺序",
+    "alphabetical": "按字母顺序",
+    "Created Date": "创建时间",
+    "created date": "创建时间",
+    "Hidden": "已隐藏",
+    "hidden": "已隐藏",
+    "None": "无",
+    "none": "无",
+    "Last Prompt": "最近提问",
+    "Last prompt": "最近提问",
+    "last prompt": "最近提问",
+    "Automatically pin conversations when you send a message. Unpin as needed to keep your Pinned list focused.": "发送消息时自动置顶当前会话；不再需要时可随时取消置顶，以保持置顶列表精简。",
+    "automatically pin conversations when you send a message. unpin as needed to keep your pinned list focused.": "发送消息时自动置顶当前会话；不再需要时可随时取消置顶，以保持置顶列表精简。",
+    "Worktree": "工作树",
+    "worktree": "工作树",
+    "Fork Conversation": "派生会话",
+    "Fork conversation": "派生会话",
+    "fork conversation": "派生会话",
+    "SSH Host...": "SSH 主机...",
+    "ssh host...": "SSH 主机...",
+    "SSH Host…": "SSH 主机…",
+    "ssh host…": "SSH 主机…",
+    "Select a folder.": "选择一个文件夹。",
+    "select a folder.": "选择一个文件夹。",
+    "Select a folder": "选择一个文件夹",
+    "select a folder": "选择一个文件夹",
+    "Create a project on a machine you reach over SSH. It opens in that host's own window.": "在可通过 SSH 访问的远程主机上创建项目，并将在该主机的独立窗口中打开。",
+    "create a project on a machine you reach over ssh. it opens in that host's own window.": "在可通过 SSH 访问的远程主机上创建项目，并将在该主机的独立窗口中打开。",
+    "Create a project on a machine you reach over SSH. It opens in that host’s own window.": "在可通过 SSH 访问的远程主机上创建项目，并将在该主机的独立窗口中打开。",
+    "create a project on a machine you reach over ssh. it opens in that host’s own window.": "在可通过 SSH 访问的远程主机上创建项目，并将在该主机的独立窗口中打开。",
+    "Search for commands...": "搜索可用指令...",
+    "search for commands...": "搜索可用指令...",
+    "Search for commands…": "搜索可用指令…",
+    "search for commands…": "搜索可用指令…",
+    "Search for commands": "搜索可用指令",
+    "search for commands": "搜索可用指令",
+    "Connect to SSH Host…": "连接到 SSH 主机…",
+    "connect to ssh host…": "连接到 SSH 主机…",
+    "+ Connect to SSH Host…": "+ 连接到 SSH 主机…",
+    "+ connect to ssh host…": "+ 连接到 SSH 主机…",
+    "Mark This Conversation as Unread": "将此会话标为未读",
+    "Mark this conversation as unread": "将此会话标为未读",
+    "mark this conversation as unread": "将此会话标为未读",
+    "Mark This Conversation as Read": "将此会话标为已读",
+    "Mark this conversation as read": "将此会话标为已读",
+    "mark this conversation as read": "将此会话标为已读",
+    "Mark as Unread": "标为未读",
+    "mark as unread": "标为未读",
+    "Mark as Read": "标为已读",
+    "mark as read": "标为已读",
+    "Run commands in sandbox; ask before sensitive operations.": "在沙箱中运行命令；执行敏感操作前先询问。",
+    "run commands in sandbox; ask before sensitive operations.": "在沙箱中运行命令；执行敏感操作前先询问。",
+    "Run commands in sandbox; ask before sensitive operations": "在沙箱中运行命令；执行敏感操作前先询问",
+    "run commands in sandbox; ask before sensitive operations": "在沙箱中运行命令；执行敏感操作前先询问",
+    "Compacted since the last response; counts update after the next one.": "自上次回复后已执行上下文压缩；计数将在下次回复后更新。",
+    "compacted since the last response; counts update after the next one.": "自上次回复后已执行上下文压缩；计数将在下次回复后更新。",
+    "Compacted since the last response; counts update after the next one": "自上次回复后已执行上下文压缩；计数将在下次回复后更新",
+    "compacted since the last response; counts update after the next one": "自上次回复后已执行上下文压缩；计数将在下次回复后更新"
   },
   "reverse_map": {
     "始终询问": [
@@ -6803,6 +6911,72 @@
       "This Machine",
       "This machine",
       "this machine"
+    ],
+    "手动排序": [
+      "Manual Order",
+      "Manual order",
+      "manual order"
+    ],
+    "副标题": [
+      "Subtitle",
+      "subtitle"
+    ],
+    "状态标识": [
+      "Decorations",
+      "decorations"
+    ],
+    "最近活跃": [
+      "Last Activity",
+      "Last activity",
+      "last activity"
+    ],
+    "不限时间": [
+      "Any time",
+      "Any Time",
+      "any time"
+    ],
+    "显示自动化": [
+      "Show Automations",
+      "Show automations"
+    ],
+    "显示插件": [
+      "Show Plugins",
+      "Show plugins"
+    ],
+    "缩放": [
+      "Zoom",
+      "zoom"
+    ],
+    "最近 24 小时": [
+      "Last 24 hours",
+      "Last 24 Hours"
+    ],
+    "最近 7 天": [
+      "Last 7 days",
+      "Last 7 Days"
+    ],
+    "最近 30 天": [
+      "Last 30 days",
+      "Last 30 Days"
+    ],
+    "按字母顺序": [
+      "Alphabetical"
+    ],
+    "创建时间": [
+      "Created Date"
+    ],
+    "无": [
+      "None",
+      "none"
+    ],
+    "最近提问": [
+      "Last Prompt",
+      "Last prompt",
+      "last prompt"
+    ],
+    "工作树": [
+      "Worktree",
+      "worktree"
     ]
   },
   "regex_rules": [

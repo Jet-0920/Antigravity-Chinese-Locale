@@ -53,6 +53,7 @@ MAIN_JS_REPLACEMENTS = (
     ("label: 'Quit'", "label: '退出'"),
     ("label: 'New Window'", "label: '新建窗口'"),
     ("title: 'Confirm Quit'", "title: '确认退出'"),
+    ("buttons: ['Cancel', 'Quit'],", "buttons: ['取消', '退出'],"),
     ("message: 'Are you sure you want to quit?'", "message: '确定要退出 Antigravity 吗？'"),
     ("detail: 'There may be agents or background tasks running.'", "detail: '当前可能仍有智能体或后台任务正在运行。'"),
     ("title: 'WSL distro not found'", "title: '未找到 WSL 发行版'"),
@@ -90,6 +91,25 @@ HUD_STATE_JS_REPLACEMENTS = (
     ("'AGY is controlling your Mac'", "'AGY 正在控制您的电脑'"),
     ("'AGY is controlling your PC'", "'AGY 正在控制您的电脑'"),
     ("'AGY is controlling your computer'", "'AGY 正在控制您的电脑'"),
+)
+
+COMPUTER_TRAY_REPLACEMENTS = (
+    ("'An agent needs your confirmation'", "'有智能体需要您的确认'"),
+    ("'An agent needs your permission'", "'有智能体需要您的授权'"),
+)
+
+DESKTOP_TRAY_CONTROLLER_REPLACEMENTS = (
+    ("needs_confirmation: 'Needs confirmation',", "needs_confirmation: '需要确认',"),
+    ("needs_permission: 'Needs permission',", "needs_permission: '需要授权',"),
+    ('in_control: "You\'re in control",', "in_control: '已由您接管控制',"),
+    ("working: 'Working',", "working: '运行中',"),
+    ("items.push({ label: 'Review in Hub',", "items.push({ label: '在 Hub 中查看',"),
+    ("label: r.status === 'needs_confirmation' ? 'Deny && Stop' : 'Stop',", "label: r.status === 'needs_confirmation' ? '拒绝并停止' : '停止',"),
+    ("label: 'Stop all desktop agents',", "label: '停止所有桌面智能体',"),
+)
+
+LOADING_OVERLAY_REPLACEMENTS = (
+    ("    minimize: 'Minimize',\n    maximize: 'Maximize',\n    close: 'Close',", "    minimize: '最小化',\n    maximize: '最大化',\n    close: '关闭',"),
 )
 
 SWARM_SIDECAR_PATCHES = (
@@ -171,8 +191,20 @@ SWARM_SIDECAR_PATCHES = (
                 "const STATUS_LABEL = { working: '活跃中', waiting: '待命', killed: '已终止' };",
             ),
             (
-                "STATUS_TIP = { working: 'Active: mid-turn (thinking, running a tool, or waiting on the model)', waiting: 'Waiting: turn ended, asleep on the board until a post wakes it', killed: 'Killed: removed from the swarm' };",
-                "STATUS_TIP = { working: '活跃：执行中（思考、调用工具或等待模型响应）', waiting: '待命：轮次结束，休眠等待看板新消息唤醒（不消耗 Token）', killed: '已终止：已从集群中移除' };",
+                "  const STATE_BADGE = {\n"
+                "    working: ['updating', 'The narrator is updating the overview'],\n"
+                "    waiting: ['watching', 'The narrator is waiting for new board posts'],\n"
+                "    killed: ['stopped', 'The narrator was killed; the overview no longer updates'],\n"
+                "  };",
+                "  const STATE_BADGE = {\n"
+                "    working: ['更新中', '记录员正在更新概览'],\n"
+                "    waiting: ['监听中', '记录员正在等待新发言'],\n"
+                "    killed: ['已停止', '记录员已停止，概览不再更新'],\n"
+                "  };",
+            ),
+            (
+                "mode.textContent = plain ? (frame.failed && canFrame ? 'Retry narrator\\'s page' : 'Narrator\\'s page') : 'Overview';",
+                "mode.textContent = plain ? (frame.failed && canFrame ? '重试记录员页面' : '记录员页面') : '概览';",
             ),
             ('<div class="feed-empty-title">No posts match</div>', '<div class="feed-empty-title">无匹配发言</div>'),
             ('<div class="feed-empty-title">No posts yet</div>', '<div class="feed-empty-title">暂无发言</div>'),
@@ -839,7 +871,10 @@ def patchNativeMenusAndTray(dist_dir, modified_files):
         lambda c: apply_replacements(c, HUD_JS_REPLACEMENTS, HUD_JS_REGEX_REPLACEMENTS),
         modified_files,
     )
-    patch_dist_file(dist_dir, "computer/hudState.js", lambda c: apply_replacements(c, HUD_STATE_JS_REPLACEMENTS), modified_files)
+    patch_dist_file(dist_dir, "computer/hudState.js", lambda c: apply_replacements(c, HUD_STATE_JS_REPLACEMENTS), modified_files, always_check=False)
+    patch_dist_file(dist_dir, "computer/computerTray.js", lambda c: apply_replacements(c, COMPUTER_TRAY_REPLACEMENTS), modified_files, always_check=False)
+    patch_dist_file(dist_dir, "computer/desktopTrayController.js", lambda c: apply_replacements(c, DESKTOP_TRAY_CONTROLLER_REPLACEMENTS), modified_files, always_check=False)
+    patch_dist_file(dist_dir, "loadingOverlay.js", lambda c: apply_replacements(c, LOADING_OVERLAY_REPLACEMENTS), modified_files, always_check=False)
     patch_dist_file(dist_dir, "ipcHandlers.js", _patch_ipc_handlers_js, modified_files, always_check=False)
 
 
@@ -1027,8 +1062,64 @@ def run_syntax_gatekeepers(modified_files, i18n_data_src, i18n_runner_src):
     print("[✓] Live injection syntax checks passed 100%.")
 
 
+def _sync_dir(src_dir, dst_dir):
+    """Replace dst_dir with a clean physical copy of src_dir when src_dir exists."""
+    if not src_dir or not os.path.exists(src_dir):
+        return False
+    if os.path.exists(dst_dir):
+        shutil.rmtree(dst_dir)
+    shutil.copytree(src_dir, dst_dir)
+    return True
+
+
+def _read_asar_tree(asar_path):
+    """Return (data_offset, tree) parsed from an ASAR archive header."""
+    with open(asar_path, "rb") as af:
+        prefix = af.read(16)
+        if len(prefix) < 16:
+            raise ValueError(f"Invalid ASAR header in {asar_path}")
+        _, header_size, _, json_len = struct.unpack("<IIII", prefix)
+        tree = json.loads(af.read(json_len).decode("utf-8"))
+        return 8 + header_size, tree
+
+
+def _heal_missing_unpacked(source_asar, unpacked_dir, fallback_asar=None):
+    """Recover unpacked entries (e.g. icon.ico) packed into fallback_asar by an older build."""
+    _, src_tree = _read_asar_tree(source_asar)
+    missing = []
+
+    def walk(node, parts):
+        files = node.get("files")
+        if isinstance(files, dict):
+            for name, child in files.items():
+                walk(child, parts + [name])
+            return
+        if node.get("unpacked") and not os.path.exists(os.path.join(unpacked_dir, *parts)):
+            missing.append(parts)
+
+    walk(src_tree, [])
+    if not missing or not fallback_asar or not os.path.exists(fallback_asar):
+        return
+
+    fb_offset, fb_tree = _read_asar_tree(fallback_asar)
+    with open(fallback_asar, "rb") as ff:
+        for parts in missing:
+            cur = fb_tree
+            for part in parts:
+                cur = (cur.get("files") or {}).get(part) if isinstance(cur, dict) else None
+                if cur is None:
+                    break
+            if not cur or cur.get("unpacked"):
+                continue
+            dest = os.path.join(unpacked_dir, *parts)
+            os.makedirs(os.path.dirname(dest), exist_ok=True)
+            ff.seek(fb_offset + int(cur.get("offset", 0)))
+            with open(dest, "wb") as out_f:
+                out_f.write(ff.read(int(cur.get("size", 0))))
+
+
 def ensure_pristine_backup(target_asar, backup_asar):
-    """Create or refresh app.asar.bak when app.asar is an unpatched official build."""
+    """Create or refresh app.asar.bak (and .unpacked) when app.asar is an unpatched official build."""
     is_target_pristine = False
     try:
         with open(target_asar, "rb") as tf:
@@ -1041,10 +1132,12 @@ def ensure_pristine_backup(target_asar, backup_asar):
     if not os.path.exists(backup_asar):
         print("[*] Creating initial pristine backup: app.asar.bak ...")
         shutil.copy2(target_asar, backup_asar)
+        _sync_dir(target_asar + ".unpacked", backup_asar + ".unpacked")
         print("[✓] Backup completed.")
     elif is_target_pristine:
         print("[*] Official Antigravity update detected (unpatched app.asar). Updating app.asar.bak ...")
         shutil.copy2(target_asar, backup_asar)
+        _sync_dir(target_asar + ".unpacked", backup_asar + ".unpacked")
         print("[✓] Pristine backup refreshed to latest official version.")
     else:
         print("[✓] Pristine official backup detected (app.asar.bak).")
@@ -1152,18 +1245,27 @@ def extract_asar_archive(asar_path, extract_dir, offline=False):
     subprocess.run([npx_bin, "--yes", "@electron/asar", "extract", asar_path, extract_dir], check=True)
 
 
-def pack_asar_archive(extract_dir, output_asar, unpack_dir="node_modules/chrome-devtools-mcp", offline=False):
-    """Pack extracted files into an ASAR archive."""
+def pack_asar_archive(
+    extract_dir,
+    output_asar,
+    unpack_dir="node_modules/chrome-devtools-mcp",
+    unpack_glob="{*.node,*.dll,*.exe,icon.ico}",
+    offline=False,
+):
+    """Pack extracted files into an ASAR archive while preserving unpacked native assets."""
     local_asar = shutil.which("asar")
     if local_asar:
-        subprocess.run([local_asar, "pack", extract_dir, output_asar, "--unpack-dir", unpack_dir], check=True)
+        subprocess.run(
+            [local_asar, "pack", extract_dir, output_asar, "--unpack", unpack_glob, "--unpack-dir", unpack_dir],
+            check=True,
+        )
         return
     if offline:
         print("[Error] Local 'asar' CLI is required to pack app.asar in --offline mode without network npx.")
         sys.exit(1)
     npx_bin = shutil.which("npx") or ("npx.cmd" if sys.platform == "win32" else "npx")
     subprocess.run(
-        [npx_bin, "--yes", "@electron/asar", "pack", extract_dir, output_asar, "--unpack-dir", unpack_dir],
+        [npx_bin, "--yes", "@electron/asar", "pack", extract_dir, output_asar, "--unpack", unpack_glob, "--unpack-dir", unpack_dir],
         check=True,
     )
 
@@ -1411,15 +1513,22 @@ def main():
             clean_src_asar = os.path.join(clean_sandbox, "clean_src.asar")
             shutil.copy2(source_asar, clean_src_asar)
 
+            src_bak_unpacked = source_asar + ".unpacked"
             source_unpacked = (
-                (target_asar + ".unpacked")
-                if (dry_run_mode == "resources_asar" or (not args.dry_run and not args.source_asar))
-                else (source_asar + ".unpacked")
+                src_bak_unpacked
+                if os.path.exists(src_bak_unpacked)
+                else (
+                    (target_asar + ".unpacked")
+                    if (dry_run_mode == "resources_asar" or (not args.dry_run and not args.source_asar))
+                    else src_bak_unpacked
+                )
             )
             clean_src_unpacked = clean_src_asar + ".unpacked"
             # 严禁使用 mklink /J 或 symlink！采用安全的物理隔离 copytree，杜绝 finally rmtree 穿透删除生产环境
             if source_unpacked and os.path.exists(source_unpacked):
                 shutil.copytree(source_unpacked, clean_src_unpacked)
+            fallback_asar = target_asar if (target_asar and target_asar != source_asar) else None
+            _heal_missing_unpacked(clean_src_asar, clean_src_unpacked, fallback_asar=fallback_asar)
 
             print("[*] Extracting source archive (clean_src.asar) into temporary sandbox...")
             extract_asar_archive(clean_src_asar, extract_dir, offline=args.offline)
