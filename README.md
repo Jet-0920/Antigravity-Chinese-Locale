@@ -214,12 +214,14 @@ python .\tests\i18n_offline_test.py $env:TEMP\i18n_runner_prev.js .\scripts\i18n
 > *(注：平时更新词库通常免重启即刻生效；只有在官方客户端刚做完大版本升级覆盖了文件时，才需要退出重开这一次)*
 
 ### Q2：如何卸载汉化，恢复成官方原版英文？
-> 脚本在第一次运行时已经自动在软件目录下备份了官方原版文件 **`app.asar.bak`**。  
-> **恢复步骤**：
-> 1. 打开客户端安装目录（Windows 默认在：`%LOCALAPPDATA%\Programs\antigravity\resources\`）；
-> 2. 删除当前的 `app.asar`；
-> 3. 把同目录下的 `app.asar.bak` 改名为 `app.asar`；
-> 4. 彻底重启软件即可恢复官方纯净英文。
+> 以下步骤用于恢复**桌面客户端安装包**。如果官方安装带有 `app.asar.unpacked`，它必须与 `app.asar` 来自同一个官方版本。只还原 `app.asar`，可能会留下不匹配的配套文件。
+>
+> 1. 从系统托盘选择「Quit / 退出」，确认 Antigravity 已完全退出。打开客户端的 `resources` 目录（Windows 默认在 `%LOCALAPPDATA%\Programs\antigravity\resources\`）。
+> 2. 先确认 `app.asar.bak` 和 `app.asar.bak.unpacked` 是同一次备份留下的原版文件和目录。**如果缺少配套备份，或无法确认两者匹配，不要混用不同版本，也不要只换 `app.asar` 试启动。** 请用官方安装程序修复或重新安装客户端。
+> 3. 将当前的 `app.asar` 和 `app.asar.unpacked`（若存在）移到单独的临时目录，先别删除。把 `app.asar.bak` **复制**成 `app.asar`，把整个 `app.asar.bak.unpacked` 目录 **复制**成 `app.asar.unpacked`。不要把目录内容合并到现有目录，也不要重命名或删除原备份。
+> 4. 两项都恢复后，再启动 Antigravity，确认客户端能正常打开。
+>
+> **Swarm Board（集群协作看板）** 的汉化文件位于独立的插件目录，不在这两项备份里，因此上述步骤不会还原看板的语言。
 
 ### Q3：官方软件更新后，汉化失效了怎么办？
 > 官方客户端更新后会拉取新的英文包覆盖。此时只需再对你的智能体说一句：  
