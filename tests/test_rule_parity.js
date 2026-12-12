@@ -321,7 +321,7 @@ function loadOptimizedRunner(scriptSource, dictionary) {
     };
 }
 
-// Lightweight regex sample generator for verifying all 261 regex_rules
+// Lightweight regex sample generator for verifying all regex_rules
 function generateSampleForRegex(pattern) {
     let i = 0;
 
@@ -803,7 +803,7 @@ function runSuite(opts) {
     assert.equal(legacy.lookupLabel(legacyUndefMap, "默认"), undefined, "Legacy Map.get respects existing key with undefined value");
     assert.equal(legacy.lookupLabel(new Map([["9:05 AM", "t2"]]), "上午 9:05"), "t2", "Legacy Map.get time reverse");
 
-    // 7. Full regex_rules sweep (all 261 rules)
+    // 7. Full regex_rules sweep (all regex_rules entries)
     let regexRuleMatched = 0;
     let regexSampleChecks = 0;
     for (let idx = 0; idx < dictionary.regex_rules.length; idx++) {

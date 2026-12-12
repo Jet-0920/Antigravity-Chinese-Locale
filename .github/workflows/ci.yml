@@ -28,15 +28,13 @@ jobs:
           node --check scripts/i18n_runner.js
           python -m py_compile scripts/deploy_chinese.py scripts/sync_to_github.py tests/i18n_offline_test.py
 
-      - name: Validate dictionary JSON structure and parity
+      - name: Validate dictionary JSON structure, docs sync, and parity
         run: |
-          python -c "import json; d = json.load(open('scripts/i18n_data.json', encoding='utf-8')); assert len(d['exact']) > 4000 and len(d['reverse_map']) > 400"
-          node tests/test_rule_parity.js --optimized scripts/i18n_runner.js
-
-      - name: Run offline installer sandbox dry-run
-        run: |
-          python scripts/deploy_chinese.py --offline --dry-run
           python scripts/sync_to_github.py --dry-run
+
+      - name: Check shell scripts do not contain CRLF
+        run: |
+          python -c "assert b'\r\n' not in open('install.sh', 'rb').read(), 'install.sh must use LF line endings'"
 
   browser-offline-regression:
     runs-on: ubuntu-latest

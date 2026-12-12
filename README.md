@@ -5,7 +5,7 @@
 **Google Antigravity 客户端深度中文汉化工程**
 
 [![Engine](https://img.shields.io/badge/Engine-v5.0%20Time--Sliced-10B981.svg?style=flat-square)](#核心特色)
-[![Dictionary](https://img.shields.io/badge/Dictionary-4%2C736%20Exact%20%7C%20261%20Regex-2563EB.svg?style=flat-square)](scripts/i18n_data.json)
+[![Dictionary](https://img.shields.io/badge/Dictionary-4%2C992%20Exact%20%7C%20263%20Regex-2563EB.svg?style=flat-square)](scripts/i18n_data.json)
 [![Hot Reload](https://img.shields.io/badge/Hot%20Reload-Live%20Bridge%20(--hot)-059669.svg?style=flat-square)](#核心特色)
 [![Offline Tests](https://img.shields.io/badge/Tests-Rule%20Parity%20%26%20Playwright-0EA5E9.svg?style=flat-square)](#离线验证与性能基准)
 [![License](https://img.shields.io/badge/License-MIT-4B5563.svg?style=flat-square)](LICENSE)
@@ -116,6 +116,9 @@ python scripts\deploy_chinese.py
 # 仅推送词库与执行器热更新（无需重启客户端）：
 python scripts\deploy_chinese.py --hot
 
+# 一键还原官方原版英文（恢复备份并清理热更新文件）：
+python scripts\deploy_chinese.py --restore
+
 # 离线安全预检（不探测也不写入客户端安装目录）：
 python scripts\deploy_chinese.py --offline --dry-run
 
@@ -130,7 +133,7 @@ chmod +x install.sh && ./install.sh
 
 | 常见痛点 | 本项目解决效果（v5.0 架构） |
 | :--- | :--- |
-| **全覆盖词库与多面协同** | 收录 **4,736 条精选精确词条 + 494 条受控反向映射 + 261 条动态正则 + 多项上下文动态规则**，覆盖设置搜索、模型限额与分组提示、斜杠指令、排队快捷键、SSH 主机子菜单、交互提问卡片、图片预览浮层、原生菜单/托盘、以及 **Swarm 协作看板与蜂巢关系图（Hive）**。 |
+| **全覆盖词库与多面协同** | 收录 **4,992 条精选精确词条 + 522 条受控反向映射 + 263 条动态正则 + 多项上下文动态规则**，覆盖设置搜索、模型限额与分组提示、斜杠指令、排队快捷键、SSH 主机子菜单、交互提问卡片、图片预览浮层、原生菜单/托盘、以及 **Swarm 协作看板与蜂巢关系图（Hive）**。 |
 | **限时分批调度（零悬停全页扫描）** | 采用单一 `MutationObserver` + 祖先合并队列 + 支持子树剪枝（`FILTER_REJECT`）的 `TreeWalker`，通过 `requestAnimationFrame`（每帧 4 ms / 512 步上限）按 8:1 高低优先级分片排水。彻底移除悬停全页 `querySelectorAll` 扫描（次数降至 **0**），在 4× CPU 降速压力测试下 `>50ms` 长任务降至 **0**。 |
 | **外部双物理热重载与可逆恢复** | 通过 `resources/i18n_live.json` & `i18n_runner_live.js` 物理文件监听（`fs.watch`）配合 `python scripts/deploy_chinese.py --hot` 实现秒级热更；依托 `WeakMap` 保存源文/输出/版本并过滤脚本自身回声，删词重载时可无损还原原英文，动态添加 `data-no-translate` 即刻回退。 |
 | **受控组件与接口双模式兼容** | 暴露标准模块化接口 `LiveI18n.start({ root, dictionary, portals })`（搭配显式适配器 `lookupLabel(map, label)`，不触碰全局 `Map.prototype`）；宿主注入自动挂载时则提供引用计数可逆的键值透传，彻底杜绝下拉菜单与弹窗选不中、假死问题。 |
@@ -143,7 +146,7 @@ chmod +x install.sh && ./install.sh
 
 | 对比项目 | 普通简单替换 | 常见页面注入脚本 | **Antigravity-Chinese-Locale (v5.0)** |
 | :--- | :---: | :---: | :---: |
-| **词库与规则完整度** | < 800 条，中英夹杂 | 仅覆盖局部聊天界面 | **4,736 精准词条 + 494 反向映射 + 261 正则 + Swarm 看板** |
+| **词库与规则完整度** | < 800 条，中英夹杂 | 仅覆盖局部聊天界面 | **4,992 精准词条 + 522 反向映射 + 263 正则 + Swarm 看板** |
 | **悬停与大对话流畅度** | 同步全树阻塞或闪回英文 | 高频遍历导致掉帧卡顿 | **悬停全页查询 0 次，4ms 分片调度，4× 降速零长任务** |
 | **热刷新与可逆能力** | 必须退出重装 | 删词后残留脏节点 | **物理文件热重载 (`--hot`)，删词/隔离区无损退回原英文** |
 | **下拉菜单 / 原生接口兼容** | 键值失配易卡死 | 污染全局或状态丢失 | **原生 `Map` 可隔离，`lookupLabel` / 宿主桥接双模式** |
@@ -187,7 +190,7 @@ node --check .\scripts\i18n_runner.js
 python -m py_compile .\scripts\deploy_chinese.py .\tests\i18n_offline_test.py
 python .\scripts\deploy_chinese.py --offline --dry-run
 
-# 2. 全量规则等价测试（覆盖 4,736 精确词条 × 多上下文、494 反向映射、261 正则与动态规则）
+# 2. 全量规则等价测试（覆盖 4,992 精确词条 × 多上下文、522 反向映射、263 正则与动态规则）
 node .\tests\test_rule_parity.js --optimized .\scripts\i18n_runner.js
 
 # 3. 离线 Chromium 回归、泄漏校验与性能对比（需已安装 playwright）
@@ -214,12 +217,16 @@ python .\tests\i18n_offline_test.py $env:TEMP\i18n_runner_prev.js .\scripts\i18n
 > *(注：平时更新词库通常免重启即刻生效；只有在官方客户端刚做完大版本升级覆盖了文件时，才需要退出重开这一次)*
 
 ### Q2：如何卸载汉化，恢复成官方原版英文？
-> 脚本在第一次运行时已经自动在软件目录下备份了官方原版文件 **`app.asar.bak`**。  
-> **恢复步骤**：
+> 脚本在第一次运行时已经自动在软件目录下备份了官方原版文件 **`app.asar.bak`**（以及配套的 `app.asar.bak.unpacked`）。  
+> **方式一：命令行一键恢复（推荐）**
+> ```bash
+> python scripts/deploy_chinese.py --restore
+> ```
+> **方式二：手动恢复步骤**
 > 1. 打开客户端安装目录（Windows 默认在：`%LOCALAPPDATA%\Programs\antigravity\resources\`）；
-> 2. 删除当前的 `app.asar`；
-> 3. 把同目录下的 `app.asar.bak` 改名为 `app.asar`；
-> 4. 彻底重启软件即可恢复官方纯净英文。
+> 2. 删除当前的 `app.asar`、`app.asar.unpacked`（若存在）以及热更新文件 `i18n_live.json`、`i18n_runner_live.js`；
+> 3. 将同目录下的 `app.asar.bak` 重命名为 `app.asar`（如有 `app.asar.bak.unpacked` 也一并重命名为 `app.asar.unpacked`）；
+> 4. 彻底退出并重启软件即可恢复官方纯净英文。
 
 ### Q3：官方软件更新后，汉化失效了怎么办？
 > 官方客户端更新后会拉取新的英文包覆盖。此时只需再对你的智能体说一句：  

@@ -898,6 +898,9 @@ def patchSwarmSidecar():
                 unmatched = [src for src, rep in replacements if src not in original and rep not in original]
                 updated = apply_replacements(original, replacements)
                 if updated != original:
+                    backup_target = target + ".bak"
+                    if not os.path.exists(backup_target):
+                        shutil.copy2(target, backup_target)
                     if filename.endswith(".js"):
                         chk_fd, chk_path = tempfile.mkstemp(suffix=".js", prefix="swarm_chk_")
                         try:
@@ -1152,6 +1155,7 @@ def parse_args(argv=None):
     )
     parser.add_argument("--help", action="help", help="Show this help message and exit.")
     parser.add_argument("-h", "--hot", action="store_true", dest="hot", help="Hot-reload i18n sources and broadcast via CDP.")
+    parser.add_argument("--restore", "--uninstall", action="store_true", dest="restore", help="Restore official app.asar / unpacked files from backup and remove live hot-reload files.")
     parser.add_argument("--dry-run", action="store_true", help="Run patching and syntax gatekeepers in a temp sandbox without touching production files.")
     parser.add_argument("--offline", action="store_true", help="Run strictly offline without network npx calls or touching installed Antigravity when using synthetic fixture / --dist-dir.")
     parser.add_argument("--source-asar", default=None, help="Path to a source app.asar to inspect/patch.")
@@ -1394,6 +1398,75 @@ def _create_synthetic_dist_fixture(dist_dir):
             f.write(content)
 
 
+def restore_pristine_client(resources_dir, dry_run=False):
+    """Restore official Antigravity files from app.asar.bak and clean live hot-reload artifacts."""
+    target_asar = os.path.join(resources_dir, "app.asar")
+    backup_asar = os.path.join(resources_dir, "app.asar.bak")
+    target_unpacked = target_asar + ".unpacked"
+    backup_unpacked = backup_asar + ".unpacked"
+    live_files = [
+        os.path.join(resources_dir, "i18n_live.json"),
+        os.path.join(resources_dir, "i18n_runner_live.js"),
+    ]
+
+    if not os.path.exists(backup_asar):
+        print(f"[Error] Backup archive not found, cannot restore: {backup_asar}")
+        sys.exit(1)
+
+    _read_asar_tree(backup_asar)
+    swarm_candidates = [
+        os.path.expanduser("~/.gemini/antigravity/builtin/plugins/swarm/sidecars/swarm_board"),
+        os.path.expanduser("~/.gemini/config/plugins/swarm/sidecars/swarm_board"),
+    ]
+
+    if dry_run:
+        print(f"[✓] [Dry-Run] Verified readable backup archive: {backup_asar}")
+        if os.path.exists(backup_unpacked):
+            print(f"[✓] [Dry-Run] Would restore unpacked directory: {backup_unpacked} -> {target_unpacked}")
+        for lf in live_files:
+            if os.path.exists(lf):
+                print(f"[✓] [Dry-Run] Would remove live hot-reload file: {lf}")
+        for sb_dir in swarm_candidates:
+            for fname in ("index.html", "app.js", "hive.js"):
+                bak_file = os.path.join(sb_dir, fname + ".bak")
+                if os.path.exists(bak_file):
+                    print(f"[✓] [Dry-Run] Would restore Swarm board backup: {bak_file}")
+        print("[*] [Dry-Run] 还原预检完成，未修改任何正式文件。")
+        return
+
+    shutil.copy2(backup_asar, target_asar)
+    print(f"[✓] Restored official archive: {target_asar}")
+
+    if os.path.exists(backup_unpacked):
+        _sync_dir(backup_unpacked, target_unpacked)
+        print(f"[✓] Restored unpacked directory: {target_unpacked}")
+    elif os.path.exists(target_unpacked):
+        _heal_missing_unpacked(backup_asar, target_unpacked, fallback_asar=backup_asar)
+
+    for lf in live_files:
+        if os.path.exists(lf):
+            os.remove(lf)
+            print(f"[✓] Removed live hot-reload file: {lf}")
+
+    restored_swarm = 0
+    for sb_dir in swarm_candidates:
+        if not os.path.exists(sb_dir):
+            continue
+        for fname in ("index.html", "app.js", "hive.js"):
+            target_file = os.path.join(sb_dir, fname)
+            bak_file = target_file + ".bak"
+            if os.path.exists(bak_file):
+                shutil.copy2(bak_file, target_file)
+                os.remove(bak_file)
+                restored_swarm += 1
+    if restored_swarm:
+        print(f"[✓] Restored {restored_swarm} Swarm board file(s) from backup.")
+
+    print("=" * 60)
+    print("  [✓] 已还原官方原版文件！请从系统托盘彻底退出 Antigravity 后重新打开。")
+    print("=" * 60)
+
+
 def main():
     args = parse_args()
 
@@ -1402,6 +1475,12 @@ def main():
     print("  Google Antigravity 客户端一键中文汉化工具")
     print("=" * 60)
 
+    if args.restore and args.hot:
+        print("[Error] --restore cannot be combined with --hot.")
+        sys.exit(1)
+    if args.restore and (args.source_asar or args.dist_dir):
+        print("[Error] --restore cannot be combined with --source-asar or --dist-dir.")
+        sys.exit(1)
     if args.hot and args.dry_run:
         print("[Error] --hot cannot be combined with --dry-run.")
         sys.exit(1)
@@ -1411,6 +1490,12 @@ def main():
     if args.dist_dir and not args.dry_run:
         print("[Error] --dist-dir is only supported with --dry-run.")
         sys.exit(1)
+
+    if args.restore:
+        resources_dir = _resolve_resources_dir(args.resources_dir, allow_prompt=not args.offline)
+        print(f"[✓] Antigravity resources found: {resources_dir}")
+        restore_pristine_client(resources_dir, dry_run=args.dry_run)
+        return
 
     # 1. 检查 Node.js 环境
     try:

@@ -29,30 +29,39 @@ try {
 
 # 3. 定位脚本目录，若为在线管道执行 (irm ... | iex)，则自动拉取最新核心文件至临时沙箱
 $scriptDir = $PSScriptRoot
-if (-not $scriptDir -or -not (Test-Path (Join-Path $scriptDir "scripts\deploy_chinese.py"))) {
-    Write-Host "[*] 检测到在线运行模式，正在从 GitHub 下载最新汉化文件..." -ForegroundColor Yellow
-    $tempDir = Join-Path $env:TEMP "antigravity_installer_$(Get-Random)"
-    $scriptsDir = Join-Path $tempDir "scripts"
-    New-Item -ItemType Directory -Path $scriptsDir -Force | Out-Null
-    
-    $rawBase = "https://raw.githubusercontent.com/Jet-0920/Antigravity-Chinese-Locale/main/scripts"
-    Invoke-WebRequest -Uri "$rawBase/deploy_chinese.py" -OutFile (Join-Path $scriptsDir "deploy_chinese.py") -UseBasicParsing
-    Invoke-WebRequest -Uri "$rawBase/i18n_runner.js" -OutFile (Join-Path $scriptsDir "i18n_runner.js") -UseBasicParsing
-    Invoke-WebRequest -Uri "$rawBase/i18n_data.json" -OutFile (Join-Path $scriptsDir "i18n_data.json") -UseBasicParsing
-    
-    $scriptDir = $tempDir
-    $isTemp = $true
-}
+$isTemp = $false
+$tempDir = $null
 
-$deployScript = Join-Path $scriptDir "scripts\deploy_chinese.py"
+try {
+    if (-not $scriptDir -or -not (Test-Path (Join-Path $scriptDir "scripts\deploy_chinese.py"))) {
+        Write-Host "[*] 检测到在线运行模式，正在从 GitHub 下载最新汉化文件..." -ForegroundColor Yellow
+        $tempDir = Join-Path $env:TEMP "antigravity_installer_$(Get-Random)"
+        $scriptsDir = Join-Path $tempDir "scripts"
+        New-Item -ItemType Directory -Path $scriptsDir -Force | Out-Null
+        $isTemp = $true
 
-if (Test-Path $deployScript) {
-    Write-Host "[*] 正在安装中文汉化包..." -ForegroundColor Yellow
-    python $deployScript @passArgs
-    if ($isTemp) {
-        Remove-Item -Path $scriptDir -Recurse -Force -ErrorAction SilentlyContinue
+        $rawBase = "https://raw.githubusercontent.com/Jet-0920/Antigravity-Chinese-Locale/main/scripts"
+        foreach ($fileName in @("deploy_chinese.py", "i18n_runner.js", "i18n_data.json")) {
+            Invoke-WebRequest -Uri "$rawBase/$fileName" -OutFile (Join-Path $scriptsDir $fileName) -UseBasicParsing -ErrorAction Stop
+        }
+
+        $scriptDir = $tempDir
     }
-} else {
-    Write-Host "[错误] 未找到 deploy_chinese.py: $deployScript" -ForegroundColor Red
-    exit 1
+
+    $deployScript = Join-Path $scriptDir "scripts\deploy_chinese.py"
+    if (-not (Test-Path $deployScript)) {
+        Write-Host "[错误] 未找到 deploy_chinese.py: $deployScript" -ForegroundColor Red
+        exit 1
+    }
+
+    Write-Host "[*] 正在执行汉化部署脚本..." -ForegroundColor Yellow
+    python $deployScript @passArgs
+    if ($LASTEXITCODE -ne 0) {
+        Write-Host "[错误] 部署脚本执行失败（退出码: $LASTEXITCODE）。" -ForegroundColor Red
+        exit $LASTEXITCODE
+    }
+} finally {
+    if ($isTemp -and $tempDir -and (Test-Path $tempDir)) {
+        Remove-Item -Path $tempDir -Recurse -Force -ErrorAction SilentlyContinue
+    }
 }

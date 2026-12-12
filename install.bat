@@ -3,7 +3,7 @@ chcp 65001 >nul
 title Google Antigravity 客户端一键汉化部署
 
 echo ============================================================
-echo   Google Antigravity 客户端一键深度汉化安装器 v2.5
+echo   Google Antigravity 客户端一键深度汉化安装器 (v5.0)
 echo   项目主页: https://github.com/Jet-0920/Antigravity-Chinese-Locale
 echo ============================================================
 echo.
@@ -28,12 +28,23 @@ if %errorlevel% neq 0 (
     exit /b 1
 )
 
-:: 3. 运行核心安装脚本（支持透传 --hot / --dry-run / --offline 等参数）
+:: 3. 运行核心安装脚本（支持透传 --hot / --restore / --dry-run / --offline 等参数）
 echo [*] 正在安装中文汉化包...
 echo.
 python "%~dp0scripts\deploy_chinese.py" %*
+set EXIT_CODE=%errorlevel%
 
 echo.
+if %EXIT_CODE% neq 0 (
+    echo ============================================================
+    echo   [错误] 汉化部署失败，退出码: %EXIT_CODE%
+    echo   请检查上方报错信息后重试。
+    echo ============================================================
+    echo.
+    pause
+    exit /b %EXIT_CODE%
+)
+
 echo ============================================================
 echo   汉化部署流程已执行完毕！
 echo   如果 Antigravity 仍在运行，请在系统右下角托盘彻底退出后重新打开。

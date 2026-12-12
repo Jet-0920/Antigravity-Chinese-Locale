@@ -42,33 +42,15 @@ description: Electron 桌面端软件深度汉化、解包逆向、防崩溃与�
 
 ---
 
-### 🔴 教训二：`characterData: true` 监听引发渲染线程无限递归卡死
-- **故障现象**：用户在系统设置中点击下拉选项或输入文字时，整个窗口完全卡死、无响应，CPU 占用率飙升至 100%。
+### 🔴 教训二：无节制的同步全树扫描与未加回声过滤的 `characterData` 监听导致渲染卡死
+- **故障现象**：用户在系统设置中点击下拉选项或悬停浮层时，主线程产生大量长任务，CPU 占用率飙升甚至无响应。
 - **根本原因**：
-  `MutationObserver` 开启了 `characterData: true`。当用户切换选项时，React 更新了 DOM 文本节点；观察器捕获到 `characterData` 变更并调用 `translateNode` 修改 `node.nodeValue`；**修改 `node.nodeValue` 本身会立即向微任务队列中抛出新的 `characterData` mutation**，从而引发观察器自身在微任务阶段的无限递归死循环。
-- **规章死线**：
-  1. **绝对严禁在全文档范围开启 `characterData: true` 监听**！
-  2. 观察器配置永远锁定为：`{ childList: true, subtree: true }`；
-     - 现代 SPA（React、Vue 等）的页面渲染、子路由切换、弹窗展开、下拉列表挂载，均属于标准 DOM 节点树的增删（`childList`），完全足以覆盖 100% 的界面翻译需求；
-  3. **必须配置防重入原子锁**：
-     ```javascript
-     var isTranslating = false;
-     var obs = new MutationObserver(function (mutations) {
-         if (isTranslating) return;
-         isTranslating = true;
-         try {
-             for (var i = 0; i < mutations.length; i++) {
-                 if (mutations[i].type === "childList") {
-                     for (var j = 0; j < mutations[i].addedNodes.length; j++) {
-                         translateSubtree(mutations[i].addedNodes[j]);
-                     }
-                 }
-             }
-         } finally {
-             isTranslating = false;
-         }
-     });
-     ```
+  1. 悬停/点击触发全页 `document.querySelectorAll` + `createTreeWalker` 同步遍历，单帧阻塞超过 `50 ms`；
+  2. `MutationObserver` 开启 `characterData: true` 后，修改 `textNode.nodeValue` 产生的新变更加重微任务回调，若未识别“自身写入回声”且未加时限分片，极易造成无限自我触发或主线程长时间锁死。
+- **v5.0 架构规范**：
+  1. **采用祖先合并队列 + `requestAnimationFrame` 时间片分批排水**：限制每帧预算（如 `4 ms / 512 步`），并区分高/低优先级队列（交互控件优先，长文档流延后）；
+  2. **监听范围严格克制，杜绝悬停全页扫描**：观察器仅监听 `{ childList: true, characterData: true, attributes: true, attributeFilter: [...], subtree: true }`，结合 `WeakMap` 记录源文/译文/字典版本来过滤自身写回回声，彻底消除自我递归；
+  3. **代码与正文隔离区整棵剪枝**：在 `TreeWalker` 中对 `PRE`、`CODE`、`KBD`、`SCRIPT`、`STYLE`、`[data-no-translate]`、`contenteditable`、Monaco 及终端区直接返回 `FILTER_REJECT` 剪枝跳过。
 
 ---
 
@@ -156,9 +138,9 @@ description: Electron 桌面端软件深度汉化、解包逆向、防崩溃与�
   当用户点击窗口右上角“X”时，Electron 仅仅销毁或隐藏了 BrowserWindow，主进程并未真正退出，常驻在系统托盘中。用户从桌面再次双击快捷方式时，触发了 `second-instance` 事件，新进程把信号传给旧主进程后退出。常驻的旧主进程从内存中拉起窗口，由于 Node.js 的 `require.cache` 依然保留在内存中，根本没有重新加载磁盘上新打入的 `app.asar`！
 - **规章死线**：
   1. **部署时必须彻底清理后台残留进程**：
-     必须指导用户通过托盘右键彻底选择“退出”，或通过运维命令 `taskkill /f /im App.exe` 彻底结束所有残留进程后重新拉起；
-  2. **配套交付一键重启脚本**：
-     编写包含“进程强杀 ➔ 延迟 1 秒释放句柄 ➔ 重新拉起新实例”的自动化批处理工具（`重启并持久生效.bat`）；
+     必须指导用户通过托盘右键彻底选择“退出”，或结束所有残留进程后重新拉起；
+  2. **支持外部双物理热更新与一键恢复**：
+     日常词库与渲染脚本更新优先通过 `resources/i18n_live.json` & `i18n_runner_live.js`（`--hot`）秒级生效；若需回退官方原版英文，统一使用 `python scripts/deploy_chinese.py --restore` 成对还原 `app.asar.bak` 与 `app.asar.bak.unpacked`；
   3. **唤醒链路防御性补救**：
      在主进程的 `second-instance` 事件和 `showOrCreateWindow` 唤醒逻辑中，强制对唤醒的窗口执行一次补救式动态注入。
 
@@ -215,10 +197,10 @@ description: Electron 桌面端软件深度汉化、解包逆向、防崩溃与�
 - **根本原因**：
   Electron 会将包含 C/C++ 动态链接库（`.node` / `.exe`）的依赖解压存放于 `app.asar.unpacked` 目录中。若重打包时未加 `--unpack-dir` 声明，或替换生产包时未同步替换配套的 `.unpacked` 文件夹，会导致底层依赖寻址 404。
 - **规章死线**：
-  打包时必须指明解包白名单，部署时必须成对原子替换：
+  打包时必须指明包含原生模块与桌面图标在内的解包白名单（如 `icon.ico`、`.node`、`.dll`、`.exe` 及 `node_modules/chrome-devtools-mcp`），备份与部署时均需成对处理 `.unpacked` 目录：
   ```bash
-  npx @electron/asar pack "<src>" "<out.asar>" --unpack-dir "node_modules/chrome-devtools-mcp"
-  # 部署时必须保持同名配套
+  npx @electron/asar pack "<src>" "<out.asar>" --unpack "{*.node,*.dll,*.exe,icon.ico}" --unpack-dir "node_modules/chrome-devtools-mcp"
+  # 备份与部署时必须保持同名配套
   copy out.asar app.asar
   copy out.asar.unpacked app.asar.unpacked
   ```
@@ -259,13 +241,13 @@ flowchart TD
 | :--- | :--- | :--- |
 | **1. 备份** | 复制官方原始包 | 必须确保 `app.asar.bak` 完整存在于资源目录 |
 | **2. 字典** | 构建正反双向词典 | `i18n_data.json` 纯合法 JSON；收集受控组件 `reverse_map`；拆解嵌套标签切片文本 |
-| **3. 逻辑** | 编写 `i18n_runner.js` | 仅监听 `childList`；使用纯值比对自愈（禁用阻断性 `WeakSet`）；挂载 `Map.prototype` 拦截桥；支持全局热更新 |
-| **4. 主进程** | 挂载全生命周期 | 在 `main.js` 注册 `app.on('web-contents-created')`，并在 `utils.js` 显式绑定 |
-| **5. 门禁** | 语法检查 | 对 `main.js`、`utils.js`、`i18n_runner.js` 执行 `node --check`，退出码必须为 0 |
-| **6. 沙箱** | 模拟打包解包 | 打包为 `test.asar` ➔ 解包至临时目录 ➔ 再次执行 `node --check` |
-| **7. 部署** | 原子替换 | `app.asar` 与 `app.asar.unpacked` 必须同时且同名替换 |
-| **8. 探测** | CDP 自动化巡检 | 运行自动化遍历脚本，确保所有 Tab 与二级弹窗未汉化数组为清空状态 |
-| **9. 释放** | 释放托盘后台进程 | 提供一键重启批处理脚本，彻底终结旧主进程驻留，确保新 `app.asar` 从磁盘加载生效 |
+| **3. 逻辑** | 编写 `i18n_runner.js` | 限时分批调度 + 子树剪枝；`WeakMap` 源文/版本追踪与纯值比对自愈（禁用 `WeakSet` 阻断）；`LiveI18n.start` 隔离接口与宿主键桥双模式 |
+| **4. 主进程** | 挂载全生命周期 | 在 `main.js` 注册 `app.on('web-contents-created')`，并在 `utils.js` 显式绑定；监听 `resources/i18n_live.*` |
+| **5. 门禁** | 语法与等价检查 | 执行 `python scripts/sync_to_github.py --dry-run`（涵盖 `node --check`、`vm.Script`、`test_rule_parity.js`、`--offline --dry-run`），退出码必须为 0 |
+| **6. 沙箱** | 模拟打包解包 | 使用 `--offline --dry-run` 或沙箱复制验证，绝不污染正式环境 `app.asar.bak` |
+| **7. 部署** | 原子替换 | `app.asar` 与 `app.asar.unpacked`（含 `icon.ico`）必须同时且同名替换；卸载使用 `--restore` |
+| **8. 压测** | 离线 Playwright 回归 | 运行 `tests/i18n_offline_test.py`，确保泄漏数为 0、`4x CPU` 降速下长任务为 0 |
+| **9. 释放** | 释放托盘后台进程 | 客户端大版本升级覆盖原包重新部署后，从系统托盘彻底退出并重启以加载最新 `app.asar` |
 
 ---
 
