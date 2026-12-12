@@ -875,6 +875,7 @@ def patchNativeMenusAndTray(dist_dir, modified_files):
     patch_dist_file(dist_dir, "computer/computerTray.js", lambda c: apply_replacements(c, COMPUTER_TRAY_REPLACEMENTS), modified_files, always_check=False)
     patch_dist_file(dist_dir, "computer/desktopTrayController.js", lambda c: apply_replacements(c, DESKTOP_TRAY_CONTROLLER_REPLACEMENTS), modified_files, always_check=False)
     patch_dist_file(dist_dir, "loadingOverlay.js", lambda c: apply_replacements(c, LOADING_OVERLAY_REPLACEMENTS), modified_files, always_check=False)
+    patch_dist_file(dist_dir, "customWindowControls.js", lambda c: apply_replacements(c, LOADING_OVERLAY_REPLACEMENTS), modified_files, always_check=False)
     patch_dist_file(dist_dir, "ipcHandlers.js", _patch_ipc_handlers_js, modified_files, always_check=False)
 
 

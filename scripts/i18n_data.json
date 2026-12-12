@@ -497,9 +497,9 @@
     "Worktree Name": "工作树名称",
     "Project Name": "项目名称",
     "Fork": "创建分支",
-    "Fork in Current Workspace": "派生至当前工作区",
-    "Fork in Shared Workspace": "派生至共享工作区",
-    "Fork in New Workspace": "派生至新工作区",
+    "Fork in Current Workspace": "在当前工作区创建分支",
+    "Fork in Shared Workspace": "在共享工作区创建分支",
+    "Fork in New Workspace": "在新工作区创建分支",
     "Mark Read": "标为已读",
     "Mark Unread": "标为未读",
     "View Debug": "查看调试信息",
@@ -4833,9 +4833,9 @@
     "automatically pin conversations when you send a message. unpin as needed to keep your pinned list focused.": "发送消息时自动置顶当前会话；不再需要时可随时取消置顶，以保持置顶列表精简。",
     "Worktree": "工作树",
     "worktree": "工作树",
-    "Fork Conversation": "派生会话",
-    "Fork conversation": "派生会话",
-    "fork conversation": "派生会话",
+    "Fork Conversation": "创建分支会话",
+    "Fork conversation": "创建分支会话",
+    "fork conversation": "创建分支会话",
     "SSH Host...": "SSH 主机...",
     "ssh host...": "SSH 主机...",
     "SSH Host…": "SSH 主机…",
@@ -4875,7 +4875,102 @@
     "Compacted since the last response; counts update after the next one.": "自上次回复后已执行上下文压缩；计数将在下次回复后更新。",
     "compacted since the last response; counts update after the next one.": "自上次回复后已执行上下文压缩；计数将在下次回复后更新。",
     "Compacted since the last response; counts update after the next one": "自上次回复后已执行上下文压缩；计数将在下次回复后更新",
-    "compacted since the last response; counts update after the next one": "自上次回复后已执行上下文压缩；计数将在下次回复后更新"
+    "compacted since the last response; counts update after the next one": "自上次回复后已执行上下文压缩；计数将在下次回复后更新",
+    "Edit Comment": "编辑评论",
+    "edit comment": "编辑评论",
+    "Save Comment": "保存评论",
+    "Save comment": "保存评论",
+    "save comment": "保存评论",
+    "Delete Comment": "删除评论",
+    "delete comment": "删除评论",
+    "Cancel Comment": "取消评论",
+    "cancel comment": "取消评论",
+    "Update Comment": "更新评论",
+    "Update comment": "更新评论",
+    "update comment": "更新评论",
+    "For Turn": "当前轮次",
+    "For turn": "当前轮次",
+    "for turn": "当前轮次",
+    "This Turn": "当前轮次",
+    "This turn": "当前轮次",
+    "this turn": "当前轮次",
+    "All Turns": "全部轮次",
+    "all turns": "全部轮次",
+    "By Turn": "按轮次",
+    "by turn": "按轮次",
+    "Agent Edits": "智能体编辑",
+    "Agent edits": "智能体编辑",
+    "User Edits": "用户编辑",
+    "User edits": "用户编辑",
+    "All Edits": "所有编辑",
+    "All edits": "所有编辑",
+    "All Agent Edits": "所有智能体编辑",
+    "Full View": "完整视图",
+    "Full view": "完整视图",
+    "full view": "完整视图",
+    "Split View": "分屏视图",
+    "Split view": "分屏视图",
+    "split view": "分屏视图",
+    "Unified View": "统一视图",
+    "Unified view": "统一视图",
+    "unified view": "统一视图",
+    "Inline View": "内联视图",
+    "Inline view": "内联视图",
+    "inline view": "内联视图",
+    "Compact View": "精简视图",
+    "Compact view": "精简视图",
+    "compact view": "精简视图",
+    "Keep Open": "保持打开",
+    "Keep open": "保持打开",
+    "keep open": "保持打开",
+    "Pin Tab": "固定标签页",
+    "Pin tab": "固定标签页",
+    "pin tab": "固定标签页",
+    "Unpin Tab": "取消固定标签页",
+    "Unpin tab": "取消固定标签页",
+    "unpin tab": "取消固定标签页",
+    "Select Environment (Ctrl+.)": "选择环境 (Ctrl+.)",
+    "select environment (ctrl+.)": "选择环境 (Ctrl+.)",
+    "Select Environment (⌘.)": "选择环境 (⌘.)",
+    "select environment (⌘.)": "选择环境 (⌘.)",
+    "Select Environment Ctrl+.": "选择环境 Ctrl+.",
+    "Select Environment ⌘.": "选择环境 ⌘.",
+    "Upload to Agent": "上传至智能体",
+    "Upload to agent": "上传至智能体",
+    "upload to agent": "上传至智能体",
+    "Drop files to upload": "拖放文件以上传",
+    "drop files to upload": "拖放文件以上传",
+    "Drop file to upload": "拖放文件以上传",
+    "drop file to upload": "拖放文件以上传",
+    "Drop files here": "将文件拖放到此处",
+    "drop files here": "将文件拖放到此处",
+    "Upload file": "上传文件",
+    "Upload File": "上传文件",
+    "upload file": "上传文件",
+    "Upload files": "上传文件",
+    "Upload Files": "上传文件",
+    "upload files": "上传文件",
+    "Upload image": "上传图片",
+    "Upload Image": "上传图片",
+    "upload image": "上传图片",
+    "Upload images": "上传图片",
+    "Upload Images": "上传图片",
+    "upload images": "上传图片",
+    "Uploading...": "正在上传...",
+    "uploading...": "正在上传...",
+    "Uploading…": "正在上传…",
+    "uploading…": "正在上传…",
+    "Fork in Current Folder": "在当前文件夹创建分支",
+    "Fork in current folder": "在当前文件夹创建分支",
+    "fork in current folder": "在当前文件夹创建分支",
+    "Fork in Shared Folder": "在共享文件夹创建分支",
+    "fork in shared folder": "在共享文件夹创建分支",
+    "Fork in New Folder": "在新文件夹创建分支",
+    "fork in new folder": "在新文件夹创建分支",
+    "Fork in New Worktree": "在新工作树创建分支",
+    "fork in new worktree": "在新工作树创建分支",
+    "Start paid Pro for Argon & Neon": "开通付费 Pro 以解锁 Argon 与 Neon",
+    "start paid pro for argon & neon": "开通付费 Pro 以解锁 Argon 与 Neon"
   },
   "reverse_map": {
     "始终询问": [
@@ -5599,15 +5694,6 @@
     ],
     "执行失败": [
       "Failed"
-    ],
-    "派生至当前工作区": [
-      "Fork in Current Workspace"
-    ],
-    "派生至共享工作区": [
-      "Fork in Shared Workspace"
-    ],
-    "派生至新工作区": [
-      "Fork in New Workspace"
     ],
     "新建工作树": [
       "New Worktree"
@@ -6977,6 +7063,60 @@
     "工作树": [
       "Worktree",
       "worktree"
+    ],
+    "当前轮次": [
+      "For Turn",
+      "For turn",
+      "This Turn"
+    ],
+    "全部轮次": [
+      "All Turns"
+    ],
+    "完整视图": [
+      "Full View",
+      "Full view"
+    ],
+    "分屏视图": [
+      "Split View",
+      "Split view"
+    ],
+    "统一视图": [
+      "Unified View",
+      "Unified view"
+    ],
+    "内联视图": [
+      "Inline View",
+      "Inline view"
+    ],
+    "精简视图": [
+      "Compact View",
+      "Compact view"
+    ],
+    "保持打开": [
+      "Keep Open",
+      "Keep open"
+    ],
+    "在当前工作区创建分支": [
+      "Fork in Current Workspace"
+    ],
+    "在共享工作区创建分支": [
+      "Fork in Shared Workspace"
+    ],
+    "在新工作区创建分支": [
+      "Fork in New Workspace"
+    ],
+    "在当前文件夹创建分支": [
+      "Fork in Current Folder",
+      "Fork in current folder"
+    ],
+    "在共享文件夹创建分支": [
+      "Fork in Shared Folder"
+    ],
+    "在新文件夹创建分支": [
+      "Fork in New Folder"
+    ],
+    "在新工作树创建分支": [
+      "Fork in New Worktree"
     ]
   },
   "regex_rules": [
@@ -8023,6 +8163,14 @@
     {
       "pattern": "^(Comment|Quote|Copy|Edit)\\s+([A-Za-z0-9\\+\\-]+)$",
       "replacement": "$1 $2"
+    },
+    {
+      "pattern": "^Select\\s+Environment\\s+(\\([^)]{1,24}\\)|(?:Ctrl|Cmd|Alt|Shift|Option|Meta|⌘|⌥|⌃|⇧)[^\\s]{1,16})$",
+      "replacement": "选择环境 $1"
+    },
+    {
+      "pattern": "^Start\\s+paid\\s+(Pro|Ultra)\\s+for\\s+(.+)$",
+      "replacement": "开通付费 $1 以解锁 $2"
     }
   ],
   "exemptions": []
