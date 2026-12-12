@@ -43,14 +43,14 @@ description: Electron 桌面端软件深度汉化、解包逆向、防崩溃与�
 ---
 
 ### 🔴 教训二：无节制的同步全树扫描与未加回声过滤的 `characterData` 监听导致渲染卡死
-- **故障现象**：用户在系统设置中点击下拉选项或悬停浮层时，主线程产生大量长任务，CPU 占用率飙升甚至无响应。
+- **故障现象**：悬停或切换设置时主线程出现 `>50 ms` 长任务甚至卡死；另一方面若仅靠异步延迟翻译，设置弹窗刚打开会先闪现约 1 秒英文。
 - **根本原因**：
-  1. 悬停/点击触发全页 `document.querySelectorAll` + `createTreeWalker` 同步遍历，单帧阻塞超过 `50 ms`；
-  2. `MutationObserver` 开启 `characterData: true` 后，修改 `textNode.nodeValue` 产生的新变更加重微任务回调，若未识别“自身写入回声”且未加时限分片，极易造成无限自我触发或主线程长时间锁死。
+  1. 悬停/点击触发全页 `document.querySelectorAll` / `createTreeWalker` 同步遍历，单帧阻塞超过 `50 ms`；或开启 `characterData: true` 后未过滤自身修改回声导致微任务无限递归；
+  2. 新挂载的 Dialog / Portal 若完全推迟到下一帧分片，用户肉眼会看到明显英文闪烁。
 - **v5.0 架构规范**：
-  1. **采用祖先合并队列 + `requestAnimationFrame` 时间片分批排水**：限制每帧预算（如 `4 ms / 512 步`），并区分高/低优先级队列（交互控件优先，长文档流延后）；
-  2. **监听范围严格克制，杜绝悬停全页扫描**：观察器仅监听 `{ childList: true, characterData: true, attributes: true, attributeFilter: [...], subtree: true }`，结合 `WeakMap` 记录源文/译文/字典版本来过滤自身写回回声，彻底消除自我递归；
-  3. **代码与正文隔离区整棵剪枝**：在 `TreeWalker` 中对 `PRE`、`CODE`、`KBD`、`SCRIPT`、`STYLE`、`[data-no-translate]`、`contenteditable`、Monaco 及终端区直接返回 `FILTER_REJECT` 剪枝跳过。
+  1. **祖先合并队列 + `requestAnimationFrame` 时间片分批排水**：限制单帧预算（如 `4 ms / 512 步`），按 8:1 高低优先级分片排水，严禁在悬停事件做全页 `querySelectorAll`；
+  2. **受控监听 + `WeakMap` 回声过滤**：允许监听 `{ childList: true, characterData: true, attributes: true, attributeFilter: [...], subtree: true }`，结合 `WeakMap` 记录源文/译文/字典版本来过滤自身写回回声，彻底消除自我递归；
+  3. **新弹窗零闪现同步刷 + 代码/正文剪枝**：对新挂载的设置弹窗等高优浮层在首帧绘制前优先同步翻译；`TreeWalker` 遇到 `PRE`、`CODE`、`KBD`、`SCRIPT`、`STYLE`、`[data-no-translate]`、`contenteditable`、Monaco 与 `.xterm` 时直接 `FILTER_REJECT` 整子树剪枝。
 
 ---
 
@@ -192,18 +192,27 @@ description: Electron 桌面端软件深度汉化、解包逆向、防崩溃与�
 
 ---
 
-### 🔴 教训九：`.unpacked` 目录与 `app.asar` 解耦失步
-- **故障现象**：修改或重构 `app.asar` 后，软件启动时报模块加载失败或原生二进制缺失（如 `chrome-devtools-mcp`）。
+### 🔴 教训九：`.unpacked` 目录失步与客户端更新路径漂移
+- **故障现象**：修改或重构 `app.asar` 后启动失败、丢失桌面图标（`icon.ico`），或客户端升级后托盘/窗口控制栏恢复英文。
 - **根本原因**：
-  Electron 会将包含 C/C++ 动态链接库（`.node` / `.exe`）的依赖解压存放于 `app.asar.unpacked` 目录中。若重打包时未加 `--unpack-dir` 声明，或替换生产包时未同步替换配套的 `.unpacked` 文件夹，会导致底层依赖寻址 404。
+  Electron 会将 `.node`/`.exe`/`icon.ico` 等外部资源存放在 `app.asar.unpacked`；若重打包或备份/还原未成对处理 `.unpacked` 会导致资产缺失。同时官方客户端版本升级常拆分重命名内部模块（如 `computer/hud.js` → `computerTray.js` / `desktopTrayController.js`、`loadingOverlay.js` → `customWindowControls.js`）。
 - **规章死线**：
-  打包时必须指明包含原生模块与桌面图标在内的解包白名单（如 `icon.ico`、`.node`、`.dll`、`.exe` 及 `node_modules/chrome-devtools-mcp`），备份与部署时均需成对处理 `.unpacked` 目录：
-  ```bash
-  npx @electron/asar pack "<src>" "<out.asar>" --unpack "{*.node,*.dll,*.exe,icon.ico}" --unpack-dir "node_modules/chrome-devtools-mcp"
-  # 备份与部署时必须保持同名配套
-  copy out.asar app.asar
-  copy out.asar.unpacked app.asar.unpacked
-  ```
+  1. **打包、备份与还原必须成对处理 `.unpacked` 与解包白名单**：
+     ```bash
+     npx @electron/asar pack "<src>" "<out.asar>" --unpack "{*.node,*.dll,*.exe,icon.ico}" --unpack-dir "node_modules/chrome-devtools-mcp"
+     ```
+     更新备份时同步刷新 `app.asar.bak.unpacked`，并通过 `_heal_missing_unpacked` 兜底修复旧包缺失资产；
+  2. **版本升级自查模块漂移**：客户端升级后对未命中的原生替换规则主动检索新版 `dist/` 文件与 Swarm 看板（`app.js` / `hive.js`）。
+
+---
+
+### 🔴 教训十：高频单词误译、贪婪正则越界、拆节点空格与术语碎片化
+- **故障现象**：新增 `None`/`Open` 等通用单词污染正文或数学区；宽泛正则误翻异常测试文本；拆节点句子出现双空格；同义术语界面前后不一致。
+- **规章死线**：
+  1. **高频多义词与图标标识符隔离**：新增常见单词（如 `None`、`Open`、`Close`、`Usage`、`Free`）必须核对 `HIGH_AMBIGUITY_SINGLE_WORDS` 与 UI 上下文守卫；图标字体连字（如 `restore_page`）与技术标识符严禁放入通用 `exact`；
+  2. **正则边界与特殊字符**：`Your plan: ...` 等模式需兼容 Unicode 标点（如中点 `·`，支持 `Google AI Pro · Trial` → `· 试用版`），但严禁无约束贪婪 `(.+)`，确保安全回归测试（如 `"Your plan: failed refactor"`）保持不翻译；
+  3. **拆节点译文不加冗余尾空格**：因 `wrapWhitespace` 会保留 DOM 原生前后空白，切片后的前置文本译文末尾不得额外附加空格；
+  4. **受控选项正向可达 + 术语全局统一**：加入 `reverse_map` 的中文项必须确认可由 `exact` 或 `regex_rules` 产出；更换核心术语译名（如 `Fork` → `创建分支`）须同步全检 `exact`、`reverse_map`、`regex_rules` 与 `deploy_chinese.py`。
 
 ---
 
@@ -253,4 +262,4 @@ flowchart TD
 
 ## 总结
 
-对现代化复杂桌面软件（Electron + React）进行本地化改造，**绝不仅仅是文本替换，而是一项兼顾运行态生命周期、进程树常驻机制、底层微任务调度与组件库受控特性的系统工程**。恪守“数据解耦、双向映射、单向监听、值比自愈、全生命周期守卫、彻底释放驻留”核心准则，方能交付出工业级、零崩溃、如原生般流畅持久的本地化体验。
+对现代化复杂桌面软件（Electron + React）进行本地化改造，**绝不仅仅是文本替换，而是一项兼顾运行态生命周期、进程树常驻机制、底层微任务调度与组件库受控特性的系统工程**。恪守“数据解耦、双向映射、时间片调度与回声过滤、弹窗零闪现、值比自愈、全生命周期守卫、成对备份与彻底释放驻留”核心准则，方能交付出工业级、零崩溃、如原生般流畅持久的本地化体验。
