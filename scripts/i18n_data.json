@@ -1348,7 +1348,7 @@
     "Scan current DOM for untranslated text": "扫描 current DOM for untranslated text",
     "Scan current DOM for untranslated texts": "扫描 current DOM for untranslated texts",
     "Search Google One AI Premium official page": "搜索 Google One AI Premium official page",
-    "Search for README files in gemini folder": "搜索 for README files in gemini folder",
+    "Search for README files in gemini folder": "在 gemini 文件夹中搜索 README 文件",
     "Search marketplace references": "搜索 marketplace references",
     "Search plugin text in DOM": "在 DOM 中搜索插件文本",
     "Search quota entries in i18n data": "搜索 quota entries in i18n data",
@@ -4991,7 +4991,55 @@
     "Model cannot be changed while the agent is running.": "智能体运行过程中无法更改模型",
     "Permissions cannot be changed while agent is running": "智能体运行过程中无法更改权限设置",
     "Permissions cannot be changed while the agent is running": "智能体运行过程中无法更改权限设置",
-    "Permissions cannot be changed while the agent is running.": "智能体运行过程中无法更改权限设置"
+    "Permissions cannot be changed while the agent is running.": "智能体运行过程中无法更改权限设置",
+    "Pin Entire Project": "置顶整个项目",
+    "Pin entire project": "置顶整个项目",
+    "pin entire project": "置顶整个项目",
+    "Unpin Entire Project": "取消置顶整个项目",
+    "Unpin entire project": "取消置顶整个项目",
+    "unpin entire project": "取消置顶整个项目",
+    "Available on paid plans. Not included with your current plan.": "仅限付费计划使用，您当前的计划暂不包含这些模型。",
+    "Available on paid plans. Not included with your current plan": "仅限付费计划使用，您当前的计划暂不包含这些模型",
+    "available on paid plans. not included with your current plan.": "仅限付费计划使用，您当前的计划暂不包含这些模型。",
+    "Available on paid plans.": "仅限付费计划使用。",
+    "Available on paid plans": "仅限付费计划使用",
+    "Not included with your current plan.": "您当前的计划暂不包含这些模型。",
+    "Not included with your current plan": "您当前的计划暂不包含这些模型",
+    "Paid plan": "付费计划",
+    "Paid Plan": "付费计划",
+    "paid plan": "付费计划",
+    "Paid plans": "付费计划",
+    "paid plans": "付费计划",
+    "Refresh plan and quota": "刷新计划与额度",
+    "refresh plan and quota": "刷新计划与额度",
+    "Floating chat input": "悬浮聊天输入框",
+    "floating chat input": "悬浮聊天输入框",
+    "Show a floating input bar at the bottom when the side panel is maximized.": "侧边栏面板最大化时，在底部显示悬浮输入栏。",
+    "Show a floating input bar at the bottom when the side panel is maximized": "侧边栏面板最大化时，在底部显示悬浮输入栏",
+    "show a floating input bar at the bottom when the side panel is maximized.": "侧边栏面板最大化时，在底部显示悬浮输入栏。",
+    "Browsing data": "浏览数据",
+    "browsing data": "浏览数据",
+    "Cookies by Site": "按网站管理 Cookie",
+    "Cookies by site": "按网站管理 Cookie",
+    "cookies by site": "按网站管理 Cookie",
+    "Cookies the built-in browser stores for each site. Deleting a site's cookies usually signs you out of it. Other site data (local storage, IndexedDB, cache) is cleared only by Browsing data → Clear.": "内置浏览器为各个网站保存的 Cookie。删除某个网站的 Cookie 通常会退出该网站的登录状态。其他网站数据（local storage、IndexedDB、缓存）仅通过“浏览数据 → 清除”一并清理。",
+    "Cookies the built-in browser stores for each site. Deleting a site's cookies usually signs you out of it. Other site data (local storage, IndexedDB, cache) is cleared only by Browsing data -> Clear.": "内置浏览器为各个网站保存的 Cookie。删除某个网站的 Cookie 通常会退出该网站的登录状态。其他网站数据（local storage、IndexedDB、缓存）仅通过“浏览数据 -> 清除”一并清理。",
+    "Cookies the built-in browser stores for each site. Deleting a site's cookies usually signs you out of it. Other site data (local storage, IndexedDB, cache) is cleared only by": "内置浏览器为各个网站保存的 Cookie。删除某个网站的 Cookie 通常会退出该网站的登录状态。其他网站数据（local storage、IndexedDB、缓存）仅通过",
+    "Browsing data → Clear.": "浏览数据 → 清除。",
+    "Search sites...": "搜索网站...",
+    "Search sites…": "搜索网站…",
+    "search sites...": "搜索网站...",
+    "Search for files in the project...": "在当前项目中搜索文件...",
+    "Search for files in the project…": "在当前项目中搜索文件…",
+    "Search for files in the project": "在当前项目中搜索文件",
+    "search for files in the project...": "在当前项目中搜索文件...",
+    "Search for folders in the project...": "在当前项目中搜索文件夹...",
+    "Search for symbols in the project...": "在当前项目中搜索符号...",
+    "Search for files in the workspace...": "在当前工作区中搜索文件...",
+    "Search for files...": "搜索文件...",
+    "search for files...": "搜索文件...",
+    "Terminals": "终端",
+    "terminals": "终端"
   },
   "reverse_map": {
     "始终询问": [
@@ -7686,7 +7734,31 @@
       "replacement": "使用 $1"
     },
     {
-      "pattern": "^Search (.*?) in (.*?)$",
+      "pattern": "^Search\\s+for\\s+files\\s+in\\s+(?:the\\s+project|this\\s+project)(\\.\\.\\.|…)?$",
+      "replacement": "在当前项目中搜索文件$1"
+    },
+    {
+      "pattern": "^Search\\s+for\\s+files\\s+in\\s+(.+?)(\\.\\.\\.|…)$",
+      "replacement": "在 $1 中搜索文件$2"
+    },
+    {
+      "pattern": "^Search\\s+for\\s+files\\s+in\\s+(.+)$",
+      "replacement": "在 $1 中搜索文件"
+    },
+    {
+      "pattern": "^Search\\s+for\\s+folders\\s+in\\s+(.+?)(\\.\\.\\.|…)$",
+      "replacement": "在 $1 中搜索文件夹$2"
+    },
+    {
+      "pattern": "^Search\\s+for\\s+symbols\\s+in\\s+(.+?)(\\.\\.\\.|…)$",
+      "replacement": "在 $1 中搜索符号$2"
+    },
+    {
+      "pattern": "^Search\\s+for\\s+(.+?)\\s+in\\s+(.+)$",
+      "replacement": "在 $2 中搜索 $1"
+    },
+    {
+      "pattern": "^Search\\s+(.+?)\\s+in\\s+(.+)$",
       "replacement": "在 $2 中搜索 $1"
     },
     {
@@ -7788,10 +7860,6 @@
     {
       "pattern": "^Select model, current: (.*)$",
       "replacement": "选择模型，当前: $1"
-    },
-    {
-      "pattern": "^Search\\s+(.+?)\\s+in\\s+(.+)$",
-      "replacement": "在 $2 中搜索 $1"
     },
     {
       "pattern": "^Deploy\\s+(.+?)\\s+to\\s+(.+)$",
@@ -8192,6 +8260,10 @@
     {
       "pattern": "^Start\\s+paid\\s+(Pro|Ultra)\\s+for\\s+(.+)$",
       "replacement": "开通付费 $1 以解锁 $2"
+    },
+    {
+      "pattern": "^(\\d+)\\s+cookies?$",
+      "replacement": "$1 个 Cookie"
     }
   ],
   "exemptions": []

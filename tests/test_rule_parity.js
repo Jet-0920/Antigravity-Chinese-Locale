@@ -673,8 +673,13 @@ function runSuite(opts) {
         "C17 model removed");
 
     check("Show 5 more", "uiButton", "显示其余 5 项", "C18 bare");
+    check("Show 878 more...", "uiButton", "显示其余 878 项...", "C18 bare ellipsis");
     check("Show 3 more subagents", "uiButton", "显示其余 3 个子智能体", "C18 subagents");
+    check("Show 3 more files...", "uiButton", "显示其余 3 个文件...", "C18 files ellipsis");
     check("Show 12 more custom widgets", "uiButton", "显示其余 12 项 (custom widgets)", "C18 unknown noun");
+    check("Search for files in the project...", "uiButton", "在当前项目中搜索文件...", "Search files in the project");
+    check("Search for files in Antigravity...", "uiButton", "在 Antigravity 中搜索文件...", "Search files in workspace");
+    check("Terminals", "uiButton", "终端", "Terminals heading");
 
     check("Models within this group: Gemini, Claude", "uiButton", "该分组包含模型：Gemini, Claude", "C19 models in group");
     check("Enter Queues after the turn.", "uiButton", "Enter 当前轮次结束后排队发送", "C19 queue key");

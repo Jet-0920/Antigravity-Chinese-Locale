@@ -164,7 +164,7 @@
     const RE_THIRD_PARTY_NOTICE = /^(.+?)\s+is\s+now\s+available\s+on\s+paid\s+Pro\s+and\s+Ultra\s+plans\.\s+Third-party\s+model\s+access\s+will\s+no\s+longer\s+be\s+available\s+on\s+your\s+current\s+plan\s+starting\s+on\s+(.+?)\.?$/i;
     const RE_LEAVING_HYDROGEN = /^Use\s+([A-Za-z0-9\s\.\-]+?)\s+for\s+better\s+quality\s+with\s+lower\s+quota\s+usage\.\s+Leaving\s+on\s+(.+?)\.?$/i;
     const RE_MODEL_REMOVED = /^(.+?)\s+will\s+be\s+removed\s+from\s+Antigravity\s+on\s+(.+?)\.?$/i;
-    const RE_SHOW_MORE_COUNT = /^Show\s+(\d+)\s+more(?:\s+([A-Za-z][A-Za-z\s\-]*?))?$/i;
+    const RE_SHOW_MORE_COUNT = /^Show\s+(\d+)\s+more(?:\s+([A-Za-z][A-Za-z\s\-]*?))?\s*(\.\.\.|…)?$/i;
     const SHOW_MORE_NOUN_MAP = nullMap({
         "subagent": "个子智能体", "subagents": "个子智能体",
         "conversation": "个对话", "conversations": "个对话",
@@ -939,12 +939,14 @@
             const mShowMore = trimmed.match(RE_SHOW_MORE_COUNT);
             if (mShowMore) {
                 const moreCount = mShowMore[1];
-                const moreNounRaw = mShowMore[2] ? mShowMore[2].toLowerCase().replace(RE_SPACE_RUN, " ") : "";
+                const rawNoun = mShowMore[2] ? mShowMore[2].trim() : "";
+                const moreNounRaw = rawNoun ? rawNoun.toLowerCase().replace(RE_SPACE_RUN, " ") : "";
                 const moreNounZh = moreNounRaw ? SHOW_MORE_NOUN_MAP[moreNounRaw] : "项";
+                const moreEllipsis = mShowMore[3] || "";
                 if (!moreNounZh) {
-                    return wrapWhitespace(original, trimmed, "显示其余 " + moreCount + " 项 (" + mShowMore[2] + ")");
+                    return wrapWhitespace(original, trimmed, "显示其余 " + moreCount + " 项 (" + rawNoun + ")" + moreEllipsis);
                 }
-                return wrapWhitespace(original, trimmed, "显示其余 " + moreCount + " " + moreNounZh);
+                return wrapWhitespace(original, trimmed, "显示其余 " + moreCount + " " + moreNounZh + moreEllipsis);
             }
 
             // C19. Model group list & queue keybinding hints
