@@ -119,7 +119,10 @@ python scripts\deploy_chinese.py --hot
 # 一键还原官方原版英文（恢复备份并清理热更新文件）：
 python scripts\deploy_chinese.py --restore
 
-# 离线安全预检（不探测也不写入客户端安装目录）：
+# 检查当前安装能否匹配关键注入入口（不写入客户端）：
+python scripts\deploy_chinese.py --dry-run
+
+# 离线内置样例自测（不探测也不写入客户端安装目录）：
 python scripts\deploy_chinese.py --offline --dry-run
 
 # macOS / Linux 执行：
@@ -157,7 +160,7 @@ chmod +x install.sh && ./install.sh
 ## 运行环境要求
 
 - **操作系统**：Windows 10 / 11、macOS、Linux
-- **Google Antigravity 客户端**：任何官方版本（部署脚本会在原版升级后自动刷新 `app.asar.bak`）
+- **Google Antigravity 客户端**：以仓库近期更新明确适配的版本为准。新版本建议先用 `python scripts/deploy_chinese.py --dry-run` 检查当前安装；若未找到关键注入入口，脚本会停止，不写入现有安装或备份。
 - **Node.js**：v18.0.0 或更高版本（部署打包需支持 `npx`；离线模式支持本地 `asar` CLI）
 - **Python**：3.8 或更高版本（常规安装与 `--offline --dry-run` 仅依赖 Python 标准库；运行浏览器自动化压测脚本 `tests/i18n_offline_test.py` 时另需安装 `playwright` 与本地 Chrome/Chromium）
 

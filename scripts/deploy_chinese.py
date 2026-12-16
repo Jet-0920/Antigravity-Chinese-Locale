@@ -661,6 +661,45 @@ def patch_dist_file(dist_dir, rel_path, transform_fn, modified_files=None, alway
     return changed
 
 
+def verify_core_injection(dist_dir):
+    """Verify the installed renderer has a known entry point, not just valid syntax."""
+    def read_required(name):
+        path = os.path.join(dist_dir, name)
+        if not os.path.isfile(path):
+            raise ValueError(f"缺少必要文件 dist/{name}")
+        with open(path, encoding="utf-8") as f:
+            return f.read()
+
+    main_js = read_required("main.js")
+    utils_js = read_required("utils.js")
+    if not all(marker in utils_js for marker in (
+        "exports.bindWebContentsI18n = bindWebContentsI18n;",
+        "exports.injectAntigravityI18n = injectAntigravityI18n;",
+    )):
+        raise ValueError("dist/utils.js 缺少必要的汉化注入函数")
+
+    global_hook = re.search(
+        r"""\.on\(\s*['"]web-contents-created['"]\s*,[\s\S]*?"""
+        r"""utils_1\.(?:bindWebContentsI18n|injectAntigravityI18n)\s*(?:\)\s*)?\(""",
+        main_js,
+    )
+    window_hook = re.search(
+        r"(?m)^\s*bindWebContentsI18n\((?:hubContents|win\.webContents)\);",
+        utils_js,
+    )
+    if not (global_hook or window_hook):
+        raise ValueError("未找到支持的全局或窗口汉化注入入口")
+    if not global_hook:
+        print("[!] 未匹配全局入口，保留已有窗口注入；部分窗口需启动后确认。")
+
+    missing_optional = [
+        name for name in ("menu.js", "tray.js", "updater.js", "ipcHandlers.js", "computer/hud.js")
+        if not os.path.isfile(os.path.join(dist_dir, name))
+    ]
+    if missing_optional:
+        print("[!] 以下可选补丁文件不在当前版本，已跳过：" + ", ".join(missing_optional))
+
+
 def _patch_tray_js(content):
     content = re.sub(
         r"\(count > 0 \? `\$\{count\}` : 'No'\) \+\s*' agent' \+\s*\(count === 1 \? '' : 's'\) \+\s*' running'",
@@ -1122,23 +1161,31 @@ def _heal_missing_unpacked(source_asar, unpacked_dir, fallback_asar=None):
                 out_f.write(ff.read(int(cur.get("size", 0))))
 
 
-def ensure_pristine_backup(target_asar, backup_asar):
-    """Create or refresh app.asar.bak (and .unpacked) when app.asar is an unpatched official build."""
-    is_target_pristine = False
+def _is_pristine_asar(target_asar):
     try:
         with open(target_asar, "rb") as tf:
             header_chunk = tf.read(1024 * 1024)
-            if len(header_chunk) > 1024 and b"package.json" in header_chunk and b"i18n_runner.js" not in header_chunk:
-                is_target_pristine = True
-    except Exception:
-        is_target_pristine = False
+    except OSError:
+        return False
+    return (len(header_chunk) > 1024 and b"package.json" in header_chunk
+            and b"i18n_runner.js" not in header_chunk)
 
+
+def _select_install_source(target_asar, backup_asar):
+    """Choose the same archive as the backup policy without touching either archive."""
+    if not os.path.exists(backup_asar) or _is_pristine_asar(target_asar):
+        return target_asar
+    return backup_asar
+
+
+def ensure_pristine_backup(target_asar, backup_asar):
+    """Create or refresh app.asar.bak (and .unpacked) when app.asar is an unpatched official build."""
     if not os.path.exists(backup_asar):
         print("[*] Creating initial pristine backup: app.asar.bak ...")
         shutil.copy2(target_asar, backup_asar)
         _sync_dir(target_asar + ".unpacked", backup_asar + ".unpacked")
         print("[✓] Backup completed.")
-    elif is_target_pristine:
+    elif _is_pristine_asar(target_asar):
         print("[*] Official Antigravity update detected (unpatched app.asar). Updating app.asar.bak ...")
         shutil.copy2(target_asar, backup_asar)
         _sync_dir(target_asar + ".unpacked", backup_asar + ".unpacked")
@@ -1585,7 +1632,7 @@ def main():
             print(f"[✓] Antigravity resources found (read-only dry-run): {resources_dir}")
             target_asar = os.path.join(resources_dir, "app.asar")
             backup_asar = os.path.join(resources_dir, "app.asar.bak")
-            source_asar = backup_asar if os.path.exists(backup_asar) else target_asar
+            source_asar = _select_install_source(target_asar, backup_asar)
             if not os.path.exists(source_asar):
                 print(f"[Error] Neither app.asar.bak nor app.asar found in {resources_dir}")
                 sys.exit(1)
@@ -1597,11 +1644,10 @@ def main():
         target_asar = os.path.join(resources_dir, "app.asar")
         backup_asar = os.path.join(resources_dir, "app.asar.bak")
 
-        # 官方原版纯净备份确立 (仅在非 dry-run 模式下运行；若检测到官方版本更新覆盖了 app.asar 则自动刷新备份)
-        if os.path.exists(target_asar) or not args.source_asar:
-            ensure_pristine_backup(target_asar, backup_asar)
-
         if args.hot:
+            # 保持现有热更新行为；普通安装的备份写入延后至安装预检通过。
+            if os.path.exists(target_asar) or not args.source_asar:
+                ensure_pristine_backup(target_asar, backup_asar)
             print("[*] 正在执行极速无缝热更新 (--hot模式)...")
             patchSwarmSidecar()
             live_json, live_runner = sync_live_sources(resources_dir, i18n_data_src, i18n_runner_src)
@@ -1618,7 +1664,10 @@ def main():
                 sys.exit(1)
             source_asar = args.source_asar
         else:
-            source_asar = backup_asar
+            source_asar = _select_install_source(target_asar, backup_asar)
+            if not os.path.isfile(source_asar):
+                print("[Error] 未找到官方归档或可用备份，请确认安装目录。", file=sys.stderr)
+                sys.exit(1)
 
     work_dir = tempfile.mkdtemp(prefix="antigravity_i18n_")
     clean_sandbox = os.path.join(work_dir, "sandbox")
@@ -1670,21 +1719,29 @@ def main():
         # B. 汉化与注入 main.js / 原生菜单 / 托盘 / HUD / 上下文菜单
         patchNativeMenusAndTray(dist_dir, modified_files)
 
-        # 5. 严格语法检查门禁 (node --check + vm.Script)
+        # 5. 关键注入缺失时，不能把语法检查通过当作安装成功。
+        try:
+            verify_core_injection(dist_dir)
+        except (OSError, ValueError) as exc:
+            print(f"[Error] 安装预检未通过：{exc}。未修改现有安装、备份或 Swarm 文件。", file=sys.stderr)
+            print("请确认 Antigravity 版本和安装目录；若是刚升级的版本，请等待或反馈适配。", file=sys.stderr)
+            sys.exit(1)
         run_syntax_gatekeepers(modified_files, i18n_data_src, i18n_runner_src)
 
         if args.dry_run:
-            print("[*] [Dry-Run] 沙箱全流程模拟与语法门禁验证 100% 成功！")
+            print("[✓] [Dry-Run] 关键注入与语法检查通过；未打包或修改现有安装。")
             return
-
-        # 6. 汉化内置插件 (如 Swarm Board) 并打包新 asar
-        patchSwarmSidecar()
 
         temp_pack = os.path.join(work_dir, "antigravity_new.asar")
         temp_unpacked = temp_pack + ".unpacked"
 
         print("[*] Packaging modified files into asar...")
         pack_asar_archive(extract_dir, temp_pack, offline=args.offline)
+
+        # 在临时目录中完成预检和打包后，才开始改动用户文件。
+        if os.path.exists(target_asar) or not args.source_asar:
+            ensure_pristine_backup(target_asar, backup_asar)
+        patchSwarmSidecar()
 
         # 7. 原子替换生产文件
         target_unpacked = target_asar + ".unpacked"
