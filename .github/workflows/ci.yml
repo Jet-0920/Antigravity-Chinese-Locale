@@ -37,7 +37,8 @@ jobs:
           python -c "assert b'\r\n' not in open('install.sh', 'rb').read(), 'install.sh must use LF line endings'"
 
   browser-offline-regression:
-    runs-on: ubuntu-latest
+    # Use the runner's system Chrome, which Ubuntu supports with sandboxing.
+    runs-on: ubuntu-24.04
     needs: gatekeeper
     steps:
       - name: Checkout repository
@@ -53,11 +54,12 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install Playwright Chromium
+      - name: Install Playwright and verify system Chrome
         run: |
           python -m pip install --upgrade pip playwright
-          python -m playwright install chromium --with-deps
+          test -x /opt/google/chrome/chrome
+          /opt/google/chrome/chrome --version
 
       - name: Run headless Chromium offline regression suite
         run: |
-          python tests/i18n_offline_test.py scripts/i18n_runner.js scripts/i18n_runner.js scripts/i18n_data.json --repeats 2 --hide-insertion
+          python tests/i18n_offline_test.py scripts/i18n_runner.js scripts/i18n_runner.js scripts/i18n_data.json --browser /opt/google/chrome/chrome --repeats 2 --hide-insertion
