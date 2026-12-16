@@ -32,6 +32,11 @@ jobs:
         run: |
           python scripts/sync_to_github.py --dry-run
 
+      - name: Test installer preflight and restore with temporary fixtures
+        run: |
+          python -m unittest discover -s tests -p 'test_restore_backup.py'
+          python -m unittest discover -s tests -p test_install_preflight.py
+
       - name: Check shell scripts do not contain CRLF
         run: |
           python -c "assert b'\r\n' not in open('install.sh', 'rb').read(), 'install.sh must use LF line endings'"
