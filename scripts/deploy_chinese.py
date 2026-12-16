@@ -1398,6 +1398,41 @@ def _create_synthetic_dist_fixture(dist_dir):
             f.write(content)
 
 
+def _validate_restore_backup(backup_asar, backup_unpacked):
+    """Check that every unpacked file the backup ASAR needs is present and complete."""
+    _, tree = _read_asar_tree(backup_asar)
+    required = 0
+    invalid = []
+
+    def walk(node, parts=()):
+        nonlocal required
+        if not isinstance(node, dict):
+            raise ValueError("Invalid node in backup ASAR header")
+        if "files" in node:
+            if not isinstance(node["files"], dict):
+                raise ValueError("Invalid file table in backup ASAR header")
+            for name, child in node["files"].items():
+                if not name or name in (".", "..") or any(c in name for c in "/\\:\x00"):
+                    raise ValueError(f"Invalid backup ASAR path component: {name!r}")
+                walk(child, parts + (name,))
+        elif node.get("unpacked") and "link" not in node:
+            required += 1
+            path = os.path.join(backup_unpacked, *parts)
+            if not os.path.isfile(path):
+                invalid.append(f"{'/'.join(parts)} (missing or not a file)")
+            elif os.path.getsize(path) != node["size"]:
+                invalid.append(f"{'/'.join(parts)} (size does not match the backup archive)")
+
+    if not isinstance(tree, dict) or not isinstance(tree.get("files"), dict):
+        raise ValueError("Invalid root file table in backup ASAR header")
+    walk(tree)
+    if invalid:
+        preview = "; ".join(invalid[:5])
+        remaining = f"; and {len(invalid) - 5} more" if len(invalid) > 5 else ""
+        raise ValueError(f"{backup_unpacked}: {preview}{remaining}")
+    return required
+
+
 def restore_pristine_client(resources_dir, dry_run=False):
     """Restore official Antigravity files from app.asar.bak and clean live hot-reload artifacts."""
     target_asar = os.path.join(resources_dir, "app.asar")
@@ -1413,15 +1448,21 @@ def restore_pristine_client(resources_dir, dry_run=False):
         print(f"[Error] Backup archive not found, cannot restore: {backup_asar}")
         sys.exit(1)
 
-    _read_asar_tree(backup_asar)
+    try:
+        required = _validate_restore_backup(backup_asar, backup_unpacked)
+    except (OSError, ValueError, KeyError, RecursionError) as exc:
+        print(f"[Error] 备份预检失败，未修改现有文件：{exc}", file=sys.stderr)
+        print("请找回同一次备份的配套文件，或使用官方安装程序修复或重装。", file=sys.stderr)
+        sys.exit(1)
+
     swarm_candidates = [
         os.path.expanduser("~/.gemini/antigravity/builtin/plugins/swarm/sidecars/swarm_board"),
         os.path.expanduser("~/.gemini/config/plugins/swarm/sidecars/swarm_board"),
     ]
 
     if dry_run:
-        print(f"[✓] [Dry-Run] Verified readable backup archive: {backup_asar}")
-        if os.path.exists(backup_unpacked):
+        print(f"[✓] [Dry-Run] Verified backup archive and {required} required unpacked file(s): {backup_asar}")
+        if required:
             print(f"[✓] [Dry-Run] Would restore unpacked directory: {backup_unpacked} -> {target_unpacked}")
         for lf in live_files:
             if os.path.exists(lf):
@@ -1437,11 +1478,9 @@ def restore_pristine_client(resources_dir, dry_run=False):
     shutil.copy2(backup_asar, target_asar)
     print(f"[✓] Restored official archive: {target_asar}")
 
-    if os.path.exists(backup_unpacked):
+    if required:
         _sync_dir(backup_unpacked, target_unpacked)
         print(f"[✓] Restored unpacked directory: {target_unpacked}")
-    elif os.path.exists(target_unpacked):
-        _heal_missing_unpacked(backup_asar, target_unpacked, fallback_asar=backup_asar)
 
     for lf in live_files:
         if os.path.exists(lf):
