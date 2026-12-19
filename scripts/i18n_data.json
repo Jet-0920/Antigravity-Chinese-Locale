@@ -5039,7 +5039,46 @@
     "Search for files...": "搜索文件...",
     "search for files...": "搜索文件...",
     "Terminals": "终端",
-    "terminals": "终端"
+    "terminals": "终端",
+    "View Split Diff": "查看分屏差异",
+    "view split diff": "查看分屏差异",
+    "View Unified Diff": "查看合并差异",
+    "view unified diff": "查看合并差异",
+    "View Inline Diff": "查看内联差异",
+    "view inline diff": "查看内联差异",
+    "Collapse All": "全部折叠",
+    "collapse all": "全部折叠",
+    "Expand All": "全部展开",
+    "expand all": "全部展开",
+    "The precursor to Helium for speed and efficiency": "Helium 的前代高速高效率模型",
+    "The precursor to Helium for speed and efficiency.": "Helium 的前代高速高效率模型。",
+    "the precursor to helium for speed and efficiency": "Helium 的前代高速高效率模型",
+    "Configure your interface layout, chat input, application behavior, and workspace defaults.": "配置界面布局、聊天输入框、应用行为及工作区默认设置。",
+    "Configure your interface layout, chat input, application behavior, and workspace defaults": "配置界面布局、聊天输入框、应用行为及工作区默认设置",
+    "Configure voice mode and speech dictation preferences.": "配置语音模式与语音听写偏好设置。",
+    "Configure voice mode and speech dictation preferences": "配置语音模式与语音听写偏好设置",
+    "Control what the agent can access and run without asking for approval.": "控制智能体无需请求批准即可访问与执行的内容。",
+    "Control what the agent can access and run without asking for approval": "控制智能体无需请求批准即可访问与执行的内容",
+    "Environments": "环境",
+    "environments": "环境",
+    "Configure remote control, network secrets, environment variables, and runtime settings for your local and remote environments.": "配置本地与远程环境的远程控制、网络密钥、环境变量及运行时设置。",
+    "Configure remote control, network secrets, environment variables, and runtime settings for your local and remote environments": "配置本地与远程环境的远程控制、网络密钥、环境变量及运行时设置",
+    "to ask for content changes for legal reasons.": "以因法律原因申请内容变更。",
+    "to ask for content changes for legal reasons": "以因法律原因申请内容变更",
+    "Terminal commands": "终端命令",
+    "terminal commands": "终端命令",
+    "Plugin permissions": "插件权限",
+    "plugin permissions": "插件权限",
+    "Changes plugins can make without asking.": "插件无需询问即可执行的更改。",
+    "Changes plugins can make without asking": "插件无需询问即可执行的更改",
+    "Preferences": "偏好设置",
+    "PREFERENCES": "偏好设置",
+    "preferences": "偏好设置",
+    "Allowed by you": "您已允许的操作",
+    "allowed by you": "您已允许的操作",
+    "Nothing is always allowed. You'll be asked before this plugin makes changes.": "目前没有始终允许的操作。该插件在执行更改前会先询问您。",
+    "Nothing is always allowed. You'll be asked before this plugin makes changes": "目前没有始终允许的操作。该插件在执行更改前会先询问您",
+    "Nothing is always allowed. You’ll be asked before this plugin makes changes.": "目前没有始终允许的操作。该插件在执行更改前会先询问您。"
   },
   "reverse_map": {
     "始终询问": [
@@ -8264,6 +8303,26 @@
     {
       "pattern": "^(\\d+)\\s+cookies?$",
       "replacement": "$1 个 Cookie"
+    },
+    {
+      "pattern": "^\\+(\\d+)\\s+more\\s+lines?$",
+      "replacement": "展开其余 $1 行"
+    },
+    {
+      "pattern": "^(\\d+)\\s+more\\s+lines?$",
+      "replacement": "其余 $1 行"
+    },
+    {
+      "pattern": "^\\((\\d+)\\s+image\\s+attachments?\\)$",
+      "replacement": "($1 张图片附件)"
+    },
+    {
+      "pattern": "^(\\d+)\\s+image\\s+attachments?$",
+      "replacement": "$1 张图片附件"
+    },
+    {
+      "pattern": "^(.+?)\\s+\\((\\d+)\\s+image\\s+attachments?\\)$",
+      "replacement": "$1 ($2 张图片附件)"
     }
   ],
   "exemptions": []
