@@ -5078,7 +5078,14 @@
     "allowed by you": "您已允许的操作",
     "Nothing is always allowed. You'll be asked before this plugin makes changes.": "目前没有始终允许的操作。该插件在执行更改前会先询问您。",
     "Nothing is always allowed. You'll be asked before this plugin makes changes": "目前没有始终允许的操作。该插件在执行更改前会先询问您",
-    "Nothing is always allowed. You’ll be asked before this plugin makes changes.": "目前没有始终允许的操作。该插件在执行更改前会先询问您。"
+    "Nothing is always allowed. You’ll be asked before this plugin makes changes.": "目前没有始终允许的操作。该插件在执行更改前会先询问您。",
+    "User cancelled agent execution.": "用户已取消智能体执行。",
+    "User cancelled agent execution": "用户已取消智能体执行",
+    "User canceled agent execution.": "用户已取消智能体执行。",
+    "User canceled agent execution": "用户已取消智能体执行",
+    "Revert file changes": "撤回文件更改",
+    "Revert File Changes": "撤回文件更改",
+    "revert file changes": "撤回文件更改"
   },
   "reverse_map": {
     "始终询问": [
