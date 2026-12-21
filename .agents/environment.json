@@ -1,0 +1,3 @@
+{
+  "install": "set -euo pipefail; PY=$(command -v python3 || command -v python); \"$PY\" --version; node -v; npx -v; \"$PY\" -c 'import playwright' 2>/dev/null || (\"$PY\" -m pip install --no-input --quiet playwright || \"$PY\" -m pip install --no-input --break-system-packages --quiet playwright); if [ -x /opt/google/chrome/chrome ]; then /opt/google/chrome/chrome --version; else echo '[warn] /opt/google/chrome/chrome not found (needed for tests/i18n_offline_test.py)'; fi"
+}
