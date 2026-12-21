@@ -9,13 +9,13 @@ const vm = require("node:vm");
 const ROOT_DIR = path.resolve(__dirname, "..");
 const DEFAULT_RUNNER = path.join(ROOT_DIR, "scripts", "i18n_runner.js");
 const DEFAULT_DICT = path.join(ROOT_DIR, "scripts", "i18n_data.json");
-const DEFAULT_OPTIMIZED = "C:\\Users\\22832\\Documents\\ChatGPT\\antigravity异常卡顿原因排查\\i18n_runner_live.optimized.js";
+const DEFAULT_OPTIMIZED = null;
 
 function parseArgs(argv) {
     const opts = {
         runner: DEFAULT_RUNNER,
         dictionary: DEFAULT_DICT,
-        optimized: fs.existsSync(DEFAULT_OPTIMIZED) ? DEFAULT_OPTIMIZED : null,
+        optimized: DEFAULT_OPTIMIZED,
         json: false
     };
     for (let i = 0; i < argv.length; i++) {

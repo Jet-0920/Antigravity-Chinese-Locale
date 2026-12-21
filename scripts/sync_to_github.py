@@ -121,6 +121,15 @@ def main():
         "部署脚本离线沙箱预检 (--offline --dry-run)",
     )
 
+    tests_dir = os.path.join(root_dir, "tests")
+    for test_file in ("test_restore_backup.py", "test_install_preflight.py"):
+        if os.path.exists(os.path.join(tests_dir, test_file)):
+            run_step(
+                [sys.executable, "-m", "unittest", "discover", "-s", tests_dir, "-p", test_file],
+                root_dir,
+                f"单元测试 ({test_file})",
+            )
+
     if args.dry_run:
         print("\n[*] [Dry-Run] 全套同步前门禁已通过（未执行 git add/commit/push）。")
         return

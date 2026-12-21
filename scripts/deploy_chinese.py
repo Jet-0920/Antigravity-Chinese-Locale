@@ -56,8 +56,12 @@ MAIN_JS_REPLACEMENTS = (
     ("buttons: ['Cancel', 'Quit'],", "buttons: ['取消', '退出'],"),
     ("message: 'Are you sure you want to quit?'", "message: '确定要退出 Antigravity 吗？'"),
     ("detail: 'There may be agents or background tasks running.'", "detail: '当前可能仍有智能体或后台任务正在运行。'"),
+    ("await electron_1.dialog.showErrorBox('Binary not found', msg);", "await electron_1.dialog.showErrorBox('未找到可执行文件', msg);"),
     ("title: 'WSL distro not found'", "title: '未找到 WSL 发行版'"),
+    ("message: `The WSL distro \"${WSL_DISTRO}\" is no longer installed.`,", "message: `WSL 发行版“${WSL_DISTRO}”已不再安装。`,"),
     ("detail: 'Antigravity opened on Windows instead.'", "detail: 'Antigravity 已改为在 Windows 原生环境中打开。'"),
+    ("await electron_1.dialog.showErrorBox('WSL setup failed', msg);", "await electron_1.dialog.showErrorBox('WSL 环境初始化失败', msg);"),
+    ("await electron_1.dialog.showErrorBox('Startup failed', msg);", "await electron_1.dialog.showErrorBox('启动失败', msg);"),
 )
 
 MENU_JS_REPLACEMENTS = (
@@ -65,32 +69,17 @@ MENU_JS_REPLACEMENTS = (
     ("label: 'Docs'", "label: '官方文档'"),
     ("label: 'Connect to WSL'", "label: '连接到 WSL'"),
     ("label: 'Reopen Locally'", "label: '在本地重新打开'"),
+    ("label: item.label || 'Toggle Developer Tools',", "label: item.label || '切换开发者工具',"),
+    ("label: item.label || 'Actual Size',", "label: item.label || '实际大小',"),
+    ("label: item.label || 'Zoom In',", "label: item.label || '放大',"),
+    ("label: 'Zoom In',", "label: '放大',"),
+    ("label: item.label || 'Zoom Out',", "label: item.label || '缩小',"),
 )
 
-HUD_JS_REPLACEMENTS = (
-    ("<title>AGY Desktop HUD</title>", "<title>AGY 桌面控制指示器</title>"),
-    ('<div id="status">AGY is controlling your Mac</div>', '<div id="status">AGY 正在控制您的电脑</div>'),
-    ('<div id="status">AGY is controlling your PC</div>', '<div id="status">AGY 正在控制您的电脑</div>'),
-    ('<div id="status">AGY is controlling your computer</div>', '<div id="status">AGY 正在控制您的电脑</div>'),
-    ("end.textContent = 'Stopped';", "end.textContent = '已停止';"),
-    ("end.textContent = 'Stop';", "end.textContent = '停止';"),
-    ("title: 'AGY Desktop HUD'", "title: 'AGY 桌面控制指示器'"),
-)
-
-HUD_JS_REGEX_REPLACEMENTS = (
-    (r'<button id="stop"[^>]*>Stop</button>', '<button id="stop">停止</button>'),
-    (r'<button id="resume"[^>]*>.*?</button>', '<button id="resume" title="允许智能体再次控制电脑。已停止的任务不会自动恢复。">再次允许</button>'),
-)
-
-HUD_STATE_JS_REPLACEMENTS = (
-    ("'You took over — agent stopped'", "'您已接管操作 — 智能体已停止'"),
-    ("'Agent stopped'", "'智能体已停止'"),
-    ("'Agent idle'", "'智能体待命'"),
-    ("`AGY working in ${name} (background)`", "`AGY 正在 ${name} 中后台运行`"),
-    ("'AGY working in the background'", "'AGY 正在后台运行'"),
-    ("'AGY is controlling your Mac'", "'AGY 正在控制您的电脑'"),
-    ("'AGY is controlling your PC'", "'AGY 正在控制您的电脑'"),
-    ("'AGY is controlling your computer'", "'AGY 正在控制您的电脑'"),
+IPC_HANDLERS_REPLACEMENTS = (
+    ("electron_1.dialog.showErrorBox('Cannot open folder', t.error);", "electron_1.dialog.showErrorBox('无法打开文件夹', t.error);"),
+    ("message: 'Folder is on the Windows filesystem',", "message: '文件夹位于 Windows 文件系统中',"),
+    ("title: 'Open workspaces',", "title: '打开工作区',"),
 )
 
 COMPUTER_TRAY_REPLACEMENTS = (
@@ -103,6 +92,8 @@ DESKTOP_TRAY_CONTROLLER_REPLACEMENTS = (
     ("needs_permission: 'Needs permission',", "needs_permission: '需要授权',"),
     ('in_control: "You\'re in control",', "in_control: '已由您接管控制',"),
     ("working: 'Working',", "working: '运行中',"),
+    ("label: sanitizeTrayLabel(a.actor.label) || 'Agent',", "label: sanitizeTrayLabel(a.actor.label) || '智能体',"),
+    ("label: 'Agent',", "label: '智能体',"),
     ("items.push({ label: 'Review in Hub',", "items.push({ label: '在 Hub 中查看',"),
     ("label: r.status === 'needs_confirmation' ? 'Deny && Stop' : 'Stop',", "label: r.status === 'needs_confirmation' ? '拒绝并停止' : '停止',"),
     ("label: 'Stop all desktop agents',", "label: '停止所有桌面智能体',"),
@@ -112,11 +103,150 @@ LOADING_OVERLAY_REPLACEMENTS = (
     ("    minimize: 'Minimize',\n    maximize: 'Maximize',\n    close: 'Close',", "    minimize: '最小化',\n    maximize: '最大化',\n    close: '关闭',"),
 )
 
+REMOTE_MANAGER_REPLACEMENTS = (
+    ("title: 'Choose an SSH config file',", "title: '选择 SSH 配置文件',"),
+    ("message: `${name} can't be the SSH config file`,", "message: `${name} 不能用作 SSH 配置文件`,"),
+    ("title: 'Choose another SSH config file',", "title: '选择其他 SSH 配置文件',"),
+    ("buttons: ['Choose Another File…', 'Cancel'],", "buttons: ['选择其他文件…', '取消'],"),
+    ("title: 'SSH connection failed',", "title: 'SSH 连接失败',"),
+    ("buttons: ['Stop Server', 'Cancel'],", "buttons: ['停止服务', '取消'],"),
+    ("title: 'Stop SSH server',", "title: '停止 SSH 服务',"),
+    ("message: `Stop the Antigravity server on ${entry.label}?`,", "message: `是否停止 ${entry.label} 上的 Antigravity 服务？`,"),
+    ("detail: 'Agents running on this host will stop and its window will close. ' +\n                        'The server starts again the next time you connect.',", "detail: '该主机上运行中的智能体将停止，对应窗口也会关闭。' +\n                        '下次连接时服务将重新启动。',"),
+    ("message: `Not connected to ${label}`,", "message: `尚未连接到 ${label}`,"),
+    ("detail: 'Reconnect first, then stop its server.',", "detail: '请先重新连接，再停止其服务。',"),
+    ("buttons: ['Allow', \"Don't Allow\"],", "buttons: ['允许', '不允许'],"),
+    ("title: 'Microphone access',", "title: '麦克风权限',"),
+    ("message: `Allow ${label} to use your microphone?`,", "message: `是否允许 ${label} 使用您的麦克风？`,"),
+    ("detail: `The page in this window comes from ${label}. If you allow it, that ` +\n                \"host can use this computer's microphone for voice whenever one of \" +\n                'its windows is open. Antigravity asks again after you quit it.',", "detail: `当前窗口页面来自 ${label}。允许后，只要其窗口处于打开状态，该` +\n                '主机即可使用本机麦克风进行语音交互。退出 Antigravity 后将重新询问。',"),
+    ("buttons: ['Sign In', 'Cancel'],", "buttons: ['登录', '取消'],"),
+    ("title: 'Sign in',", "title: '登录',"),
+    ("message: `Sign in to your organization for ${entry.label}?`,", "message: `是否为 ${entry.label} 登录您的组织账号？`,"),
+    ("detail: 'Continue only if you just chose to sign in with your organization ' +\n                `in this window. ${entry.label} will get access to your ` +\n                \"organization's Google Cloud account.\\n\" +\n                (names\n                    ? `Workforce pool: ${names[1]}  Provider: ${names[2]}`\n                    : `Identity provider: ${provider}`),", "detail: '仅当您刚刚在此窗口中选择使用组织账号登录时才继续。' +\n                `${entry.label} 将获得您组织 Google Cloud 账号的访问权限。\\n` +\n                (names\n                    ? `员工身份池：${names[1]}  身份提供方：${names[2]}`\n                    : `身份提供方：${provider}`),"),
+    ("buttons: ['Continue', 'Cancel'],", "buttons: ['继续', '取消'],"),
+    ("message: `Finish this sign-in on ${entry.label}?`,", "message: `是否在 ${entry.label} 上完成此次登录？`,"),
+    ("detail: `Continue only if you just chose to sign in from the ${entry.label} ` +\n                'window. Your browser opens the sign-in page; once you sign in, ' +\n                `${entry.label} gets access to that account.\\n` +\n                `Sign-in page: ${(0, types_1.sanitizeRemoteText)(new URL(origin).host, 200)}`,", "detail: `仅当您刚刚从 ${entry.label} 窗口发起登录时才继续。` +\n                '浏览器将打开登录页面；完成登录后，' +\n                `${entry.label} 将获得该账号的访问权限。\\n` +\n                `登录页面：${(0, types_1.sanitizeRemoteText)(new URL(origin).host, 200)}`,"),
+    ("buttons: ['Take Over', 'Cancel'],", "buttons: ['接管', '取消'],"),
+    ("title: 'Shared home directory',", "title: '共享主目录',"),
+    ("? `This window's Antigravity server runs on ${host}, another machine that shares your home directory.`", "? `此窗口的 Antigravity 服务运行在另一台共享您主目录的机器 ${host} 上。`"),
+    ("? `Your Antigravity server runs on ${host}, another machine that shares your home directory.`", "? `您的 Antigravity 服务运行在另一台共享您主目录的机器 ${host} 上。`"),
+    (": `${host}, another machine that shares your home directory, started your Antigravity server.`,", ": `另一台共享您主目录的机器 ${host} 已启动您的 Antigravity 服务。`,"),
+    ("? `${label} reached ${here} this time. Cancel and reconnect to try again for ${host}, or take over to stop the server on ${host}, and its agents, and run it on ${here} instead.`", "? `${label} 本次连接到了 ${here}。您可取消后重连以尝试连接 ${host}，或选择接管以停止 ${host} 上的服务及其智能体，改为在 ${here} 上运行。`"),
+    ("? `${label} reached ${here}. Take over to stop the server on ${host}, and its agents, and run it on ${here} instead. To keep it running, connect to ${host}.`", "? `${label} 已连接到 ${here}。选择接管将停止 ${host} 上的服务及其智能体，并改为在 ${here} 上运行。如需保持其运行，请连接至 ${host}。`"),
+    (": `${label} reached ${here}. Take over only if that server no longer runs, for example if ${host} was shut down or replaced: if it still runs, both servers would write the same files. To check, connect to ${host}.`,", ": `${label} 已连接到 ${here}。仅当原服务确认已不再运行（例如 ${host} 已关机或被替换）时才选择接管；否则两个服务可能同时写入同一批文件。如需确认，请连接至 ${host}。`,"),
+)
+
+WEBAUTHN_REPLACEMENTS = (
+    ("title: 'Choose a Passkey',", "title: '选择通行密钥',"),
+    ("message: `Sign in to ${rpLabel}`,", "message: `登录到 ${rpLabel}`,"),
+    ("detail: 'Select a passkey account to continue:',", "detail: '请选择一个通行密钥账号以继续：',"),
+    ("buttons: [...accountLabels, 'Cancel'],", "buttons: [...accountLabels, '取消'],"),
+)
+
+DEVICE_CHOOSER_REPLACEMENTS = (
+    ("d.name?.trim() || 'Unknown device'", "d.name?.trim() || '未知设备'"),
+    ("d.productName ?? 'Unknown device'", "d.productName ?? '未知设备'"),
+    ("title: 'Connect a device',", "title: '连接设备',"),
+    ("message: `${origin} wants to connect to a ${KIND_NOUNS[kind]}`,", "message: `${origin} 请求连接到 ${KIND_NOUNS[kind]}`,"),
+    ("? 'Select a device:'", "? '请选择设备：'"),
+    (": 'No compatible devices found.',", ": '未找到兼容设备。',"),
+    ("buttons: [...snapshot.map(({ label }) => label), 'Cancel'],", "buttons: [...snapshot.map(({ label }) => label), '取消'],"),
+)
+
+WEBVIEW_POPUP_SECURITY_REPLACEMENTS = (
+    ("'Connection is secure',", "'连接安全',"),
+    ("'Your information (for example, passwords or credit card numbers) is ' +\n            'private when it is sent to this site.',", "'您发送到此网站的信息（例如密码或信用卡号）将受到隐私保护。',"),
+    ("['Connection security information is not available for this page']", "['此页面无可用的连接安全信息']"),
+    ("state.level === 'secure' ? 'Certificate is valid' : 'Certificate details'", "state.level === 'secure' ? '证书有效' : '证书详情'"),
+    ("`Issued to: ${certificate.subjectName}`", "`颁发给：${certificate.subjectName}`"),
+    ("`Issued by: ${certificate.issuer}`", "`颁发者：${certificate.issuer}`"),
+    ("`Valid from: ${formatDate(certificate.validFromMs)}`", "`生效时间：${formatDate(certificate.validFromMs)}`"),
+    ("`Valid until: ${formatDate(certificate.validToMs)}`", "`过期时间：${formatDate(certificate.validToMs)}`"),
+    ("`Protocol: ${certificate.protocol}`", "`协议：${certificate.protocol}`"),
+    ("label: 'Connection info…',", "label: '连接信息…',"),
+    ("title: 'Connection info',", "title: '连接信息',"),
+    ("buttons: ['OK'],", "buttons: ['确定'],"),
+)
+
+PROVISION_SPLASH_REPLACEMENTS = (
+    ("<div>Setting up WSL: ${escapeHtml(distro)}</div>", "<div>正在初始化 WSL：${escapeHtml(distro)}</div>"),
+)
+
+IDE_WIZARD_HTML_REPLACEMENTS = (
+    ('style="font-size: 13px; opacity: 0.6; letter-spacing: 0.03em;">Setting up…</div>', 'style="font-size: 13px; opacity: 0.6; letter-spacing: 0.03em;">正在准备…</div>'),
+    ('alt="Antigravity Icon"', 'alt="Antigravity 图标"'),
+    ('<h1>Welcome to the new Antigravity!</h1>', '<h1>欢迎使用全新 Antigravity！</h1>'),
+    ("<p>Antigravity has been redesigned to put agents first with new capabilities. If you'd still like a code editor, you can download it as a separate app named <b>Antigravity IDE</b>.</p>", '<p>Antigravity 已围绕智能体优先理念重构并带来全新能力。如果您仍需要代码编辑器，可单独下载名为 <b>Antigravity IDE</b> 的独立应用。</p>'),
+    ('<span>Download the Antigravity IDE</span>', '<span>下载 Antigravity IDE</span>'),
+    ('>Explore the new Antigravity</button>', '>开始体验新版 Antigravity</button>'),
+)
+
+CABLEV2_REPLACEMENTS = (
+    ("title: 'Passkeys',", "title: '通行密钥',"),
+    ('<h1 class="sheet-title">Passkeys</h1>', '<h1 class="sheet-title">通行密钥</h1>'),
+    ('<p class="mechanism-header">Use your phone or tablet</p>', '<p class="mechanism-header">使用手机或平板电脑</p>'),
+    ('<p id="status" class="mechanism-desc">Scan this QR code with the camera on the device that has your passkey for ${safeRpId}</p>', '<p id="status" class="mechanism-desc">请使用保存有 ${safeRpId} 通行密钥的设备相机扫描此二维码</p>'),
+    ('<button type="button" class="cancel-btn" onclick="window.close()">Cancel</button>', '<button type="button" class="cancel-btn" onclick="window.close()">取消</button>'),
+)
+
+SIGN_IN_CALLBACK_REPLACEMENTS = (
+    ("const SIGNED_IN = page('You have successfully authenticated.', 'You can close this tab and return to Antigravity.');", "const SIGNED_IN = page('您已完成身份验证。', '您可以关闭此标签页并返回 Antigravity。');"),
+    ("page(\"Sign-in didn't finish\", `Antigravity couldn't reach ${host} to finish signing in. ` +\n        'Sign in again from Antigravity.');", "page('登录未完成', `Antigravity 无法连接 ${host} 以完成登录。` +\n        '请从 Antigravity 重新发起登录。');"),
+    ("page(\"Sign-in didn't finish\", 'This sign-in came back from another server than the sign-in page you ' +\n        `agreed to, so Antigravity didn't pass it on to ${host}.`);", "page('登录未完成', `此次登录回调来自与您授权页面不同的服务器，Antigravity 未将其转发给 ${host}。`);"),
+    ("page(\"Sign-in didn't finish\", `Antigravity on ${host} couldn't finish signing in (HTTP ${status}). ` +\n        'Sign in again from Antigravity.');", "page('登录未完成', `${host} 上的 Antigravity 无法完成登录（HTTP ${status}）。` +\n        '请从 Antigravity 重新发起登录。');"),
+)
+
+SSH_PROMPTS_REPLACEMENTS = (
+    ("(who) => (isAccount(who) ? ['Password', who] : undefined),", "(who) => (isAccount(who) ? ['密码', who] : undefined),"),
+    ("(who) => (isAccount(who) ? ['Current password', who] : undefined),", "(who) => (isAccount(who) ? ['当前密码', who] : undefined),"),
+    ("(who) => (isAccount(who) ? ['New password', who] : undefined),", "(who) => (isAccount(who) ? ['新密码', who] : undefined),"),
+    ("(who) => (isAccount(who) ? ['Confirm new password', who] : undefined),", "(who) => (isAccount(who) ? ['确认新密码', who] : undefined),"),
+    ("(key) => ['Passphrase', baseName(key)]", "(key) => ['私钥口令', baseName(key)]"),
+    ("`Trust ${hostName(host.split(' (')[0])}?`", "`是否信任 ${hostName(host.split(' (')[0])}？`"),
+    ("`Connect to ${hostName(host)} anyway?`", "`是否仍要连接到 ${hostName(host)}？`"),
+    ("return 'Accept updated host keys?';", "return '是否接受更新后的主机密钥？';"),
+    ("return `Question from ${who}`;", "return `来自 ${who} 的询问`;"),
+    ("return `Verification code for ${who}`;", "return `${who} 的验证码`;"),
+    ("return `Password for ${who}`;", "return `${who} 的密码`;"),
+    ("return /\\bpin\\b/i.test(text) ? `PIN for ${who}` : `Sign in to ${who}`;", "return /\\bpin\\b/i.test(text) ? `${who} 的 PIN 码` : `登录到 ${who}`;"),
+    ('<p class="context">Connecting to <span id="label"></span></p>', '<p class="context">正在连接到 <span id="label"></span></p>'),
+    ('<div id="retry" class="note" hidden>Asked again: your last answer may not have worked.</div>', '<div id="retry" class="note" hidden>再次询问：您上次的输入可能未通过验证。</div>'),
+    ('<div id="long" class="note" role="alert" hidden>That\'s too long.</div>', '<div id="long" class="note" role="alert" hidden>输入内容过长。</div>'),
+    ('<div class="buttons"><button id="cancel" class="secondary">Cancel</button><button id="continue" class="primary">Continue</button></div>', '<div class="buttons"><button id="cancel" class="secondary">取消</button><button id="continue" class="primary">继续</button></div>'),
+    ("buttons: confirm ? ['Yes', 'No'] : ['Cancel'],", "buttons: confirm ? ['是', '否'] : ['取消'],"),
+)
+
+DISCONNECTED_PAGE_REPLACEMENTS = (
+    ("    reconnect: 'Reconnect',\n    stop: 'Stop Server',\n    close: 'Close',", "    reconnect: '重新连接',\n    stop: '停止服务',\n    close: '关闭',"),
+    ("? 'Restarting…'", "? '正在重启…'"),
+    ("? 'Reconnecting…'", "? '正在重新连接…'"),
+    (": 'Disconnected';", ": '已断开连接';"),
+    ("? `Restarting the Antigravity server on ${host}…`", "? `正在重启 ${host} 上的 Antigravity 服务…`"),
+    ("? `Reconnecting to ${host}…`", "? `正在重新连接至 ${host}…`"),
+    (": `Disconnected from ${host}`;", ": `已与 ${host} 断开连接`;"),
+)
+
 SWARM_SIDECAR_PATCHES = (
     (
         "index.html",
         (
+            ('<html lang="en">', '<html lang="zh-CN">'),
             ('<title>Swarm</title>', '<title>智能体集群协作看板</title>'),
+            ('title="Updates automatically"', 'title="自动更新"'),
+            ('aria-label="Swarm views"', 'aria-label="集群视图"'),
+            ('aria-label="System alerts"', 'aria-label="系统告警"'),
+            ('aria-label="Channels"', 'aria-label="频道"'),
+            ('aria-label="Filter by poster" title="Show posts by one member"', 'aria-label="按发言者筛选" title="仅显示指定成员的发言"'),
+            ('aria-label="Filter by recipient" title="Show posts that call on one member"', 'aria-label="按接收者筛选" title="仅显示提及指定成员的发言"'),
+            ('aria-label="Filter by channel" title="Show posts in one channel"', 'aria-label="按频道筛选" title="仅显示指定频道内的发言"'),
+            ('aria-label="Show or hide each member\'s posts"', 'aria-label="显示或隐藏各成员发言"'),
+            ('</svg>Latest', '</svg>最新'),
+            ('aria-label="Replay"', 'aria-label="回放"'),
+            ('aria-label="File"', 'aria-label="文件"'),
+            ('aria-label="Close preview" title="Close"', 'aria-label="关闭预览" title="关闭"'),
+            ('alt="Exported swarm graph replay"', 'alt="导出的集群关系图回放"'),
+            ('Right-click image to save, or open in a new tab.', '右键图片即可保存，或在新标签页中打开。'),
+            ('>Open in new tab</a>', '>在新标签页中打开</a>'),
             ("<p class=\"loading-caption\">Looking for this conversation's swarm…</p>", "<p class=\"loading-caption\">正在加载当前会话的智能体集群…</p>"),
             ('<span id="live-label" class="live-label">Live</span>', '<span id="live-label" class="live-label">实时</span>'),
             ('>Overview<', '>概览<'),
@@ -172,6 +302,7 @@ SWARM_SIDECAR_PATCHES = (
             ),
         ),
         False,
+        "智能体集群协作看板",
     ),
     (
         "app.js",
@@ -206,8 +337,120 @@ SWARM_SIDECAR_PATCHES = (
                 "mode.textContent = plain ? (frame.failed && canFrame ? 'Retry narrator\\'s page' : 'Narrator\\'s page') : 'Overview';",
                 "mode.textContent = plain ? (frame.failed && canFrame ? '重试记录员页面' : '记录员页面') : '概览';",
             ),
+            # 7 runtime overrides of index.html
+            (
+                "live.title = stale ? 'Lost contact with the swarm sidecar; retrying' : 'Updates automatically';",
+                "live.title = stale ? '与集群伴生服务断开连接，正在重试' : '自动更新';",
+            ),
+            (
+                "fill('f-agent', 'From anyone', posters.map((n) => [n, `From ${n}`]));",
+                "fill('f-agent', '全部发言者', posters.map((n) => [n, `来自 ${n}`]));",
+            ),
+            (
+                "fill('f-mention', 'To anyone', [['@none', 'To no one'], ['@all', 'To @all'], ...names.map((n) => [n, `To ${n}`])]);",
+                "fill('f-mention', '提及任何人', [['@none', '未提及他人'], ['@all', '提及 @all'], ...names.map((n) => [n, `提及 ${n}`])]);",
+            ),
+            (
+                "const opts = `<option value=\"\">All channels</option>` +\n"
+                "        names.map((n) => `<option value=\"${esc(n)}\">#${esc(n)}${byName.get(n)?.archived ? ' (archived)' : ''}</option>`).join('');",
+                "const opts = `<option value=\"\">所有频道</option>` +\n"
+                "        names.map((n) => `<option value=\"${esc(n)}\">#${esc(n)}${byName.get(n)?.archived ? '（已归档）' : ''}</option>`).join('');",
+            ),
+            (
+                "t.title = hidden ? 'Filters (active)' : 'Filters';",
+                "t.title = hidden ? '筛选（已启用）' : '筛选';",
+            ),
+            (
+                "play.setAttribute('aria-label', replay.playing ? 'Pause replay' : 'Play replay');",
+                "play.setAttribute('aria-label', replay.playing ? '暂停回放' : '播放回放');",
+            ),
+            (
+                "label.querySelector('.ov-label-text').textContent = plain ?\n"
+                "      `overview · from the narrator's notes${reason && !prefs.plain ? ` · ${reason}` : ''}` : 'narrator\\'s page · AI-generated';",
+                "label.querySelector('.ov-label-text').textContent = plain ?\n"
+                "      `概览 · 提取自记录员笔记${reason && !prefs.plain ? ` · ${reason}` : ''}` : '记录员页面 · AI 生成';",
+            ),
+            ("label.textContent = 'Copy failed';", "label.textContent = '复制失败';"),
+            ("setTimeout(() => { label.textContent = 'Copy'; }, 1200);", "setTimeout(() => { label.textContent = '复制'; }, 1200);"),
+            # Core board, channels, feed, toast, graph, GIF, raw, narrator overview
+            ("const tip = c.archived ? `#${c.name} is archived: this addresses nobody` : `Everyone in #${c.name}`;", "const tip = c.archived ? `#${c.name} 已归档：此提及不会通知任何人` : `#${c.name} 中的所有成员`;"),
+            ("const tip = target ? `Go to #${seq} (${target.agent})` : `Go to #${seq}`;", "const tip = target ? `跳转到 #${seq}（${target.agent}）` : `跳转到 #${seq}`;"),
+            ("toast(`${remote.name} runs on ${remote.owner?.label || 'another machine'}; open it there.`);", "toast(`${remote.name} 运行在 ${remote.owner?.label || '其他机器'} 上，请在对应机器中打开。`);"),
+            ("if (req?.userAction) toast('Could not load earlier posts');", "if (req?.userAction) toast('无法加载更早的发言');"),
+            ("else toast(`Post #${jumpSeq} was not found`);", "else toast(`未找到发言 #${jumpSeq}`);"),
+            ("toast(`Post #${req.fromSeq} was not found`);", "toast(`未找到发言 #${req.fromSeq}`);"),
+            ("$('swarm-title').textContent = s.title || 'Untitled swarm';", "$('swarm-title').textContent = s.title || '未命名集群';"),
+            ("$('swarm-title').title = `${s.title || 'Untitled swarm'}\\nswarm ${s.id}\\n${s.dir || ''}`;", "$('swarm-title').title = `${s.title || '未命名集群'}\\nswarm ${s.id}\\n${s.dir || ''}`;"),
+            ("${m.name === state.me ? ' (you)' : ''}", "${m.name === state.me ? '（你）' : ''}"),
+            ("${hidden ? 'Hidden from the board; click to show' : 'Click to hide from the board'}", "${hidden ? '已从看板隐藏；点击显示' : '点击从看板隐藏'}"),
+            ("const html = tab('', 'All', 'Posts in every channel')", "const html = tab('', '全部', '所有频道的发言')"),
+            ("const tip = n === 'main' ? 'main: the whole swarm reads it' :\n        `${n}${c?.topic ? ` · ${c.topic}` : ''}${c?.created_by ? `\\ncreated by ${c.created_by}` : ''}${c?.archived ? '\\narchived' : ''}`;", "const tip = n === 'main' ? 'main：整个集群成员均可见' :\n        `${n}${c?.topic ? ` · ${c.topic}` : ''}${c?.created_by ? `\\n由 ${c.created_by} 创建` : ''}${c?.archived ? '\\n已归档' : ''}`;"),
+            ("title=\"Posted in #${esc(ch)}; click to show only #${esc(ch)}\"", "title=\"发布于 #${esc(ch)}；点击仅查看 #${esc(ch)}\""),
+            ('title="Not on the roster"', 'title="不在当前花名册中"'),
+            ('<span class="msg-note">not on roster</span>', '<span class="msg-note">不在花名册中</span>'),
+            ("more.textContent = open ? 'Show less' : 'Show more';", "more.textContent = open ? '收起' : '展开更多';"),
+            (">${open ? 'Show less' : 'Show more'}</button>", ">${open ? '收起' : '展开更多'}</button>"),
+            ("if (loading) return `Loading earlier posts… (${hiddenCount} older)`;", "if (loading) return `正在加载更早的发言…（还有 ${hiddenCount} 条更早）`;"),
+            ("if (error) return `Retry loading ${plural(hiddenCount, 'earlier post')}`;", "if (error) return `重试加载 ${hiddenCount} 条更早的发言`;"),
+            ("return `Show ${plural(Math.min(FEED_PAGE_SIZE, hiddenCount), 'earlier post')} (${hiddenCount} older)`;", "return `显示更早的 ${Math.min(FEED_PAGE_SIZE, hiddenCount)} 条发言（还有 ${hiddenCount} 条）`;"),
+            ('data-testid="swarm-unread-divider">New</div>', 'data-testid="swarm-unread-divider">新消息</div>'),
+            ('<div class="feed-empty-title">Searching earlier posts…</div>', '<div class="feed-empty-title">正在搜索更早的发言…</div>'),
+            ('<div>Loading ${plural(state.messagesOffset, \'earlier post\')}.</div>', '<div>正在加载 ${state.messagesOffset} 条更早的发言。</div>'),
+            ('<div class="feed-empty-title">No loaded posts match</div>', '<div class="feed-empty-title">已加载的发言中无匹配项</div>'),
+            ('<div>${plural(state.messagesOffset, \'earlier post\')} could not be loaded.</div>', '<div>有 ${state.messagesOffset} 条更早的发言加载失败。</div>'),
+            ('data-testid="swarm-load-earlier">Retry loading earlier posts</button>', 'data-testid="swarm-load-earlier">重试加载更早的发言</button>'),
             ('<div class="feed-empty-title">No posts match</div>', '<div class="feed-empty-title">无匹配发言</div>'),
+            ('<div>Try a different search or member filter.</div>', '<div>请尝试更换搜索词或调整成员筛选条件。</div>'),
+            ('data-testid="swarm-clear-filters">Clear filters</button>', 'data-testid="swarm-clear-filters">清除筛选</button>'),
             ('<div class="feed-empty-title">No posts yet</div>', '<div class="feed-empty-title">暂无发言</div>'),
+            ('<div>Posts to the swarm board will appear here as members talk.</div>', '<div>成员开始交流后，集群看板上的发言将显示在此处。</div>'),
+            ("><title>${esc(from)} → ${esc(to)}: ${e.direct} direct` +\n        `${e.viaAll ? `, ${e.viaAll} via @all` : ''}</title></path>", "><title>${esc(from)} → ${esc(to)}：${e.direct} 次直接提及` +\n        `${e.viaAll ? `，${e.viaAll} 次通过 @all` : ''}</title></path>"),
+            ("${n.m.steps || 0} steps · ${n.m.posts} posts · ${n.m.unread} unread${ring ? ` · ${ring} unaddressed` : ''}", "${n.m.steps || 0} 步 · ${n.m.posts} 条发言 · ${n.m.unread} 条未读${ring ? ` · ${ring} 条未处理` : ''}"),
+            ("'\\nClick to open conversation'", "'\\n点击打开会话'"),
+            ("`${n.id} (not on the roster)`", "`${n.id}（不在花名册中）`"),
+            ("img.alt = `${title} graph replay`;", "img.alt = `${title} 关系图回放`;"),
+            ("const summary = `${plural(totalPosts, 'post')} · ${plural(memberCount, 'member')}` +", "const summary = `${totalPosts} 条发言 · ${memberCount} 位成员` +"),
+            ("`Swarm start · ${plural(memberCount, 'member')}`", "`集群启动 · ${memberCount} 位成员`"),
+            ("toast('Nothing to export yet.');", "toast('暂无可导出内容。');"),
+            ("stepLabel: 'Overview',", "stepLabel: '概览',"),
+            ("doc.title = `Exporting ${filename}…`;", "doc.title = `正在导出 ${filename}…`;"),
+            ("doc.body.textContent = `Rendering ${filename}…`;", "doc.body.textContent = `正在渲染 ${filename}…`;"),
+            ("toast(`Exported ${filename} (${metaSummary})`);", "toast(`已导出 ${filename}（${metaSummary}）`);"),
+            ("link.textContent = `Download ${filename}`;", "link.textContent = `下载 ${filename}`;"),
+            ("meta.textContent = `${plural(plan.length, 'frame')} · ${fmtBytes(bytes.length)}`;", "meta.textContent = `${plan.length} 帧 · ${fmtBytes(bytes.length)}`;"),
+            ("const metaText = `${plural(plan.length, 'frame')} · ${fmtBytes(bytes.length)}`;", "const metaText = `${plan.length} 帧 · ${fmtBytes(bytes.length)}`;"),
+            ("toast(`GIF ready (${metaSummary}) — right-click image to save.`);", "toast(`GIF 已就绪（${metaSummary}）— 右键图片即可保存。`);"),
+            ("toast('Could not download GIF from embedded pane.');", "toast('无法从内嵌面板直接下载 GIF。');"),
+            ("toast('Could not export GIF.');", "toast('无法导出 GIF。');"),
+            ("${plural(lines, 'line')}", "${lines} 行"),
+            ("const shown = text || (loading ? 'Loading…' : '(empty)');", "const shown = text || (loading ? '正在加载…' : '（空）');"),
+            ("label: label || `Open ${m.name}`", "label: label || `打开 ${m.name}`"),
+            ("if (s.narratorState === 'absent') return 'No narrator in this swarm. Ask the coordinator to add one.';", "if (s.narratorState === 'absent') return '当前集群暂无记录员，可请协调员添加一个。';"),
+            ("return `The narrator (<b>${esc(n.name)}</b>) was stopped. Ask the coordinator to add a new one ` +\n          `(<code>${esc(nextNarratorName())}</code>).`;", "return `记录员（<b>${esc(n.name)}</b>）已停止。可请协调员添加新的记录员 ` +\n          `（<code>${esc(nextNarratorName())}</code>）。`;"),
+            ("if (s.view?.jsonError === 'too_large') return 'The narrator\\'s view.json is over 64 KB, so it isn\\'t shown.';", "if (s.view?.jsonError === 'too_large') return '记录员的 view.json 超过 64 KB，暂不显示。';"),
+            ("if (s.view?.jsonError === 'invalid') return 'The narrator\\'s view.json isn\\'t valid JSON yet.';", "if (s.view?.jsonError === 'invalid') return '记录员的 view.json 尚不是有效的 JSON。';"),
+            ("return 'The narrator hasn\\'t published an overview yet.';", "return '记录员尚未发布概览。';"),
+            ("? [`paused: ${n.reason === 'quota' ? 'quota' : 'error'}`, `The narrator's last step failed: ${n.detail}`]", "? [`已暂停：${n.reason === 'quota' ? '额度耗尽' : '出错'}`, `记录员上一步执行失败：${n.detail}`]"),
+            ("${esc(`${plural(lag, 'post')} since the view was updated`)}", "${esc(`视图更新后新增了 ${lag} 条发言`)}"),
+            ('>stale</span>', '>已滞后</span>'),
+            ("title=\"${esc(`Narrator read up to #${read} of ${s.head}`)}\"", "title=\"${esc(`记录员已读至 #${read} / ${s.head}`)}\""),
+            ("`read #${read}${updated ? ` · updated ${esc(updated)}` : ''}</span>`", "`已读 #${read}${updated ? ` · 更新于 ${esc(updated)}` : ''}</span>`"),
+            ('<span class="ov-sys-text"><b>system:</b>', '<span class="ov-sys-text"><b>系统：</b>'),
+            ('data-open="${esc(it.conversation_id)}">Open</button>', 'data-open="${esc(it.conversation_id)}">打开</button>'),
+            ("'Showing the last good view.json; the current file is ' + (s.view.jsonError === 'too_large' ? 'over 64 KB.' : 'not valid JSON.')", "'当前显示的是上一份有效的 view.json；最新文件' + (s.view.jsonError === 'too_large' ? '超过 64 KB。' : '不是有效的 JSON。')"),
+            ("`Last change: “${esc(ack.text)}”", "`上次修改：“${esc(ack.text)}”"),
+            ("view?.htmlError === 'too_large' ? 'view.html is over 64 KB' : 'no view.html yet'", "view?.htmlError === 'too_large' ? 'view.html 超过 64 KB' : '暂无 view.html'"),
+            ("return `the narrator's view failed (${frame.failed.reason})`;", "return `记录员视图加载失败（${frame.failed.reason}）`;"),
+            ("if (!ov.bootstrap) return 'loading the narrator view';", "if (!ov.bootstrap) return '正在加载记录员视图';"),
+            ("toast('That link isn\\'t allowed here.');", "toast('此处不允许打开该链接。');"),
+            ("else toast(`Opening ${a.target}'s conversation needs the app.`);", "else toast(`需要在桌面客户端中才能打开 ${a.target} 的会话。`);"),
+            ("else toast('Opening files needs the app.');", "else toast('需要在桌面客户端中才能打开文件。');"),
+            ("toast(`${copied ? `Copied “${text.trim()}”. Paste it` : `Tell it “${text.trim()} …”`} to the coordinator on ${remote.owner?.label || 'its machine'}.`);", "toast(`${copied ? `已复制“${text.trim()}”，请粘贴` : `请转告“${text.trim()} …”`}给 ${remote.owner?.label || '对应机器'} 上的协调员。`);"),
+            ("toast(copied ? `Copied “${text.trim()}”. Paste it to the coordinator and say what you want changed.` :\n      `Tell the coordinator: “${text.trim()} …”`);", "toast(copied ? `已复制“${text.trim()}”，请粘贴给协调员并说明您希望做的调整。` :\n      `请告知协调员：“${text.trim()} …”`);"),
+            ("f.setAttribute('title', 'Narrator view (AI-generated)');", "f.setAttribute('title', '记录员视图（AI 生成）');"),
+            ("frameFail('it navigated away');", "frameFail('视图发生了跳转');"),
+            ("frameFail(`no ${what} within ${WATCHDOG_MS / 1000}s`)", "frameFail(`${WATCHDOG_MS / 1000} 秒内未收到 ${what}`)"),
+            ("toast('Click a link in the view to open it.')", "toast('请点击视图中的链接以打开。')"),
             ("label.textContent = 'Copied';", "label.textContent = '已复制';"),
             ("const label = stale ? 'Reconnecting' : 'Live';", "const label = stale ? '重新连接中' : '实时';"),
             (
@@ -241,6 +484,7 @@ SWARM_SIDECAR_PATCHES = (
             ("const since = it.kind === 'stuck' && it.since ? ` for ${fmtDur(Date.now() - it.since)}` : '';", "const since = it.kind === 'stuck' && it.since ? `（已持续 ${fmtDur(Date.now() - it.since)}）` : '';"),
         ),
         True,
+        "活跃中",
     ),
     (
         "hive.js",
@@ -251,14 +495,85 @@ SWARM_SIDECAR_PATCHES = (
                 "const COPY_UI = { team:'集群团队', lead:'协调员', blocked:'已阻塞', running:'运行中', planned:'待规划', done:'已完成',\n"
                 "    more:'+{n} 更多', goal:'目标', threads:'讨论流', now:'当前进展', progress:'整体进度', compare:'与当前对比', expand:'展开完整时间线', none_blocked:'暂无阻塞任务', needs:'需要人工处理', waiting:'等待协调员响应', stuck:'卡滞', none_waiting:'暂无等待任务', none_stuck:'暂无卡滞任务', none_needs:'无需人工介入', none_running:'暂无运行任务', none_planned:'暂无规划任务' };",
             ),
+            ("const waitOn = n => `Waiting on @${n}`;", "const waitOn = n => `等待 @${n} 响应`;"),
+            ("const liveTip = live => `${live.kind==='thinking' ? 'Thinking' : 'Latest action'}: ${live.text}`;", "const liveTip = live => `${live.kind==='thinking' ? '思考中' : '最近动作'}：${live.text}`;"),
+            ('title="${esc(lbl)} done"', 'title="已完成 ${esc(lbl)}"'),
+            ("if(stuck > 0) out.push(`<span class=\"o2-pchip bad\"><i></i>${stuck} stuck</span>`);", "if(stuck > 0) out.push(`<span class=\"o2-pchip bad\"><i></i>${stuck} 项卡滞</span>`);"),
             (
                 "const LABEL = {needs:ui('needs'), stuck:ui('stuck'), running:'Moving', queued:'Not started', done:'Done'};",
                 "const LABEL = {needs:ui('needs'), stuck:ui('stuck'), running:'推进中', queued:'未开始', done:'已完成'};",
             ),
+            ("if(openAsks > 0) chips.push(`<span class=\"o2-pchip warn\"><i></i>${openAsks} need${openAsks===1?'s':''} you</span>`);", "if(openAsks > 0) chips.push(`<span class=\"o2-pchip warn\"><i></i>${openAsks} 项需您处理</span>`);"),
+            # Fixed rule #3 for v2.42.0 (includes tot.stopped)
             (
-                '<span class="o2-progt"><b>${tot.done} of ${totalCount}</b> tasks done</span>',
-                '<span class="o2-progt">已完成 <b>${tot.done} / ${totalCount}</b> 项任务</span>',
+                '<span class="o2-progt"><b>${tot.done} of ${totalCount}</b> tasks done${tot.stopped ? ` · ${tot.stopped} stopped` : \'\'}</span>',
+                '<span class="o2-progt">已完成 <b>${tot.done} / ${totalCount}</b> 项任务${tot.stopped ? ` · ${tot.stopped} 项已停止` : \'\'}</span>',
             ),
+            # Reel card & lightbox + regression bug fix at hive.js:766-767
+            ("${state.o2reelCmp ? 'Hide compare' : ui('compare')}", "${state.o2reelCmp ? '隐藏对比' : ui('compare')}"),
+            ('aria-label="Compare then and now"', 'aria-label="对比历史与当前"'),
+            ('aria-label="Scrub through progress"', 'aria-label="拖动查看进度演变"'),
+            (
+                "r.querySelector('.o2-rmeta').textContent = r.querySelector('.o2-rmeta').textContent.replace(/^\\d+/, f.done);",
+                "r.querySelector('.o2-rmeta').textContent = `已完成 ${f.done} / ${f.total} 项任务`;",
+            ),
+            (
+                "r.querySelector('.o2-rtag').textContent = i === F.length - 1 ? 'Now' : `${i + 1} / ${F.length}`;",
+                "r.querySelector('.o2-rtag').textContent = i === F.length - 1 ? '当前' : `${i + 1} / ${F.length}`;",
+            ),
+            ("cmp.textContent = on ? 'Hide compare' : 'Compare with now';", "cmp.textContent = on ? '隐藏对比' : '与当前对比';"),
+            ('aria-label="Close">\\u2715</button>', 'aria-label="关闭">\\u2715</button>'),
+            ('aria-label="Previous">\\u2039</button>', 'aria-label="上一帧">\\u2039</button>'),
+            ('aria-label="Next">\\u203a</button>', 'aria-label="下一帧">\\u203a</button>'),
+            ('aria-label="Frames">', 'aria-label="关键帧列表">'),
+            ("title: TM.threads.length ? 'Other' : 'Tasks'", "title: TM.threads.length ? '其他' : '任务'"),
+            (
+                "const labelOf = r => r.state==='done' && r.n.stopped ? `${r.n.stopped} stopped` : r.state!=='waiting' ? LABEL[r.state] : r.waiters.size===1 ? waitOn([...r.waiters][0]) : r.waiters.size>1 ? `Waiting on ${r.waiters.size}` : 'Waiting';",
+                "const labelOf = r => r.state==='done' && r.n.stopped ? `${r.n.stopped} 项已停止` : r.state!=='waiting' ? LABEL[r.state] : r.waiters.size===1 ? waitOn([...r.waiters][0]) : r.waiters.size>1 ? `等待 ${r.waiters.size} 方响应` : '等待中';",
+            ),
+            # sourceChip & stallBanner & memberTags
+            ("const label = src.label || 'Remote';", "const label = src.label || '远端';"),
+            (
+                "const text = {live:`${label} · ${owners.length} machine${owners.length===1?'':'s'}`, stale:`${label} · reconnecting`, connecting:`${label} · connecting`, error:`${label} · unavailable`}[src.state] || label;",
+                "const text = {live:`${label} · ${owners.length} 台机器`, stale:`${label} · 重连中`, connecting:`${label} · 连接中`, error:`${label} · 不可用`}[src.state] || label;",
+            ),
+            (
+                "const tip = [`Shared ${label} board ${src.swarm_id||''}`, src.db||'', ...owners.map(o=>o&&o.label?String(o.label):''), src.error?`Error: ${src.error}`:''].filter(Boolean).join('\\n');",
+                "const tip = [`共享 ${label} 看板 ${src.swarm_id||''}`, src.db||'', ...owners.map(o=>o&&o.label?String(o.label):''), src.error?`错误：${src.error}`:''].filter(Boolean).join('\\n');",
+            ),
+            ('<b>Swarm stalled — no agents working</b>', '<b>集群已停滞 — 暂无智能体在运行</b>'),
+            ("title=\"${esc(`Go to #${s.seq} on the Board`)}\"", "title=\"${esc(`在看板中跳转到 #${s.seq}`)}\""),
+            (
+                "const agoText = ms => { const m=Math.round(ms/60000); if(m<1) return 'seen just now'; if(m<60) return `last seen ${m}m ago`; const hr=Math.round(m/60); return hr<48 ? `last seen ${hr}h ago` : `last seen ${Math.round(hr/24)}d ago`; };",
+                "const agoText = ms => { const m=Math.round(ms/60000); if(m<1) return '刚刚在线'; if(m<60) return `${m} 分钟前在线`; const hr=Math.round(m/60); return hr<48 ? `${hr} 小时前在线` : `${Math.round(hr/24)} 天前在线`; };",
+            ),
+            ("title=\"${esc(`Runs on ${x.owner.label}`)}\"", "title=\"${esc(`运行在 ${x.owner.label}`)}\""),
+            ("chans.includes('*') ? 'all channels' : chans.map(c=>'#'+c).join(' ')", "chans.includes('*') ? '所有频道' : chans.map(c=>'#'+c).join(' ')"),
+            # Members view
+            ('placeholder="Search members" aria-label="Search members"', 'placeholder="搜索成员" aria-label="搜索成员"'),
+            ("else if(x.posts) metaParts.push(x.posts + (x.posts===1?' post':' posts'));", "else if(x.posts) metaParts.push(x.posts + ' 条发言');"),
+            ("statTag = `<span class=\"o2-mstat bad\">${x.issue.kind==='stuck' ? 'Stuck' : 'Error'}</span>`;", "statTag = `<span class=\"o2-mstat bad\">${x.issue.kind==='stuck' ? '卡滞' : '出错'}</span>`;"),
+            ("<span>Retired</span>", "<span>已离队</span>"),
+            ("${groupHtml('Active', activeWorkers)}", "${groupHtml('活跃中', activeWorkers)}"),
+            ("${groupHtml(sc.finished ? 'Team' : 'Standing by', standbyWorkers)}", "${groupHtml(sc.finished ? '集群团队' : '待命中', standbyWorkers)}"),
+            # Onboarding empty view
+            ('<h2 class="o2-onb-h">Your swarm is starting</h2>', '<h2 class="o2-onb-h">智能体集群正在启动</h2>'),
+            ("<div><b>One goal</b><span>The coordinator splits it into tasks.</span></div>", "<div><b>一个目标</b><span>由协调员拆分为具体任务。</span></div>"),
+            ("<div><b>Many workers</b><span>Each takes a task, and they run in parallel.</span></div>", "<div><b>多名成员</b><span>各自领任务并并行协作推进。</span></div>"),
+            ("<div><b>One board</b><span>Updates land here. You step in only when asked.</span></div>", "<div><b>一张看板</b><span>进展实时汇总于此，仅在需要时请您介入。</span></div>"),
+            ("shimmerHtml('Waiting for the first update')", "shimmerHtml('正在等待首条进展更新')"),
+            ('title="All workers" data-o2who=""><span class="o2-tile sm all bees">${swarmArt}</span><span>All</span>', 'title="全部成员" data-o2who=""><span class="o2-tile sm all bees">${swarmArt}</span><span>全部</span>'),
+            ('aria-label="Filter by worker"', 'aria-label="按成员筛选"'),
+            # Error/system strings
+            ("title: s.kind==='quota'?`@${s.member} ran out of quota`:s.kind==='stuck'?`@${s.member} looks stuck`:`@${s.member} hit an error`", "title: s.kind==='quota'?`@${s.member} 额度已耗尽`:s.kind==='stuck'?`@${s.member} 似乎已卡滞`:`@${s.member} 遇到错误`"),
+            (": (lp ? stripLead(lp.x) : 'No posts yet');", ": (lp ? stripLead(lp.x) : '暂无发言');"),
+            ("const trouble = m.failure ? (m.failure.kind==='quota' ? 'Out of quota' : `Error: ${m.failure.text}`) : stuck.has(m.name) ? 'Stuck: no recent progress' : '';", "const trouble = m.failure ? (m.failure.kind==='quota' ? '额度耗尽' : `错误：${m.failure.text}`) : stuck.has(m.name) ? '卡滞：近期无进展' : '';"),
+            ("title: n==='coordinator' ? 'Coordinator' :", "title: n==='coordinator' ? '协调员' :"),
+            ("title:'Coordinator', model:'', status:'parked'", "title:'协调员', model:'', status:'parked'"),
+            ("title:m.role||'role'", "title:m.role||'角色'"),
+            ("why:'The coordinator asked. Answer it in its chat.'", "why:'协调员向您发起了询问，请在对应对话中回复。'"),
+            ("return { title: snap.title||'Untitled swarm',", "return { title: snap.title||'未命名集群',"),
+            ("{label: finished?'Done':'In progress', index:1, total:1}", "{label: finished?'已完成':'进行中', index:1, total:1}"),
             (
                 '<p class="o2-rmeta">${f.done} of ${total} tasks done</p>',
                 '<p class="o2-rmeta">已完成 ${f.done} / ${total} 项任务</p>',
@@ -295,12 +610,13 @@ SWARM_SIDECAR_PATCHES = (
                 "if (rest.length) cells.push({id: '_other', title: 'Other', bees: rest, total: rest.length, done: rest.filter(settled).length});",
                 "if (rest.length) cells.push({id: '_other', title: '其他', bees: rest, total: rest.length, done: rest.filter(settled).length});",
             ),
+            # Fixed rule #16 for v2.42.0 (includes Stopped)
             (
                 "      [['Working', n => hs.st[n].st === 'working'], ['Waiting', n => ['wait', 'issue'].includes(hs.st[n].st)],\n"
-                "       ['Resting', n => hs.st[n].st === 'idle'], ['Done', settled]].forEach(([title, pick]) => {\n"
+                "       ['Resting', n => hs.st[n].st === 'idle'], ['Stopped', stopped], ['Done', settled]].forEach(([title, pick]) => {\n"
                 "        const bees = workers.filter(pick); if (bees.length) cells.push({id: '_' + title, title, bees, total: bees.length, done: title === 'Done' ? bees.length : 0, count: bees.length}); });",
                 "      [['Working', '工作中', n => hs.st[n].st === 'working'], ['Waiting', '等待中', n => ['wait', 'issue'].includes(hs.st[n].st)],\n"
-                "       ['Resting', '空闲待命', n => hs.st[n].st === 'idle'], ['Done', '已完成', settled]].forEach(([key, title, pick]) => {\n"
+                "       ['Resting', '空闲待命', n => hs.st[n].st === 'idle'], ['Stopped', '已停止', stopped], ['Done', '已完成', settled]].forEach(([key, title, pick]) => {\n"
                 "        const bees = workers.filter(pick); if (bees.length) cells.push({id: '_' + key, title, bees, total: bees.length, done: key === 'Done' ? bees.length : 0, count: bees.length}); });",
             ),
             (
@@ -342,15 +658,65 @@ SWARM_SIDECAR_PATCHES = (
             ),
         ),
         True,
+        "集群团队",
+    ),
+    (
+        "narrator_bootstrap.js",
+        (
+            ("btn.title = 'Give feedback on this item';", "btn.title = '针对此条目提供反馈';"),
+            ("btn.setAttribute('aria-label', 'Give feedback on this item');", "btn.setAttribute('aria-label', '针对此条目提供反馈');"),
+        ),
+        True,
+        "针对此条目提供反馈",
+    ),
+    (
+        "main.mjs",
+        (
+            ("swarm_wait: 'Waiting for posts',", "swarm_wait: '正在等待新发言',"),
+            ("read_board: 'Reading the board',", "read_board: '正在读取看板',"),
+            ("post_message: 'Posting to the board',", "post_message: '正在发布发言',"),
+            ("const verb = { read_file: 'Read', write_file: 'Write', edit_file: 'Edit' }[name];", "const verb = { read_file: '读取', write_file: '写入', edit_file: '编辑' }[name];"),
+            ("return oneLine(`Search ${unquote(args.Query)}`);", "return oneLine(`搜索 ${unquote(args.Query)}`);"),
+            ("const text = last.error || (modelError ? 'model error' : 'step failed');", "const text = last.error || (modelError ? '模型错误' : '步骤失败');"),
+            ("text: `${m.name}: last step failed (${m.failure.kind === 'quota' ? 'quota' : 'error'})`,", "text: `${m.name}：上一步执行失败（${m.failure.kind === 'quota' ? '额度耗尽' : '错误'}）`,"),
+            ("text: `${m.name}: no progress, and not waiting on the board`,", "text: `${m.name}：无新进展，且未在看板等待`,"),
+            ("w.error = why?.code === 'ENOENT' ? `board CLI not found (${swarmCLI()})${REMOTE.cliEnv ? `; set ${REMOTE.cliEnv}` : ''}` :\n      tail || (why ? String(why.message || why) : 'swarm watcher exited');", "w.error = why?.code === 'ENOENT' ? `未找到看板 CLI（${swarmCLI()}）${REMOTE.cliEnv ? `；请设置 ${REMOTE.cliEnv}` : ''}` :\n      tail || (why ? String(why.message || why) : '集群监听器已退出');"),
+            ("new Error(`swarm watcher exited (${signal || code})`)", "new Error(`集群监听器已退出（${signal || code}）`)"),
+            ("const notFound = () => new Response('not found', { status: 404 });", "const notFound = () => new Response('未找到', { status: 404 });"),
+        ),
+        True,
+        "正在等待新发言",
+    ),
+    (
+        "sidecar.json",
+        (
+            ('"description": "Live view of the native swarm board, roster and @mention graph for the current conversation\'s swarm.",', '"description": "当前会话原生智能体集群的实时协作看板、成员名册与 @提及关系图。",'),
+        ),
+        True,
+        "实时协作看板",
+    ),
+    (
+        "../../plugin.json",
+        (
+            ('"description": "Unlock the power of agent swarms.",', '"description": "释放智能体集群的多智能体协作能力。",'),
+        ),
+        True,
+        "释放智能体集群",
     ),
 )
 
 UTILS_INJECT_CODE = (
     "const _fs = require('fs');\n"
     "const _path = require('path');\n"
+    "const _vm = require('vm');\n"
     "let _cachedAntigravityI18nScript = null;\n"
+    "let _cachedRunnerCode = null;\n"
     "let _lastI18nMtime = 0;\n"
+    "let _lastDataMtime = 0;\n"
+    "let _lastRunnerMtime = 0;\n"
     "let _menuDictCache = null;\n"
+    "const _boundWebContents = new WeakSet();\n"
+    "const _injectedFrameState = new WeakMap();\n"
     "const getPhysicalResourcesPath = () => {\n"
     "    try {\n"
     "        if (typeof process !== 'undefined' && process.resourcesPath) return process.resourcesPath;\n"
@@ -374,6 +740,104 @@ UTILS_INJECT_CODE = (
     "    };\n"
     "};\n"
     "const isSplashUrl = (url) => typeof url === 'string' && url.startsWith('data:text/html') && url.includes('logo-pulse');\n"
+    "const _getOptionalActiveLsPort = () => {\n"
+    "    try {\n"
+    "        const ab = require('./authBootstrap');\n"
+    "        if (ab && typeof ab.getActiveLsPort === 'function') return ab.getActiveLsPort() || 0;\n"
+    "    } catch(e) {}\n"
+    "    return 0;\n"
+    "};\n"
+    "const _isRemoteWc = (wc) => {\n"
+    "    if (!wc || wc.isDestroyed?.()) return false;\n"
+    "    try {\n"
+    "        const wb = require('./remote/windowBackends');\n"
+    "        if (wb && typeof wb.remoteBackendOf === 'function' && wb.remoteBackendOf(wc)) return true;\n"
+    "    } catch(e) {}\n"
+    "    try {\n"
+    "        const rws = require('./remote/remoteWindowSecurity');\n"
+    "        if (rws && typeof rws.isRemoteContents === 'function' && rws.isRemoteContents(wc)) return true;\n"
+    "    } catch(e) {}\n"
+    "    return false;\n"
+    "};\n"
+    "const isAllowedI18nUrl = (url, wc = null) => {\n"
+    "    if (typeof url !== 'string' || !url || isSplashUrl(url)) return false;\n"
+    "    if (/^(?:about:|devtools:|chrome:|chrome-extension:|data:|blob:|javascript:)/i.test(url)) return false;\n"
+    "    let parsed;\n"
+    "    try { parsed = new URL(url); } catch(e) { return false; }\n"
+    "    if (parsed.protocol === 'plugin:') return true;\n"
+    "    if (parsed.protocol === 'agy-mcp-app:') return parsed.hostname.startsWith('a-');\n"
+    "    if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') return false;\n"
+    "    if (parsed.pathname === '/auth/callback') return false;\n"
+    "    const devUrl = typeof process !== 'undefined' && process.env ? process.env.DEV_URL : '';\n"
+    "    if (devUrl) {\n"
+    "        try { if (parsed.origin === new URL(devUrl).origin) return true; } catch(e) {}\n"
+    "    }\n"
+    "    const isLoopback = parsed.hostname === '127.0.0.1' || parsed.hostname === 'localhost';\n"
+    "    if (!isLoopback) return false;\n"
+    "    if (_isRemoteWc(wc)) {\n"
+    "        if (!parsed.port) return false;\n"
+    "        try {\n"
+    "            const ownerUrl = wc && typeof wc.getURL === 'function' ? wc.getURL() : '';\n"
+    "            return Boolean(ownerUrl) && parsed.origin === new URL(ownerUrl).origin;\n"
+    "        } catch(e) { return false; }\n"
+    "    }\n"
+    "    const activePort = _getOptionalActiveLsPort();\n"
+    "    if (activePort > 0) return parsed.port === String(activePort);\n"
+    "    return true;\n"
+    "};\n"
+    "const isExcludedWebContents = (wc) => {\n"
+    "    if (!wc || wc.isDestroyed?.()) return true;\n"
+    "    const ses = wc.session;\n"
+    "    if (ses) {\n"
+    "        try {\n"
+    "            const sj = require('./scriptJail');\n"
+    "            if (sj && typeof sj.isScriptJailSession === 'function' && sj.isScriptJailSession(ses)) return true;\n"
+    "        } catch(e) {}\n"
+    "        try {\n"
+    "            const cw = require('./browserStream/captureWindow');\n"
+    "            if (cw && typeof cw.isBrowserStreamSession === 'function' && cw.isBrowserStreamSession(ses)) return true;\n"
+    "        } catch(e) {}\n"
+    "    }\n"
+    "    if (typeof wc.id === 'number') {\n"
+    "        try {\n"
+    "            const reg = require('./wcvBrowserRegistry');\n"
+    "            if (reg?.wcvBrowserRegistry && typeof reg.wcvBrowserRegistry.isRegisteredWcv === 'function' && reg.wcvBrowserRegistry.isRegisteredWcv(wc.id)) return true;\n"
+    "        } catch(e) {}\n"
+    "    }\n"
+    "    return false;\n"
+    "};\n"
+    "const validateRunnerSyntax = (runnerCode) => {\n"
+    "    if (typeof runnerCode !== 'string' || !runnerCode.trim()) return false;\n"
+    "    try {\n"
+    "        new _vm.Script('(function(){\\n' + runnerCode + '\\n})();');\n"
+    "        return true;\n"
+    "    } catch(e) {\n"
+    "        console.warn('[Antigravity i18n] Runner syntax validation failed; keeping previous instance:', e?.message || e);\n"
+    "        return false;\n"
+    "    }\n"
+    "};\n"
+    "const buildLightReloadPayload = (dataObj) => {\n"
+    "    return '(function(){\\n' +\n"
+    "        '    try {\\n' +\n"
+    "        '        if (!window.__antigravity_i18n_runner_active) return false;\\n' +\n"
+    "        '        var d = ' + JSON.stringify(dataObj) + ';\\n' +\n"
+    "        '        window.__ANTIGRAVITY_I18N_DATA__ = d;\\n' +\n"
+    "        '        if (typeof window.__antigravity_reload_i18n === \"function\") {\\n' +\n"
+    "        '            window.__antigravity_reload_i18n(d); return true;\\n' +\n"
+    "        '        }\\n' +\n"
+    "        '        if (window.__antigravity_live_i18n_instance && typeof window.__antigravity_live_i18n_instance.reload === \"function\") {\\n' +\n"
+    "        '            window.__antigravity_live_i18n_instance.reload(d); return true;\\n' +\n"
+    "        '        }\\n' +\n"
+    "        '        if (typeof window.__antigravity_translateWholePage === \"function\") {\\n' +\n"
+    "        '            window.__antigravity_translateWholePage(); return true;\\n' +\n"
+    "        '        }\\n' +\n"
+    "        '        return false;\\n' +\n"
+    "        '    } catch(e) {\\n' +\n"
+    "        '        console.error(\"[Antigravity i18n Light-Reload Error]\", e);\\n' +\n"
+    "        '        return false;\\n' +\n"
+    "        '    }\\n' +\n"
+    "        '})();';\n"
+    "};\n"
     "const buildRunnerPayload = (dataObj, runnerCode, errPrefix = '[Antigravity i18n] Error executing i18n runner:') => {\n"
     "    return '(function(){\\n' +\n"
     "        '    try {\\n' +\n"
@@ -405,6 +869,15 @@ UTILS_INJECT_CODE = (
     "        '                window.__antigravity_getTranslatedText = function(text, ctx) {\\n' +\n"
     "        '                    return (_liveInst && typeof _liveInst.translateText === \"function\") ? _liveInst.translateText(text, ctx) : text;\\n' +\n"
     "        '                };\\n' +\n"
+    "        '                window.__antigravity_enable_miss_sampler = function(on) {\\n' +\n"
+    "        '                    return (_liveInst && typeof _liveInst.enableMissSampler === \"function\") ? _liveInst.enableMissSampler(on) : false;\\n' +\n"
+    "        '                };\\n' +\n"
+    "        '                window.__antigravity_dump_missed = function() {\\n' +\n"
+    "        '                    return (_liveInst && typeof _liveInst.dumpMissed === \"function\") ? _liveInst.dumpMissed() : [];\\n' +\n"
+    "        '                };\\n' +\n"
+    "        '                window.__antigravity_clear_missed = function() {\\n' +\n"
+    "        '                    if (_liveInst && typeof _liveInst.clearMissed === \"function\") _liveInst.clearMissed();\\n' +\n"
+    "        '                };\\n' +\n"
     "        '                window.__antigravity_cleanup_i18n = function() {\\n' +\n"
     "        '                    if (_liveInst && typeof _liveInst.stop === \"function\") _liveInst.stop();\\n' +\n"
     "        '                    window.__antigravity_i18n_runner_active = false;\\n' +\n"
@@ -423,11 +896,13 @@ UTILS_INJECT_CODE = (
     "            const dict = JSON.parse(_fs.readFileSync(targetData, 'utf-8'));\n"
     "            _menuDictCache = {\n"
     "                dict,\n"
-    "                exact: dict.exact || {},\n"
-    "                reverseMap: dict.reverse_map || {},\n"
+    "                exact: Object.assign(Object.create(null), dict.exact || {}),\n"
+    "                reverseMap: Object.assign(Object.create(null), dict.reverse_map || {}),\n"
     "                regexRules: (dict.regex_rules || []).map(r => {\n"
-    "                    try { return { re: new RegExp(r.pattern), rep: r.replacement }; }\n"
-    "                    catch(e) { return null; }\n"
+    "                    try {\n"
+    "                        const safeFlags = (typeof r.flags === 'string' && r.flags.includes('i')) ? 'i' : '';\n"
+    "                        return { re: new RegExp(r.pattern, safeFlags), rep: r.replacement };\n"
+    "                    } catch(e) { return null; }\n"
     "                }).filter(Boolean)\n"
     "            };\n"
     "            return dict;\n"
@@ -441,47 +916,149 @@ UTILS_INJECT_CODE = (
     "    if (!_menuDictCache) refreshMenuDictCache();\n"
     "    return _menuDictCache?.dict || null;\n"
     "};\n"
+    "const getI18nMtimes = (targetData, targetRunner) => {\n"
+    "    let dataMtime = 0;\n"
+    "    let runnerMtime = 0;\n"
+    "    try { if (targetData && _fs.existsSync(targetData)) dataMtime = _fs.statSync(targetData).mtimeMs; } catch (e) {}\n"
+    "    try { if (targetRunner && _fs.existsSync(targetRunner)) runnerMtime = _fs.statSync(targetRunner).mtimeMs; } catch (e) {}\n"
+    "    return { dataMtime, runnerMtime, maxMtime: Math.max(dataMtime, runnerMtime) };\n"
+    "};\n"
+    "const getCurrentI18nMtime = (targetData, targetRunner) => getI18nMtimes(targetData, targetRunner).maxMtime;\n"
     "const getAntigravityI18nScript = (forceReload = false) => {\n"
     "    try {\n"
     "        const { targetData, targetRunner } = resolveI18nPaths();\n"
-    "        if (_fs.existsSync(targetRunner) && _fs.existsSync(targetData)) {\n"
-    "            const currentMtime = Math.max(_fs.statSync(targetRunner).mtimeMs, _fs.statSync(targetData).mtimeMs);\n"
-    "            if (!forceReload && _cachedAntigravityI18nScript && _lastI18nMtime === currentMtime) {\n"
+    "        const { dataMtime, runnerMtime, maxMtime } = getI18nMtimes(targetData, targetRunner);\n"
+    "        if (dataMtime > 0 && runnerMtime > 0) {\n"
+    "            if (!forceReload && _cachedAntigravityI18nScript && _lastI18nMtime === maxMtime && _lastDataMtime === dataMtime && _lastRunnerMtime === runnerMtime) {\n"
+    "                return _cachedAntigravityI18nScript;\n"
+    "            }\n"
+    "            const needRunner = forceReload || !_cachedRunnerCode || _lastRunnerMtime !== runnerMtime;\n"
+    "            const nextRunner = needRunner ? _fs.readFileSync(targetRunner, 'utf-8') : _cachedRunnerCode;\n"
+    "            if (needRunner && !validateRunnerSyntax(nextRunner)) {\n"
     "                return _cachedAntigravityI18nScript;\n"
     "            }\n"
     "            const dataObj = JSON.parse(_fs.readFileSync(targetData, 'utf-8'));\n"
-    "            const runnerCode = _fs.readFileSync(targetRunner, 'utf-8');\n"
-    "            _cachedAntigravityI18nScript = buildRunnerPayload(dataObj, runnerCode);\n"
-    "            _lastI18nMtime = currentMtime;\n"
+    "            _cachedRunnerCode = nextRunner;\n"
+    "            _cachedAntigravityI18nScript = buildRunnerPayload(dataObj, nextRunner);\n"
+    "            _lastDataMtime = dataMtime;\n"
+    "            _lastRunnerMtime = runnerMtime;\n"
+    "            _lastI18nMtime = maxMtime;\n"
     "            return _cachedAntigravityI18nScript;\n"
     "        }\n"
     "    } catch (e) {\n"
     "        console.error('[Antigravity i18n] Pre-cache error:', e);\n"
     "    }\n"
-    "    return null;\n"
+    "    return _cachedAntigravityI18nScript;\n"
+    "};\n"
+    "const resolveTargetWebContents = (target) => {\n"
+    "    let wc = target?.webContents ? target.webContents : target;\n"
+    "    if (wc && typeof wc.executeJavaScript !== 'function' && typeof getHubWebContents === 'function') {\n"
+    "        wc = getHubWebContents(wc);\n"
+    "    }\n"
+    "    if (!wc || typeof wc.executeJavaScript !== 'function' || wc.isDestroyed?.() || isExcludedWebContents(wc)) return null;\n"
+    "    return wc;\n"
+    "};\n"
+    "const getAllowlistedFrames = (wc) => {\n"
+    "    if (!wc || wc.isDestroyed?.() || isExcludedWebContents(wc)) return [];\n"
+    "    const rawFrames = Array.isArray(wc.mainFrame?.framesInSubtree) && wc.mainFrame.framesInSubtree.length > 0\n"
+    "        ? wc.mainFrame.framesInSubtree\n"
+    "        : [wc.mainFrame || wc];\n"
+    "    const out = [];\n"
+    "    for (let i = 0; i < rawFrames.length; i++) {\n"
+    "        const f = rawFrames[i];\n"
+    "        if (!f || f.isDestroyed?.() || typeof f.executeJavaScript !== 'function') continue;\n"
+    "        const fUrl = (typeof f.url === 'string' && f.url) ? f.url : ((f === wc.mainFrame || f === wc) && wc.getURL ? wc.getURL() : '');\n"
+    "        if (isAllowedI18nUrl(fUrl, wc)) out.push({ frame: f, url: fUrl });\n"
+    "    }\n"
+    "    return out;\n"
+    "};\n"
+    "const resolveFrameFromIds = (wc, isMainFrame, frameProcessId, frameRoutingId) => {\n"
+    "    try {\n"
+    "        const electron = require('electron');\n"
+    "        if (typeof frameProcessId === 'number' && typeof frameRoutingId === 'number' && electron?.webFrameMain?.fromId) {\n"
+    "            const f = electron.webFrameMain.fromId(frameProcessId, frameRoutingId);\n"
+    "            if (f && !f.isDestroyed?.()) return f;\n"
+    "        }\n"
+    "    } catch(e) {}\n"
+    "    return isMainFrame === false ? null : (wc?.mainFrame || wc || null);\n"
+    "};\n"
+    "const injectFrameI18n = (frame, wc, force = false) => {\n"
+    "    try {\n"
+    "        if (!frame || frame.isDestroyed?.() || typeof frame.executeJavaScript !== 'function') return false;\n"
+    "        if (wc && isExcludedWebContents(wc)) return false;\n"
+    "        const url = (typeof frame.url === 'string' && frame.url) ? frame.url : ((wc && (frame === wc.mainFrame || frame === wc) && wc.getURL) ? wc.getURL() : '');\n"
+    "        if (!isAllowedI18nUrl(url, wc)) return false;\n"
+    "        const script = getAntigravityI18nScript(force);\n"
+    "        if (!script) return false;\n"
+    "        const prev = _injectedFrameState.get(frame);\n"
+    "        if (!force && prev && prev.url === url && prev.mtime === _lastI18nMtime) return false;\n"
+    "        _injectedFrameState.set(frame, { url, mtime: _lastI18nMtime });\n"
+    "        frame.executeJavaScript(script).catch(() => {\n"
+    "            if (_injectedFrameState.get(frame)?.mtime === _lastI18nMtime) _injectedFrameState.delete(frame);\n"
+    "        });\n"
+    "        return true;\n"
+    "    } catch (e) {\n"
+    "        console.error('[Antigravity i18n] Frame injection error:', e);\n"
+    "        return false;\n"
+    "    }\n"
     "};\n"
     "const injectAntigravityI18n = (target, force = false) => {\n"
     "    try {\n"
-    "        let wc = target?.webContents ? target.webContents : target;\n"
-    "        if (wc && typeof wc.executeJavaScript !== 'function' && typeof getHubWebContents === 'function') {\n"
-    "            wc = getHubWebContents(wc);\n"
-    "        }\n"
-    "        if (!wc || typeof wc.executeJavaScript !== 'function' || wc.isDestroyed?.()) return;\n"
-    "        const url = wc.getURL ? wc.getURL() : '';\n"
-    "        if (isSplashUrl(url)) return;\n"
-    "        const script = getAntigravityI18nScript(force);\n"
-    "        if (script) {\n"
-    "            wc.executeJavaScript(script).catch(() => {});\n"
+    "        const wc = resolveTargetWebContents(target);\n"
+    "        if (!wc) return;\n"
+    "        const frames = getAllowlistedFrames(wc);\n"
+    "        for (let i = 0; i < frames.length; i++) {\n"
+    "            injectFrameI18n(frames[i].frame, wc, force);\n"
     "        }\n"
     "    } catch (e) {\n"
     "        console.error('[Antigravity i18n] Injection error:', e);\n"
     "    }\n"
     "};\n"
-    "const bindWebContentsI18n = (wc) => {\n"
-    "    if (!wc || typeof wc.on !== 'function') return;\n"
-    "    for (const ev of ['dom-ready', 'did-finish-load', 'did-navigate-in-page']) {\n"
-    "        wc.on(ev, () => injectAntigravityI18n(wc));\n"
+    "const refreshAntigravityI18nIfReady = (target, wcOverride = null) => {\n"
+    "    try {\n"
+    "        const wc = wcOverride ? resolveTargetWebContents(wcOverride) : resolveTargetWebContents(target);\n"
+    "        if (!wc) return;\n"
+    "        const frame = wcOverride ? target : (wc.mainFrame || wc);\n"
+    "        if (!frame || frame.isDestroyed?.() || typeof frame.executeJavaScript !== 'function') return;\n"
+    "        const url = (typeof frame.url === 'string' && frame.url) ? frame.url : ((frame === wc.mainFrame || frame === wc) && wc.getURL ? wc.getURL() : '');\n"
+    "        if (!isAllowedI18nUrl(url, wc)) return;\n"
+    "        const { targetData, targetRunner } = resolveI18nPaths();\n"
+    "        const { dataMtime, runnerMtime } = getI18nMtimes(targetData, targetRunner);\n"
+    "        if (!_cachedAntigravityI18nScript || (dataMtime > 0 && _lastDataMtime !== dataMtime) || (runnerMtime > 0 && _lastRunnerMtime !== runnerMtime)) {\n"
+    "            injectFrameI18n(frame, wc, false);\n"
+    "            return;\n"
+    "        }\n"
+    "        const script = _cachedAntigravityI18nScript;\n"
+    "        const mtimeSnap = _lastI18nMtime;\n"
+    "        frame.executeJavaScript('(function(){if(window.__antigravity_i18n_runner_active&&typeof window.__antigravity_translateWholePage===\"function\"){window.__antigravity_translateWholePage();return true;}return false;})()')\n"
+    "            .then((ok) => {\n"
+    "                if (!ok && !frame.isDestroyed?.()) {\n"
+    "                    _injectedFrameState.set(frame, { url, mtime: mtimeSnap });\n"
+    "                    frame.executeJavaScript(script).catch(() => { _injectedFrameState.delete(frame); });\n"
+    "                }\n"
+    "            })\n"
+    "            .catch(() => {});\n"
+    "    } catch (e) {\n"
+    "        console.error('[Antigravity i18n] In-page refresh error:', e);\n"
     "    }\n"
+    "};\n"
+    "const bindWebContentsI18n = (wc) => {\n"
+    "    if (!wc || typeof wc.on !== 'function' || _boundWebContents.has(wc) || isExcludedWebContents(wc)) return;\n"
+    "    _boundWebContents.add(wc);\n"
+    "    wc.on('did-frame-navigate', (_event, _url, _httpCode, _httpText, isMainFrame, frameProcessId, frameRoutingId) => {\n"
+    "        const frame = resolveFrameFromIds(wc, isMainFrame, frameProcessId, frameRoutingId);\n"
+    "        if (frame) _injectedFrameState.delete(frame);\n"
+    "    });\n"
+    "    wc.on('did-frame-finish-load', (_event, isMainFrame, frameProcessId, frameRoutingId) => {\n"
+    "        const frame = resolveFrameFromIds(wc, isMainFrame, frameProcessId, frameRoutingId);\n"
+    "        if (frame) injectFrameI18n(frame, wc, false);\n"
+    "    });\n"
+    "    wc.on('dom-ready', () => injectAntigravityI18n(wc, false));\n"
+    "    wc.on('did-finish-load', () => injectAntigravityI18n(wc, false));\n"
+    "    wc.on('did-navigate-in-page', (_event, _url, isMainFrame, frameProcessId, frameRoutingId) => {\n"
+    "        const frame = resolveFrameFromIds(wc, isMainFrame, frameProcessId, frameRoutingId);\n"
+    "        if (frame) refreshAntigravityI18nIfReady(frame, wc);\n"
+    "    });\n"
     "};\n"
     "let _hotReloadDebounceTimer = null;\n"
     "const setupLiveWatch = () => {\n"
@@ -491,11 +1068,20 @@ UTILS_INJECT_CODE = (
     "        refreshMenuDictCache();\n"
     "        const broadcastNewData = (attempt = 1) => {\n"
     "            try {\n"
-    "                const { liveData, liveRunner, targetRunner } = resolveI18nPaths();\n"
+    "                const { targetData, liveData, liveRunner, targetRunner } = resolveI18nPaths();\n"
     "                if (!liveData || (!_fs.existsSync(liveData) && !_fs.existsSync(liveRunner))) return;\n"
+    "                const { dataMtime, runnerMtime, maxMtime } = getI18nMtimes(targetData, targetRunner);\n"
     "                const dict = refreshMenuDictCache();\n"
     "                if (!dict || !dict.exact || Object.keys(dict.exact).length < 100) {\n"
     "                    throw new Error('Validation failed');\n"
+    "                }\n"
+    "                const runnerChanged = !_cachedRunnerCode || (runnerMtime > 0 && runnerMtime !== _lastRunnerMtime);\n"
+    "                let runnerCode = _cachedRunnerCode || '';\n"
+    "                if (runnerChanged) {\n"
+    "                    if (!_fs.existsSync(targetRunner)) throw new Error('Runner missing');\n"
+    "                    const candidate = _fs.readFileSync(targetRunner, 'utf-8');\n"
+    "                    if (!validateRunnerSyntax(candidate)) throw new Error('Runner syntax invalid');\n"
+    "                    runnerCode = candidate;\n"
     "                }\n"
     "                try {\n"
     "                    const menuMod = require('./menu');\n"
@@ -505,46 +1091,39 @@ UTILS_INJECT_CODE = (
     "                    const trayMod = require('./tray');\n"
     "                    if (trayMod && typeof trayMod.refreshTrayMenu === 'function') trayMod.refreshTrayMenu(dict);\n"
     "                } catch(e) {}\n"
-    "                const runnerCode = _fs.existsSync(targetRunner) ? _fs.readFileSync(targetRunner, 'utf-8') : '';\n"
-    "                let dispatchScript;\n"
-    "                if (runnerCode && runnerCode.trim()) {\n"
-    "                    dispatchScript = buildRunnerPayload(dict, runnerCode, '[Antigravity i18n Hot-Reload Error]');\n"
-    "                    _cachedAntigravityI18nScript = buildRunnerPayload(dict, runnerCode);\n"
-    "                } else {\n"
-    "                    dispatchScript = '(function(){\\n' +\n"
-    "                        '    try {\\n' +\n"
-    "                        '        var d = ' + JSON.stringify(dict) + ';\\n' +\n"
-    "                        '        window.__ANTIGRAVITY_I18N_DATA__ = d;\\n' +\n"
-    "                        '        if (window.__antigravity_live_i18n_instance && typeof window.__antigravity_live_i18n_instance.reload === \"function\") {\\n' +\n"
-    "                        '            window.__antigravity_live_i18n_instance.reload(d);\\n' +\n"
-    "                        '        } else if (typeof window.__antigravity_reload_i18n === \"function\") {\\n' +\n"
-    "                        '            window.__antigravity_reload_i18n(d);\\n' +\n"
-    "                        '        } else if (typeof window.__antigravity_translateWholePage === \"function\") {\\n' +\n"
-    "                        '            window.__antigravity_translateWholePage();\\n' +\n"
-    "                        '        }\\n' +\n"
-    "                        '    } catch(e) {\\n' +\n"
-    "                        '        console.error(\"[Antigravity i18n Hot-Reload Error]\", e);\\n' +\n"
-    "                        '    }\\n' +\n"
-    "                        '})();';\n"
-    "                }\n"
+    "                const fullPayload = buildRunnerPayload(dict, runnerCode, '[Antigravity i18n Hot-Reload Error]');\n"
+    "                const lightPayload = runnerChanged ? null : buildLightReloadPayload(dict);\n"
+    "                _cachedRunnerCode = runnerCode;\n"
+    "                _cachedAntigravityI18nScript = fullPayload;\n"
+    "                if (dataMtime > 0) _lastDataMtime = dataMtime;\n"
+    "                if (runnerMtime > 0) _lastRunnerMtime = runnerMtime;\n"
+    "                if (maxMtime > 0) _lastI18nMtime = maxMtime;\n"
     "                const electron = require('electron');\n"
     "                const allWcs = electron.webContents ? electron.webContents.getAllWebContents() : [];\n"
     "                let broadcastCount = 0;\n"
     "                allWcs.forEach(wc => {\n"
     "                    try {\n"
-    "                        if (!wc || wc.isDestroyed()) return;\n"
-    "                        const url = wc.getURL ? wc.getURL() : '';\n"
-    "                        if (typeof url === 'string' && url.includes('swarm_board')) {\n"
-    "                            wc.reload();\n"
+    "                        const frames = getAllowlistedFrames(wc);\n"
+    "                        for (let i = 0; i < frames.length; i++) {\n"
+    "                            const { frame, url } = frames[i];\n"
+    "                            if (lightPayload) {\n"
+    "                                frame.executeJavaScript(lightPayload)\n"
+    "                                    .then((ok) => {\n"
+    "                                        _injectedFrameState.set(frame, { url, mtime: _lastI18nMtime });\n"
+    "                                        if (!ok && !frame.isDestroyed?.()) {\n"
+    "                                            frame.executeJavaScript(fullPayload).catch(() => { _injectedFrameState.delete(frame); });\n"
+    "                                        }\n"
+    "                                    })\n"
+    "                                    .catch(() => {});\n"
+    "                            } else {\n"
+    "                                _injectedFrameState.set(frame, { url, mtime: _lastI18nMtime });\n"
+    "                                frame.executeJavaScript(fullPayload).catch(() => { _injectedFrameState.delete(frame); });\n"
+    "                            }\n"
     "                            broadcastCount++;\n"
-    "                            return;\n"
     "                        }\n"
-    "                        if (isSplashUrl(url)) return;\n"
-    "                        wc.executeJavaScript(dispatchScript).catch(() => {});\n"
-    "                        broadcastCount++;\n"
     "                    } catch(e) {}\n"
     "                });\n"
-    "                console.log('[Antigravity i18n] Hot-reload successfully broadcasted to ' + broadcastCount + ' WebContents targets.');\n"
+    "                console.log('[Antigravity i18n] Hot-reload (' + (lightPayload ? 'dict-light' : 'full-runner') + ') broadcasted to ' + broadcastCount + ' allowlisted frame(s).');\n"
     "            } catch (err) {\n"
     "                if (attempt < 3) setTimeout(() => broadcastNewData(attempt + 1), 200);\n"
     "            }\n"
@@ -693,7 +1272,7 @@ def verify_core_injection(dist_dir):
         print("[!] 未匹配全局入口，保留已有窗口注入；部分窗口需启动后确认。")
 
     missing_optional = [
-        name for name in ("menu.js", "tray.js", "updater.js", "ipcHandlers.js", "computer/hud.js")
+        name for name in ("menu.js", "tray.js", "updater.js", "ipcHandlers.js")
         if not os.path.isfile(os.path.join(dist_dir, name))
     ]
     if missing_optional:
@@ -899,27 +1478,29 @@ def _patch_utils_js(content):
 
 
 def patchNativeMenusAndTray(dist_dir, modified_files):
-    """Localize updater, tray, application menu, main process hooks, HUD, and context menus."""
+    """Localize updater, tray, application menu, main process hooks, auxiliary windows, and native dialogs."""
     patch_dist_file(dist_dir, "updater.js", lambda c: apply_replacements(c, UPDATER_REPLACEMENTS), modified_files)
     patch_dist_file(dist_dir, "tray.js", _patch_tray_js, modified_files)
     patch_dist_file(dist_dir, "menu.js", _patch_menu_js, modified_files)
     patch_dist_file(dist_dir, "main.js", _patch_main_js, modified_files)
-    patch_dist_file(
-        dist_dir,
-        "computer/hud.js",
-        lambda c: apply_replacements(c, HUD_JS_REPLACEMENTS, HUD_JS_REGEX_REPLACEMENTS),
-        modified_files,
-    )
-    patch_dist_file(dist_dir, "computer/hudState.js", lambda c: apply_replacements(c, HUD_STATE_JS_REPLACEMENTS), modified_files, always_check=False)
     patch_dist_file(dist_dir, "computer/computerTray.js", lambda c: apply_replacements(c, COMPUTER_TRAY_REPLACEMENTS), modified_files, always_check=False)
     patch_dist_file(dist_dir, "computer/desktopTrayController.js", lambda c: apply_replacements(c, DESKTOP_TRAY_CONTROLLER_REPLACEMENTS), modified_files, always_check=False)
-    patch_dist_file(dist_dir, "loadingOverlay.js", lambda c: apply_replacements(c, LOADING_OVERLAY_REPLACEMENTS), modified_files, always_check=False)
     patch_dist_file(dist_dir, "customWindowControls.js", lambda c: apply_replacements(c, LOADING_OVERLAY_REPLACEMENTS), modified_files, always_check=False)
-    patch_dist_file(dist_dir, "ipcHandlers.js", _patch_ipc_handlers_js, modified_files, always_check=False)
+    patch_dist_file(dist_dir, "ipcHandlers.js", lambda c: apply_replacements(_patch_ipc_handlers_js(c), IPC_HANDLERS_REPLACEMENTS), modified_files, always_check=False)
+    patch_dist_file(dist_dir, "remote/remoteManager.js", lambda c: apply_replacements(c, REMOTE_MANAGER_REPLACEMENTS), modified_files, always_check=False)
+    patch_dist_file(dist_dir, "webauthn.js", lambda c: apply_replacements(c, WEBAUTHN_REPLACEMENTS), modified_files, always_check=False)
+    patch_dist_file(dist_dir, "deviceChooser.js", lambda c: apply_replacements(c, DEVICE_CHOOSER_REPLACEMENTS), modified_files, always_check=False)
+    patch_dist_file(dist_dir, "webviewPopupSecurity.js", lambda c: apply_replacements(c, WEBVIEW_POPUP_SECURITY_REPLACEMENTS), modified_files, always_check=False)
+    patch_dist_file(dist_dir, "provisionSplash.js", lambda c: apply_replacements(c, PROVISION_SPLASH_REPLACEMENTS), modified_files, always_check=False)
+    patch_dist_file(dist_dir, "ideInstall/wizardHtml.js", lambda c: apply_replacements(c, IDE_WIZARD_HTML_REPLACEMENTS), modified_files, always_check=False)
+    patch_dist_file(dist_dir, "cablev2.js", lambda c: apply_replacements(c, CABLEV2_REPLACEMENTS), modified_files, always_check=False)
+    patch_dist_file(dist_dir, "remote/signInCallback.js", lambda c: apply_replacements(c, SIGN_IN_CALLBACK_REPLACEMENTS), modified_files, always_check=False)
+    patch_dist_file(dist_dir, "remote/sshPrompts.js", lambda c: apply_replacements(c, SSH_PROMPTS_REPLACEMENTS), modified_files, always_check=False)
+    patch_dist_file(dist_dir, "remote/disconnectedPage.js", lambda c: apply_replacements(c, DISCONNECTED_PAGE_REPLACEMENTS), modified_files, always_check=False)
 
 
 def patchSwarmSidecar():
-    """汉化内置的 Swarm 集群协作看板 (Swarm Board UI)"""
+    """汉化内置的 Swarm 集群协作看板 (Swarm Board UI 及插件元数据)"""
     candidate_paths = [
         os.path.expanduser("~/.gemini/antigravity/builtin/plugins/swarm/sidecars/swarm_board"),
         os.path.expanduser("~/.gemini/config/plugins/swarm/sidecars/swarm_board"),
@@ -927,8 +1508,10 @@ def patchSwarmSidecar():
     for sb_dir in candidate_paths:
         if not os.path.exists(sb_dir):
             continue
-        for filename, replacements, log_success in SWARM_SIDECAR_PATCHES:
-            target = os.path.join(sb_dir, filename)
+        for entry in SWARM_SIDECAR_PATCHES:
+            filename, replacements, log_success = entry[0], entry[1], entry[2]
+            sentinel_zh = entry[3] if len(entry) > 3 else ""
+            target = os.path.normpath(os.path.join(sb_dir, *filename.split("/")))
             if not os.path.exists(target):
                 continue
             try:
@@ -940,8 +1523,15 @@ def patchSwarmSidecar():
                     backup_target = target + ".bak"
                     if not os.path.exists(backup_target):
                         shutil.copy2(target, backup_target)
-                    if filename.endswith(".js"):
-                        chk_fd, chk_path = tempfile.mkstemp(suffix=".js", prefix="swarm_chk_")
+                    elif sentinel_zh and sentinel_zh not in original:
+                        # Upstream replaced the file with a fresh unlocalized version; refresh stale .bak
+                        with open(backup_target, "r", encoding="utf-8", errors="replace") as bf:
+                            old_bak = bf.read()
+                        if old_bak != original:
+                            shutil.copy2(target, backup_target)
+                    if filename.endswith((".js", ".mjs")):
+                        ext = ".mjs" if filename.endswith(".mjs") else ".js"
+                        chk_fd, chk_path = tempfile.mkstemp(suffix=ext, prefix="swarm_chk_")
                         try:
                             with os.fdopen(chk_fd, "w", encoding="utf-8") as tf:
                                 tf.write(updated)
@@ -954,6 +1544,12 @@ def patchSwarmSidecar():
                                 os.remove(chk_path)
                             except OSError:
                                 pass
+                    elif filename.endswith(".json"):
+                        try:
+                            json.loads(updated)
+                        except ValueError as je:
+                            print(f"[!] Swarm board {filename} JSON check failed; skipping write: {je}")
+                            continue
                     with open(target, "w", encoding="utf-8") as f:
                         f.write(updated)
                 if log_success:
@@ -1000,6 +1596,9 @@ def broadcast_cdp(script_dir):
             + "        window.__antigravity_reload_i18n = function(nextDict) { var next = (nextDict && typeof nextDict === 'object') ? nextDict : window.__ANTIGRAVITY_I18N_DATA__; window.__ANTIGRAVITY_I18N_DATA__ = next; if (_liveInst && typeof _liveInst.reload === 'function') _liveInst.reload(next); };\n"
             + "        window.__antigravity_translateWholePage = function() { if (_liveInst && typeof _liveInst.refresh === 'function') _liveInst.refresh(); };\n"
             + "        window.__antigravity_getTranslatedText = function(text, ctx) { return (_liveInst && typeof _liveInst.translateText === 'function') ? _liveInst.translateText(text, ctx) : text; };\n"
+            + "        window.__antigravity_enable_miss_sampler = function(on) { return (_liveInst && typeof _liveInst.enableMissSampler === 'function') ? _liveInst.enableMissSampler(on) : false; };\n"
+            + "        window.__antigravity_dump_missed = function() { return (_liveInst && typeof _liveInst.dumpMissed === 'function') ? _liveInst.dumpMissed() : []; };\n"
+            + "        window.__antigravity_clear_missed = function() { if (_liveInst && typeof _liveInst.clearMissed === 'function') _liveInst.clearMissed(); };\n"
             + "        window.__antigravity_cleanup_i18n = function() { if (_liveInst && typeof _liveInst.stop === 'function') _liveInst.stop(); window.__antigravity_i18n_runner_active = false; };\n"
             + "    }\n"
             + "}\n"
@@ -1416,27 +2015,6 @@ def _create_synthetic_dist_fixture(dist_dir):
             "}\n"
             "exports.showContextMenu = showContextMenu;\n"
         ),
-        "computer/hud.js": (
-            "const hudHtml = `<!doctype html><html><head><title>AGY Desktop HUD</title></head><body><div id=\"status\">AGY is controlling your computer</div><button id=\"stop\" type=\"button\">Stop</button><button id=\"resume\" type=\"button\">Resume</button></body></html>`;\n"
-            "function updateEndButton(end, stopped) {\n"
-            "    if (stopped) { end.textContent = 'Stopped'; } else { end.textContent = 'Stop'; }\n"
-            "}\n"
-            "const hudWindowOptions = { title: 'AGY Desktop HUD' };\n"
-            "exports.hudHtml = hudHtml;\n"
-            "exports.updateEndButton = updateEndButton;\n"
-            "exports.hudWindowOptions = hudWindowOptions;\n"
-        ),
-        "computer/hudState.js": (
-            "function formatHudStatus(state, name) {\n"
-            "    if (state === 'takeover') return 'You took over — agent stopped';\n"
-            "    if (state === 'stopped') return 'Agent stopped';\n"
-            "    if (state === 'idle') return 'Agent idle';\n"
-            "    if (state === 'bg_app') return `AGY working in ${name} (background)`;\n"
-            "    if (state === 'bg') return 'AGY working in the background';\n"
-            "    return 'AGY is controlling your computer';\n"
-            "}\n"
-            "exports.formatHudStatus = formatHudStatus;\n"
-        ),
     }
     for rel_path, content in files.items():
         full_path = os.path.join(dist_dir, *rel_path.split("/"))
@@ -1515,8 +2093,9 @@ def restore_pristine_client(resources_dir, dry_run=False):
             if os.path.exists(lf):
                 print(f"[✓] [Dry-Run] Would remove live hot-reload file: {lf}")
         for sb_dir in swarm_candidates:
-            for fname in ("index.html", "app.js", "hive.js"):
-                bak_file = os.path.join(sb_dir, fname + ".bak")
+            for entry in SWARM_SIDECAR_PATCHES:
+                fname = entry[0]
+                bak_file = os.path.normpath(os.path.join(sb_dir, *fname.split("/"))) + ".bak"
                 if os.path.exists(bak_file):
                     print(f"[✓] [Dry-Run] Would restore Swarm board backup: {bak_file}")
         print("[*] [Dry-Run] 还原预检完成，未修改任何正式文件。")
@@ -1538,8 +2117,9 @@ def restore_pristine_client(resources_dir, dry_run=False):
     for sb_dir in swarm_candidates:
         if not os.path.exists(sb_dir):
             continue
-        for fname in ("index.html", "app.js", "hive.js"):
-            target_file = os.path.join(sb_dir, fname)
+        for entry in SWARM_SIDECAR_PATCHES:
+            fname = entry[0]
+            target_file = os.path.normpath(os.path.join(sb_dir, *fname.split("/")))
             bak_file = target_file + ".bak"
             if os.path.exists(bak_file):
                 shutil.copy2(bak_file, target_file)

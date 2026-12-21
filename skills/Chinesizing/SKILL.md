@@ -216,6 +216,21 @@ description: Electron 桌面端软件深度汉化、解包逆向、防崩溃与�
 
 ---
 
+### 🔴 教训十一：多源子帧漏注、URL 白名单误杀与 SSH 远程窗口失配
+- **规章死线**：使用 `isAllowedI18nUrl(url, wc)` 白名单精确放行本地 Hub、`_isRemoteWc(wc)` 同源 SSH 动态端口、`plugin://`、`agy-mcp-app://a-`，排除 `agy-mcp-app://h-`、`/auth/callback`、`about:`/`devtools:`/`chrome:`/`chrome-extension:`/`data:`/`blob:`/`javascript:` 及第三方 `https:`；通过 `did-frame-finish-load`、`did-frame-navigate` 缓存重置与 `framesInSubtree` 广播覆盖子帧。详见 [deep_ui_and_plugins.md](./references/deep_ui_and_plugins.md)。
+
+---
+
+### 🔴 教训十二：深层 UI 状态漏听、Shadow DOM 断链、宽排除误伤与缓存串味
+- **规章死线**：`OBSERVED_ATTRIBUTES` 须覆盖展开/显隐/禁用状态、`data-slot$="-content"` 与 `PURE_LABEL_PRESENCE`；全部祖先遍历统一走 `parentOrHost`（禁用裸 `parentNode`）；排除/UI/正文类正则强制词边界；缓存键附带上下文位掩码（`CTX_EXCLUDED`/`CTX_PROSE`/`CTX_UI`）；原值一律通过 `getOriginalAttribute()` 读取。详见 [deep_ui_and_plugins.md](./references/deep_ui_and_plugins.md)。
+
+---
+
+### 🔴 教训十三：热重载耦合、调度饥饿、Sidecar 备份污染与协议前缀误译
+- **规章死线**：拆分 `_lastDataMtime`（轻量重载）与 `_lastRunnerMtime`（先过 `vm.Script` 校验）；`drainBudget` 引入突发让步上限（`MUTATION_BURST_LIMIT = 8`）与正则 2 字符前缀分桶 + LRU（`RULE_CACHE_LIMIT = 512`）；Sidecar 备份启用 `sentinel_zh` 防已汉化覆盖；**严禁翻译协议错误前缀**（如 `APP_DENIED:`、`APP_NEEDS_PERMISSION:`、`NO_STREAMS:`、`SIDECAR_MISSING:`）；词库剔除调试 `toolSummary` 与截断 Markdown，正则禁用嵌套量词与 `g`/`y` flag。详见 [deep_ui_and_plugins.md](./references/deep_ui_and_plugins.md)。
+
+---
+
 ## 自动化深度探测技术 (Automated Probing Tooling)
 
 在面对含有几十个 Tab、嵌套弹窗、复杂受控组件的现代 SPA 时，仅靠人工肉眼极易发生缺漏。**必须建立基于 Chrome DevTools Protocol (CDP) 的全自动巡检体系**：
@@ -225,7 +240,9 @@ description: Electron 桌面端软件深度汉化、解包逆向、防崩溃与�
 2. **全树未汉化文本提取器**：
    使用 `document.createTreeWalker(root, NodeFilter.SHOW_TEXT)` 结合正则 `/[a-zA-Z]/ && !/[\u4e00-\u9fa5]/`，自动过滤代码块、Token、邮箱与 URL，将所有可见英文字符串一键导出；
 3. **属性深度覆盖**：
-   同步探测 `[placeholder]`, `[title]`, `[aria-label]`, `[alt]` 等属性，确保无死角汉化。
+   同步探测 `[placeholder]`, `[title]`, `[aria-label]`, `[alt]`, `[label]`, `[aria-placeholder]`, `[aria-roledescription]`, `[aria-valuetext]` 等属性，确保无死角汉化；
+4. **默认关闭的漏翻采样器**：
+   排查深层动态界面时，通过控制台按需调用 `window.__antigravity_enable_miss_sampler(true)`，复现界面后用 `window.__antigravity_dump_missed()` 导出未命中文本（上限 `2000`，自动过滤排除区/正文/中文/数字/URL），完成后调用 `window.__antigravity_clear_missed()` 并关闭，零日常性能开销。
 
 ---
 
@@ -248,10 +265,10 @@ flowchart TD
 
 | 阶段 | 核心任务 | 自检标准与安全红线 |
 | :--- | :--- | :--- |
-| **1. 备份** | 复制官方原始包 | 必须确保 `app.asar.bak` 完整存在于资源目录 |
+| **1. 备份** | 复制官方原始包 | 必须确保 `app.asar.bak` 完整存在于资源目录；Sidecar 备份通过 `sentinel_zh` 防止已汉化文件覆盖 `.bak` |
 | **2. 字典** | 构建正反双向词典 | `i18n_data.json` 纯合法 JSON；收集受控组件 `reverse_map`；拆解嵌套标签切片文本 |
 | **3. 逻辑** | 编写 `i18n_runner.js` | 限时分批调度 + 子树剪枝；`WeakMap` 源文/版本追踪与纯值比对自愈（禁用 `WeakSet` 阻断）；`LiveI18n.start` 隔离接口与宿主键桥双模式 |
-| **4. 主进程** | 挂载全生命周期 | 在 `main.js` 注册 `app.on('web-contents-created')`，并在 `utils.js` 显式绑定；监听 `resources/i18n_live.*` |
+| **4. 主进程** | 挂载全生命周期 | 在 `main.js` 注册 `app.on('web-contents-created')`，并在 `utils.js` 显式绑定；启用 `isAllowedI18nUrl` 子帧白名单、`_lastDataMtime`/`_lastRunnerMtime` 双通道监听与 `vm.Script` 预校验 |
 | **5. 门禁** | 语法与等价检查 | 执行 `python scripts/sync_to_github.py --dry-run`（涵盖 `node --check`、`vm.Script`、`test_rule_parity.js`、`--offline --dry-run`），退出码必须为 0 |
 | **6. 沙箱** | 模拟打包解包 | 使用 `--offline --dry-run` 或沙箱复制验证，绝不污染正式环境 `app.asar.bak` |
 | **7. 部署** | 原子替换 | `app.asar` 与 `app.asar.unpacked`（含 `icon.ico`）必须同时且同名替换；卸载使用 `--restore` |

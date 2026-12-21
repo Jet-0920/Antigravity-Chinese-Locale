@@ -238,7 +238,7 @@
     "Claude and GPT models": "Claude 与 GPT 系列模型",
     "Weekly Limit Remaining": "本周剩余可用额度",
     "Five Hour Limit Remaining": "5 小时滑动窗口剩余额度",
-    "Configure default behaviors, skills, and MCP servers.": "配置全局默认行为、扩展技能库 (Skills) 与 MCP 服务端。",
+    "Configure default behaviors, skills, and MCP servers.": "配置全局默认行为、扩展技能库 (Skills) 与 MCP 服务。",
     "Token Usage": "Token 占用",
     "The breakdown below shows token usage from customizations like skills, rules, and MCP. If the budget is exceeded, large customizations will be truncated automatically.": "下表明细展示了技能、规则与 MCP 等自定义扩展的 Token 占用。当超出预算上限时，大型扩展内容将被自动截断。",
     "Mcp Tools": "MCP 工具",
@@ -301,13 +301,13 @@
     "Automatically prompt you to restart the app when a new update is available. When disabled, you can check for updates manually from the app menu.": "有新版本可用时自动提示您重启应用。禁用后，您仍可在应用菜单中手动检查更新。",
     "Check for updates automatically": "自动检查更新",
     "Automatically check for updates": "自动检查更新",
-    "Installed MCP Servers": "已安装的 MCP 服务器",
+    "Installed MCP Servers": "已安装的 MCP 服务",
     "Add MCP": "添加 MCP",
     "Add MCP +": "添加 MCP +",
-    "Refresh MCP servers": "刷新 MCP 服务器",
+    "Refresh MCP servers": "刷新 MCP 服务",
     "Delete server": "删除服务器",
     "Build With Google Plugins": "Google 官方生态插件",
-    "Browse and enable plugins from the Build With Google catalog.": "浏览并启用 Build With Google 目录中的扩展插件。",
+    "Browse and enable plugins from the Build With Google catalog.": "浏览并启用 Google 官方生态插件目录中的扩展插件。",
     "Customize": "自定义配置",
     "tools enabled": "个工具已启用",
     "tool enabled": "个工具已启用",
@@ -395,7 +395,7 @@
     "Medium": "中",
     "Low": "低",
     "Running": "运行中",
-    "Changes the base URL on each extension page. You must restart Antigravity to use the new marketplace after changing this value.": "修改每个扩展插件页面的基础 URL。更改此值后，您必须重启 Antigravity 才能使用新的扩展市场。",
+    "Changes the base URL on each extension page. You must restart Antigravity to use the new marketplace after changing this value.": "修改每个扩展插件页面的基础 URL。更改此值后，您必须重启 Antigravity 才能使用新的插件市场。",
     "Changes the base URL for marketplace search results. You must restart Antigravity to use the new marketplace after changing this value.": "修改插件市场搜索结果的基础 API 仓库 URL。更改此值后，您必须重启 Antigravity 才能生效。",
     "Google AI Pro": "Google AI 专业版",
     "Google AI Ultra": "Google AI 旗舰版",
@@ -436,7 +436,7 @@
     "Workspace settings have moved": "工作区设置已迁移",
     "Workspace settings have moved to the Advanced section of General settings.": "工作区设置已移至常规设置的“高级”部分。",
     "Open MCP Config": "打开 MCP 配置",
-    "No MCP servers installed": "未安装任何 MCP 服务器",
+    "No MCP servers installed": "未安装任何 MCP 服务",
     "Use Add MCP to browse the store, or add a custom server via the MCP config.": "使用“添加 MCP”浏览商店，或通过 MCP 配置文件添加自定义服务器。",
     "No token data available.": "暂无 Token 统计数据。",
     "Not Signed In": "未登录",
@@ -515,6 +515,14 @@
     "Workspace": "工作区",
     "Create Project": "创建项目",
     "New Remote Project": "新建远程项目",
+    "No remote projects": "暂无远程项目",
+    "GitHub Repositories": "GitHub 仓库",
+    "Search Repositories...": "搜索仓库...",
+    "Search Repositories…": "搜索仓库…",
+    "Missing a repository? Configure on GitHub": "缺少仓库？前往 GitHub 配置",
+    "Missing a repository?": "缺少仓库？",
+    "Configure on GitHub": "前往 GitHub 配置",
+    "Set up my environment": "配置我的环境",
     "Command Palette": "命令面板",
     "Maximize": "最大化",
     "Built-in Browser": "内置浏览器",
@@ -593,7 +601,7 @@
     "Automatically migrate legacy workflows to modern skills across global and workspace configurations. Scans for existing workflows, creates target SKILL.md files, and safely archives old workflow files.": "自动将全局和工作区配置中的旧版工作流迁移为现代 Skills 规范。扫描现有工作流，生成对应的 SKILL.md 文件并安全归档旧文件。",
     "Comprehensive guide and reference for the Antigravity Customization System. Use to explain how customizations work, their loading priority, discovery mechanisms, and to guide the creation of skills, rules, plugins, hooks, and MCP servers.": "Antigravity 自定义系统的完整指南与参考。用于阐释自定义项的工作机制、加载优先级、发现规则，并指导创建技能 (Skills)、规则 (Rules)、插件 (Plugins)、钩子 (Hooks) 与 MCP 服务。",
     "Discover UI plugin panels relevant to the current task and surface a one-click pill in chat to open (toggle) them in the side pane. Use when a running UI plugin's panel would help with what the user is doing, or right after the user enables a new UI plugin pane and a shortcut to open it is handy.": "自动发现与当前任务相关的 UI 插件面板，并在对话中提供一键展开/折叠对应侧边栏的便捷胶囊按钮。",
-    "How to manage and create plugins - namespaced bundles of skills, agents, rules, MCP servers and hooks that install, enable and disable as a single unit. Use this skill when the user wants to enable, disable, install or uninstall a plugin, when they want to create a new plugin, or when a new customization should be packaged into a plugin rather than left loose. Also triggered by the /plugin slash command. Don't use for the underlying customization system itself - discovery roots, loading priority, or authoring a standalone skill, agent, rule, hook or MCP server outside a plugin; see the customizations guide skill for those.": "插件管理与创建指南：将技能 (Skills)、智能体 (Agents)、规则 (Rules)、MCP 服务与钩子 (Hooks) 打包为独立命名空间的插件单元进行安装、启用与禁用。",
+    "How to manage and create plugins - namespaced bundles of skills, agents, rules, MCP servers and hooks that install, enable and disable as a single unit. Use this skill when the user wants to enable, disable, install or uninstall a plugin, when they want to create a new plugin, or when a new customization should be packaged into a plugin rather than left loose. Also triggered by the /plugin slash command. Don't use for the underlying customization system itself - discovery roots, loading priority, or authoring a standalone skill, agent, rule, hook or MCP server outside a plugin; see the customizations guide skill for those.": "插件管理与创建指南：将技能 (Skills)、智能体 (Agents)、规则 (Rules)、MCP 服务与钩子 (Hooks) 打包为独立命名空间的插件单元，进行安装、启用、禁用与卸载。",
     "How to render rich interactive HTML widgets inline in the chat or as standalone artifacts. Use this skill when you want to show the user diagrams, data visualizations, interactive controls, educational walkthroughs, or any rich visual content beyond plain text and markdown.": "富交互 HTML 小组件渲染指南：在聊天中内联呈现或作为独立制品展示图表、数据可视化、交互式控件与教学演练。",
     "Interactive guide to design and create a scheduled background automation. Use this skill when the user wants to create an automated or recurring scheduled task (e.g. \"summarize my emails every morning\", \"every Monday send me a to-do list\"). Also triggered by the /automation slash command.": "定时与后台自动化任务交互式创建指南：用于设计周期性运行的自动化任务（如“每天早上总结邮件”、“每周一生成待办列表”等）。",
     "Provides a comprehensive guide, quick reference, and sitemap for Google Antigravity (AGY), including the Antigravity CLI (agy), Antigravity 2.0, Antigravity IDE, Python SDK, slash commands, keybindings, and customizations (skills, rules, MCP, sidecars). Activate this skill when the user asks questions about how to use, configure, or customize Antigravity, AGY, the agy CLI, the Antigravity IDE, or Antigravity 2.0.": "Google Antigravity (AGY) 权威综合指南与全景速查手册：涵盖 CLI、2.0 桌面端、IDE、Python SDK、斜杠指令、快捷键及各项自定义系统。",
@@ -646,7 +654,7 @@
     "Uninstall": "卸载",
     "Enable": "启用",
     "Disable": "禁用",
-    "Active": "活跃",
+    "Active": "活跃中",
     "Configure": "配置",
     "Update": "更新",
     "Plugin": "插件",
@@ -689,7 +697,7 @@
     "Databricks skills for the CLI, Apps, Lakebase, Model Serving, Lakeflow Jobs, Spark Declarative Pipelines, Declarative Automation Bundles (DABs), and classic-to-serverless migration.": "Databricks 全套技能：CLI、Apps、Lakebase、模型服务、Lakeflow 任务、Spark 声明式流水线、声明式自动化捆绑包 (DAB) 以及向 Serverless 架构迁移。",
     "Search Intercom conversations, contacts, and companies, spot support trends, and install the Intercom Messenger with secure identity verification.": "搜索 Intercom 对话、联系人与公司，洞察客户支持趋势，并通过安全身份验证安装 Intercom Messenger 聊天组件。",
     "SEO workflows on live Semrush data: keyword research, site audits, backlinks, competitor, traffic and market analytics, PPC, and AI brand visibility.": "基于 Semrush 实时数据的专业 SEO 工作流：关键词调研、网站审计、外链分析、竞品分析、流量与市场洞察、PPC 广告及 AI 品牌曝光度分析。",
-    "Search and read your Wispr Flow meeting notes, transcripts, scratchpad notes, and calendar events. Read-only access to your own account.": "搜索和读取您的 Wispr Flow 会议记录、文字速记、便签笔记与日历事件。安全只读访问个人账户。",
+    "Search and read your Wispr Flow meeting notes, transcripts, scratchpad notes, and calendar events. Read-only access to your own account.": "搜索和读取您的 Wispr Flow 会议记录、文字速记、便签笔记与日历事件。安全只读访问个人账号。",
     "Build Wix apps and headless sites, and manage Wix stores, bookings, CMS and more, with Wix CLI skills and the official Wix MCP server.": "借助 Wix CLI 技能与官方 Wix MCP 服务，构建 Wix 应用和 Headless 无头站点，管理 Wix 商店、在线预约、CMS 等。",
     "Build, publish, and manage WordPress.com and Jetpack-connected sites. Draft posts, edit blocks, check traffic stats, moderate comments, and manage plugins.": "构建、发布和管理 WordPress.com 及 Jetpack 关联站点。起草文章、编辑 Gutenberg 区块、查看流量统计、审核评论以及管理插件。",
     "Investigate production issues with real Dynatrace data: problems and root causes, logs, metrics, traces, and vulnerabilities, via skills and the MCP server.": "通过技能与 MCP 服务使用真实 Dynatrace 数据调查生产问题：故障根因定位、日志、指标、链路追踪及漏洞分析。",
@@ -725,13 +733,13 @@
     "Science Plugin": "科学研究插件",
     "A collection of extensions (e.g. skills) for scientific research tasks, spanning genomics, structural biology, cheminformatics, scientific literature, and more.": "一套面向科学研究任务的扩展合集（如技能），涵盖基因组学、结构生物学、化学信息学、科学文献等领域。",
     "Each extension provides structured instructions, scripts, and resources that extend Antigravity's capabilities for specialized scientific tasks.": "每个扩展都提供结构化的指令、脚本与资源，以扩展 Antigravity 处理特定科研任务的能力。",
-    "We use the uv package manager to handle dependencies. The first time you trigger an extension in the Science Plugin, the agent will ask for approval to install uv , and then proceed to respond to your scientific query / task. We recommend restarting Antigravity after this first time installation.": "本插件使用 uv 包管理器来高效处理环境依赖。当您首次在 Science 插件中触发某项扩展时，智能体将请求批准安装 uv，随后继续响应您的科学探索与科研任务。首次安装完成后建议重启 Antigravity。",
+    "We use the uv package manager to handle dependencies. The first time you trigger an extension in the Science Plugin, the agent will ask for approval to install uv , and then proceed to respond to your scientific query / task. We recommend restarting Antigravity after this first time installation.": "本插件使用 uv 包管理器来高效处理环境依赖。当您首次在 科学研究插件中触发某项扩展时，智能体将请求批准安装 uv，随后继续响应您的科学探索与科研任务。首次安装完成后建议重启 Antigravity。",
     "We use the uv package manager to handle dependencies. The first time you trigger an extension in the Science Plugin, the agent will ask for approval to install uv, and then proceed to respond to your scientific query / task. We recommend restarting Antigravity after this first time installation.": "我们使用 uv 包管理器来管理环境依赖。首次在科学插件中触发扩展时，智能体将请求权限安装 uv，随后继续响应您的科学探索与分析任务。建议在首次安装完成后重启 Antigravity。",
     "Some skills, such as AlphaGenome, require an API key to function. Others, such as ClinVar and OpenAlex, benefit from an API key to unlock higher rate limits but are still functional without one. The agent should prompt you to obtain the API key and guide you through writing in the correct location. However, if you would rather do this yourself, you can run a command like this in your terminal:": "部分技能（如 AlphaGenome）需要 API 密钥才能正常工作。其他技能（如 ClinVar 和 OpenAlex）虽然可在无密钥下使用，但配置密钥后能解锁更高的请求频率上限。智能体会在需要时提示您获取密钥并指导填写到正确路径。若您希望手动配置，可在终端中执行如下命令：",
     "If you want to customize an existing extension or create a new extension of your own, you should not modify the files inside the Science Plugin installation directory, as your changes will be overwritten whenever the Science Plugin is updated. Instead, place your custom or modified extensions elsewhere, e.g. skills can be placed in your personal skills directory:": "如果您希望自定义现有扩展或创建自己的新扩展，请勿直接修改科学插件安装目录中的文件，因为插件更新时修改将被覆盖。建议将自定义或修改后的扩展存放在外部，例如可将技能放置在个人技能目录中：",
-    "If you want to customize an existing extension or create a new extension of your own, you should not modify the files inside the Science Plugin installation directory, as your changes will be overwritten whenever the Science Plugin is updated. Instead, place your custom or modified extensions elsewhere, e.g.": "如果您希望自定义现有扩展或创建自己的新扩展，请勿直接修改 Science 插件安装目录中的文件，因为插件更新时修改将被覆盖。建议将自定义或修改后的扩展存放在外部，例如：",
+    "If you want to customize an existing extension or create a new extension of your own, you should not modify the files inside the Science Plugin installation directory, as your changes will be overwritten whenever the Science Plugin is updated. Instead, place your custom or modified extensions elsewhere, e.g.": "如果您希望自定义现有扩展或创建自己的新扩展，请勿直接修改 科学研究插件安装目录中的文件，因为插件更新时修改将被覆盖。建议将自定义或修改后的扩展存放在外部，例如：",
     "skills can be placed in your personal skills directory:": "技能可以存放在您的个人技能目录中：",
-    "You can find examples of Science Plugin use cases, including demos, at": "您可以在官方案例库中查看 Science 插件的使用示例与演示案例：",
+    "You can find examples of Science Plugin use cases, including demos, at": "您可以在官方案例库中查看 科学研究插件的使用示例与演示案例：",
     "Read and write your Google Docs. Summarize any doc from its link, draft proposals and announcements in a new doc, and reply to and resolve open comments.": "读取并编写 Google 文档。通过链接总结任何文档，在新建文档中起草提案和公告，以及回复和处理未决批注。",
     "/gdocs": "/gdocs (Google 文档管理)",
     "Summarize this design doc and list the open questions": "总结此设计文档并列出未决问题",
@@ -928,8 +936,8 @@
     "Official Knowledge Base": "官方权威知识库",
     "License & Disclaimer": "许可协议与免责声明",
     "📚 Official Knowledge Base": "📚 官方权威知识库",
-    "If you want to customize an existing extension or create a new extension of your own, you should not modify the files inside the Science Plugin installation directory, as your changes will be overwritten whenever the Science Plugin is updated. Instead, place your custom or modified extensions elsewhere, e.g. skills can be placed in your:": "如果您希望自定义现有扩展或创建自己的新扩展，请勿直接修改 Science 插件安装目录中的文件，因为插件更新时修改将被覆盖。建议将自定义或修改后的扩展存放在外部，例如可将 skills 放置在个人技能目录中：",
-    "You can find examples and walk-throughs of using the Science Plugin at the official showcase:": "您可以在官方案例库中查看 Science 插件的使用示例与演示案例：",
+    "If you want to customize an existing extension or create a new extension of your own, you should not modify the files inside the Science Plugin installation directory, as your changes will be overwritten whenever the Science Plugin is updated. Instead, place your custom or modified extensions elsewhere, e.g. skills can be placed in your:": "如果您希望自定义现有扩展或创建自己的新扩展，请勿直接修改 科学研究插件安装目录中的文件，因为插件更新时修改将被覆盖。建议将自定义或修改后的扩展存放在外部，例如可将 skills 放置在个人技能目录中：",
+    "You can find examples and walk-throughs of using the Science Plugin at the official showcase:": "您可以在官方案例库中查看 科学研究插件的使用示例与演示案例：",
     "Copyright 2026 Google LLC": "版权所有 2026 Google LLC",
     "The android skills command provides an official channel to discover, install, update, and manage recommended skills.": "android skills 命令提供官方标准渠道来发现、安装、更新和管理推荐技能。",
     "Skills installed with this command are preserved even if the Antigravity Android Plugin is uninstalled.": "即使卸载了 Antigravity 的 Android 插件，使用此命令安装的技能也不会被自动移除。",
@@ -1028,7 +1036,7 @@
     "Override feature environment": "覆盖功能环境",
     "Feature Environment Override": "功能环境覆盖重写",
     "Reset overrides": "重置覆盖项",
-    "Find plugins - bundles of skills, agents, MCP servers, UI extensions and more, and install them in one click.": "发现由技能、智能体、MCP 服务器、UI 扩展等组成的插件包，支持一键安装。",
+    "Find plugins - bundles of skills, agents, MCP servers, UI extensions and more, and install them in one click.": "发现由技能、智能体、MCP 服务、UI 扩展等组成的插件包，支持一键安装。",
     "No plugins available.": "暂无可用插件。",
     "Failed to add plugin.": "添加插件失败。",
     "Failed to delete plugin.": "删除插件失败。",
@@ -1155,7 +1163,7 @@
     "Download Diagnostics": "下载诊断信息",
     "Restart Main Language Server": "重启主语言服务器",
     "Copy Conversation Markdown": "复制会话 Markdown",
-    "Refresh gcert Credentials": "刷新 gcert 凭证",
+    "Refresh gcert Credentials": "刷新 gcert 凭据",
     "Terminal: Add to Chat": "终端：添加到对话",
     "Archive / Restore": "归档 / 恢复",
     "Find in Conversation": "在会话中查找",
@@ -1164,9 +1172,6 @@
     "Stop Voice Recording": "停止语音录制",
     "Mute Voice Mic": "静音语音麦克风",
     "Mute Voice Speaker": "静音语音扬声器",
-    "Deploy updated localization to production": "部署更新的汉化配置到生产环境",
-    "Check asar structure of new version": "检查新版本的 asar 封包结构",
-    "Search text in files": "在文件中搜索文本",
     "See all": "查看全部",
     "See less": "收起",
     "No background tasks": "暂无后台任务",
@@ -1174,221 +1179,7 @@
     "Links": "链接",
     "Modified Files": "已修改文件",
     "Uploads": "上传文件",
-    "Deploy Chinese localization": "部署简体中文汉化",
-    "Deploy Chinese Localization": "部署简体中文汉化",
-    "Deploy updated localization": "部署更新后的汉化",
-    "Deploy updated localization package": "部署 最新汉化包",
-    "Check Antigravity process": "检查 Antigravity 进程",
-    "Check running processes": "检查 运行中的进程",
-    "Check DevToolsActivePort": "检查 DevToolsActivePort",
-    "Check resources folder files": "检查 资源文件夹文件",
-    "Check bin directory": "检查 bin 目录",
-    "Check app-update.yml": "检查 app-update.yml",
-    "Inspect registerWindowWebContents": "检查 registerWindowWebContents",
-    "Inspect menu and tray": "检查菜单与托盘",
-    "Inspect tray definition": "检查托盘定义",
-    "Inspect dist files": "检查 dist 目录文件",
-    "Diff old and new frontend strings": "对比新旧前端文本字符串",
-    "Filter UI candidates": "筛选 UI 候选词条",
-    "Analyze new features": "分析新增功能特性",
-    "Extract short UI phrases": "提取 short UI phrases",
-    "Inspect more UI items": "检查 more UI items",
-    "Generate new translations": "生成新词条翻译",
-    "Merge all new translations": "合并所有新翻译",
-    "Verify live client status": "验证 活动客户端状态",
-    "Verify targets from user images": "验证 用户截图中的对应目标",
-    "Clean temp scripts": "清理 临时脚本",
-    "Clean temporary test scripts": "清理 临时测试脚本",
-    "Clean up scratch files": "清理 临时工作文件",
-    "Trace overview sections in frontend": "追踪 前端概览面板分节",
-    "Trace background tasks item rendering": "追踪 后台任务项渲染逻辑",
-    "Find backgroundTasks component": "Find 后台任务组件",
-    "Inspect Szc definition": "检查 Szc definition",
-    "Find Szc declaration": "查找 Szc 变量声明",
-    "Find Rzc declaration": "查找 Rzc 变量声明",
-    "Extract all tool summaries from transcript": "提取会话中的全部任务概要",
-    "Verify new updates": "验证新版本更新汉化",
-    "Add UTF-8 output reconfigure for Windows": "为 Windows 添加 UTF-8 输出重置配置",
-    "Add error texts to dictionary": "将错误文案补充至词库",
-    "Add import re": "添加 import re 模块导入",
-    "Apply batch update to dictionary": "批量更新词库字典",
-    "Apply teamwork and boost translations": "应用团队协作与强化模式汉化",
-    "Check Antigravity resources folder status": "检查 Antigravity 资源文件夹状态",
-    "Check Antigravity version": "检查 Antigravity version",
-    "Check CDP pages": "检查 CDP pages",
-    "Check CDP targets": "检查 CDP targets",
-    "Check active CDP port": "检查 active CDP port",
-    "Check active CDP port and pages": "检查活跃的 CDP 调试端口与页面列表",
-    "Check active CDP port and targets": "检查 active CDP port and targets",
-    "Check antigravity installation path": "检查 antigravity installation path",
-    "Check browser/chrome keys": "检查 browser/chrome keys",
-    "Check config directory": "检查 config directory",
-    "Check emoji keys in utf-8": "检查 emoji keys in utf-8",
-    "Check environment dependencies": "检查 environment dependencies",
-    "Check extract-file parameters": "检查 extract-file parameters",
-    "Check git status": "检查 git status",
-    "Check git version": "检查 git version",
-    "Check hex ord of characters in json": "检查 hex ord of characters in json",
-    "Check if Chinesizing skill is installed": "检查是否已安装 Chinesizing 汉化技能",
-    "Check if DevToolsActivePort exists": "检查 DevToolsActivePort 文件是否存在",
-    "Check if injection needles match current version": "检查注入特征锚点是否匹配当前版本",
-    "Check if ~/.gemini/config exists": "检查 ~/.gemini/config 目录是否存在",
-    "Check injection needles in current asar": "检查 injection needles in current asar",
-    "Check input placeholders via CDP": "检查 input placeholders （通过 CDP）",
-    "Check node environment": "检查 node environment",
-    "Check python exception when running node": "检查 python exception when running node",
-    "Check resources after update": "检查 更新后的资源",
-    "Check resources directory after update": "检查 更新后的资源目录",
-    "Check resources folder status": "检查 资源文件夹状态",
-    "Check settings button": "检查 settings button",
-    "Check sizes of extracted js files": "检查 sizes of extracted js files",
-    "Check small tags in installed list": "检查 small tags in installed list",
-    "Check test keys and regexes": "检查 test keys and regexes",
-    "Check test plugins in UTF-8": "检查 test plugins in UTF-8",
-    "Clean up temp files": "清理 temp files",
-    "Clean up temporary files": "清理 临时文件",
-    "Clean up temporary inspection files": "清理 temporary inspection files",
-    "Clean up temporary scratch files": "清理 临时工作文件",
-    "Clean up temporary scripts": "清理 temporary scripts",
-    "Click plugin and inspect detail": "点击插件并查看详情",
-    "Clone antigravity-chinese-locale repository": "克隆 antigravity-chinese-locale repository",
-    "Copy Chinesizing skill to global skills folder": "复制 Chinesizing skill to global skills folder",
-    "Create deep_audit.js script": "创建 deep_audit.js script",
-    "Create deep_audit_v2.js": "创建 deep_audit_v2.js",
-    "Create skills directory in ~/.gemini/config/skills": "创建 skills directory in ~/.gemini/config/skills",
-    "Create update_dict.py": "创建 update_dict.py",
-    "Create update_dict_v2.py script": "创建 update_dict_v2.py script",
-    "Deep scan customizations": "深度扫描自定义扩展项",
-    "Delete verify script": "删除 verify script",
-    "Deploy Chinese localization with customizations support": "部署支持自定义扩展的中文汉化",
-    "Deploy Chinese localization with extension detail support": "部署支持扩展详情的中文汉化",
-    "Deploy Chinese localization with full marketplace detail support": "部署支持完整插件市场详情的中文汉化",
-    "Deploy Chinese localization with native tray & menu patch": "部署支持原生托盘与菜单补丁的中文汉化",
-    "Deploy Chinese localization with teamwork & boost support": "部署支持多智能体协作与深度思考的中文汉化",
-    "Deploy chinese localization": "部署简体中文汉化",
-    "Download and extract all marketplace plugins": "下载 and extract 全部市场插件",
-    "Evaluate test expression via CDP": "Evaluate test expression （通过 CDP）",
-    "Execute localization deployment": "执行汉化部署",
-    "Execute update_dict.py": "执行 update_dict.py 词典更新",
-    "Execute update_dict_v2.py": "执行 update_dict_v2.py 词典更新",
-    "Explore antigravity installation folder structure": "探查 antigravity installation folder structure",
-    "Extract all suggested prompts": "提取所有推荐提示词",
-    "Extract context around menu labels": "提取 context around menu labels",
-    "Extract package.json via asar extract-file": "提取 package.json via asar extract-file",
-    "Fetch origin and check git status": "抓取远端仓库并检查 Git 状态",
-    "Find extracted temp files": "查找解压后的临时文件",
-    "Find extracted tray file": "查找解压出的托盘图标文件",
-    "Find science README.md": "查找科学计算模块 README.md",
-    "Generate Chinese READMEs for all plugins": "为所有插件生成中文 README",
-    "Get DevToolsActivePort": "获取 DevToolsActivePort 端口",
-    "Get current page scripts": "获取当前页面脚本列表",
-    "Git pull latest changes": "执行 Git pull 拉取最新变更",
-    "Hot push to active window": "热推送至当前活动窗口",
-    "Inject via CDP": "Inject （通过 CDP）",
-    "Inspect 240-340 items": "检查 240-340 items",
-    "Inspect 340-440 items": "检查 340-440 items",
-    "Inspect README stats": "检查 README stats",
-    "Inspect X2 definition": "检查 X2 definition",
-    "Inspect active Antigravity via CDP": "检查 active Antigravity （通过 CDP）",
-    "Inspect all plugins in official and partners": "检查 all plugins in official and partners",
-    "Inspect keybindings definitions": "检查 keybindings definitions",
-    "Inspect more items": "检查 more items",
-    "Inspect page title via CDP": "检查 page title （通过 CDP）",
-    "Inspect plugin component code": "检查 plugin component code",
-    "Inspect plugin detail page": "检查 plugin detail page",
-    "Inspect plugin source text": "检查 plugin source text",
-    "Inspect plugin tabs and header": "检查 plugin tabs and header",
-    "Inspect remaining items": "检查 remaining items",
-    "Inspect resources folder": "检查 resources folder",
-    "Inspect slash command popup": "检查 slash command popup",
-    "Inspect split submenu": "检查 split submenu",
-    "Inspect x6b tab definitions": "检查 x6b tab definitions",
-    "Integrate customizations translations": "整合自定义扩展项汉化",
-    "List Antigravity resources folder": "列出 Antigravity 资源目录",
-    "List all cached plugins": "列出所有缓存的插件",
-    "List all plugins in marketplaces": "列出插件市场中的全部插件",
-    "List antigravity installation directory": "列出 Antigravity 安装目录",
-    "List bin directory": "列出 bin 目录文件",
-    "List cloned repository files": "列出克隆仓库的文件列表",
-    "List contents of antigravity dir": "列出 Antigravity 目录内容",
-    "List contents of ~/.gemini": "列出 ~/.gemini 目录内容",
-    "List contents of ~/.gemini/config": "列出 ~/.gemini/config 目录内容",
-    "List dist directory": "列出 dist 目录文件",
-    "List files in resources folder": "列出 resources 目录下的文件",
-    "List items in ~/.gemini/config": "列出 ~/.gemini/config 中的项目",
-    "List json files in marketplaces cache": "列出插件市场缓存中的 JSON 文件",
-    "List locale repo files": "列出汉化仓库文件",
-    "List markdown files in marketplaces cache": "列出插件市场缓存中的 Markdown 文件",
-    "List python scripts in scratch": "列出临时目录中的 Python 脚本",
-    "List readmes in cache": "列出缓存中的 README 文件",
-    "List references in antigravity_guide": "列出 antigravity_guide 中的参考文档",
-    "List resources directory": "列出 resources 资源目录",
-    "List resources folder contents": "列出 resources 目录内容",
-    "List scratch directory contents": "列出临时工作区目录内容",
-    "List scripts dir": "列出 scripts 目录",
-    "Log raw response and errors in probe script": "在探测脚本中记录原始响应与错误",
-    "Navigate to plugin detail": "导航至插件详情页",
-    "Patch runner with context awareness": "为执行器增加上下文感知补丁",
-    "Print Search tabs key": "打印搜索标签页键名",
-    "Print key and val repr": "打印键值表示详情",
-    "Probe input placeholders via CDP": "Probe input placeholders （通过 CDP）",
-    "Probe loaded scripts": "探测已加载的脚本",
-    "Query CDP pages": "查询 CDP 调试页面列表",
-    "Re-deploy localization package with error texts": "重新部署包含错误文本的汉化包",
-    "Read GEMINI.md": "读取 GEMINI.md 说明文档",
-    "Reload active page via CDP": "Reload active page （通过 CDP）",
-    "Remove loose files in scratch": "清理临时目录中的散落文件",
-    "Remove temporary audit scripts": "移除临时审核脚本",
-    "Remove temporary inspection scripts": "移除临时检查脚本",
     "Restore page": "恢复页面",
-    "Run final verification": "运行 final verification",
-    "Run verification on active window": "运行 verification on active window",
-    "Scan Customizations panel": "扫描 Customizations panel",
-    "Scan chat UI interactive elements": "扫描 chat UI interactive elements",
-    "Scan current DOM for untranslated text": "扫描 current DOM for untranslated text",
-    "Scan current DOM for untranslated texts": "扫描 current DOM for untranslated texts",
-    "Search Google One AI Premium official page": "搜索 Google One AI Premium official page",
-    "Search for README files in gemini folder": "在 gemini 文件夹中搜索 README 文件",
-    "Search marketplace references": "搜索 marketplace references",
-    "Search plugin text in DOM": "在 DOM 中搜索插件文本",
-    "Search quota entries in i18n data": "搜索 quota entries in i18n data",
-    "Search readme render logic": "搜索 readme render logic",
-    "Search refresh entries in i18n data": "搜索 refresh entries in i18n data",
-    "Search teamwork and boost": "搜索 teamwork and boost",
-    "Test PYTHONIOENCODING=utf-8": "测试 PYTHONIOENCODING=utf-8",
-    "Test other plugin detail": "测试 other plugin detail",
-    "Test plugin download": "测试 plugin download",
-    "Test python shell execution of npx": "测试 Python shell 执行 npx 命令",
-    "Test subprocess.run(['node', '-v']) in python": "测试 subprocess.run(['node', '-v']) in python",
-    "Test translateWholePage on Worked for": "测试 Worked for 的页面整页翻译",
-    "Trigger CDP hot reload": "触发 CDP 调试协议热重载",
-    "Trigger CDP page reload": "触发 CDP page reload",
-    "Trigger full translation": "触发 full translation",
-    "Update dictionary with missing entries": "补充词库中缺失的词条",
-    "Update known plugin READMEs": "更新 已知插件 README 文档",
-    "Verify Chinesizing skill in global directory": "验证全局目录中的 Chinesizing 技能",
-    "Verify Chinesizing skill location": "验证 Chinesizing skill location",
-    "Verify active window localization": "验证 活动窗口汉化状态",
-    "Verify resources folder contents": "验证 resources 目录内容",
-    "Verify translation after reload": "验证页面重新加载后的汉化效果",
-    "Verify updated files in resources folder": "验证 resources 目录中的已更新文件",
-    "View Chinesizing SKILL.md": "查看 Chinesizing SKILL.md",
-    "View README.md of antigravity-chinese-locale": "查看 antigravity-chinese-locale 的 README.md",
-    "View agy-customizations skill guide": "查看 agy-customizations skill guide",
-    "View antigravity guide skill": "查看 antigravity guide skill",
-    "View app.md reference": "查看 app.md reference",
-    "View skills guide document": "查看 skills guide document",
-    "We use the": "我们使用",
-    "package manager to handle dependencies. The first time you trigger an extension in the Science Plugin, the agent will ask for approval to install": "包管理器来管理环境依赖。首次在科学插件中触发扩展时，智能体将请求权限安装",
-    "If you want to customize an existing extension or create a new extension of your own, you should": "如果您希望自定义现有扩展或创建自己的新扩展，您",
-    "If you want to customize an existing extension or create a new extension of your own, you should not modify the files inside the Science Plugin installation directory, as your changes will be overwritten whenever the Science Plugin is updated. Instead, place your custom or modified extensions elsewhere, e.g. skills can be placed in your": "如果您希望自定义现有扩展或创建自己的新扩展，切勿直接修改科学插件安装目录内的文件，因为插件更新时所有修改都将被覆盖。建议将自定义或修改后的扩展存放在外部独立目录，例如技能可放置在您的个人技能目录中。",
-    "is the official command-line interface that standardizes core Android development competencies for agent-first workflows. It gives coding agents and developers an entry point to the official tools, skills, and documentation needed to build for Android efficiently.": "是官方命令行工具，为智能体优先的工作流规范化了核心 Android 开发能力。它为编程智能体与开发者提供了高效构建 Android 应用所需的官方工具、技能和文档的统一入口。",
-    "🛠 Project Scaffolding": "🛠 项目脚手架",
-    "Initialize modern Android projects from official templates using": "使用以下命令从官方模板初始化现代 Android 项目：",
-    "Print environment information including SDK location, connected devices, and configuration variables using": "使用以下命令打印环境信息，包括 SDK 路径、已连接设备和配置变量：",
-    "(use specific fields to narrow the output).": "（可指定具体字段以缩小输出范围）。",
-    "Inspect, create, and launch Android Virtual Devices (AVDs) directly from the terminal with": "直接在终端中使用以下命令检查、创建并启动 Android 虚拟设备 (AVD)：",
-    "Deploy and launch applications with fast delta installs using": "使用以下命令通过快速增量安装部署并启动应用程序：",
     "3s timer": "3 秒定时器",
     "1s timer": "1 秒定时器",
     "2s timer": "2 秒定时器",
@@ -1468,14 +1259,16 @@
     "You said": "您说",
     "Agent said": "智能体回答",
     "Paste a code instead": "改用粘贴代码",
-    "Swarm": "Swarm 协同",
     "Live": "实时",
     "Board": "动态看板",
     "Members": "成员",
     "Graph": "拓扑图",
     "Raw": "原始数据",
+    "Preview": "预览",
+    "Switch to RTL text direction": "切换为从右到左 (RTL) 文本方向",
+    "Switch to LTR text direction": "切换为从左到右 (LTR) 文本方向",
     "Hide inactive": "隐藏非活跃成员",
-    "Expand @all": "展开 @all 广播",
+    "Expand @all": "展开 @all",
     "Even pacing": "匀速步进",
     "Real-time gaps": "真实时间间隔",
     "Replay pacing": "回放节奏",
@@ -1586,6 +1379,7 @@
     "Unpin Conversation": "取消置顶会话",
     "Focus chat input": "聚焦输入框",
     "Scroll to bottom": "滚动到底部",
+    "Scroll to Top": "滚动到顶部",
     "Scroll to top": "滚动到顶部",
     "Clear conversation": "清空会话",
     "Export conversation": "导出会话",
@@ -1751,10 +1545,10 @@
     "Conversation limit reached": "已达到会话上限",
     "Conversation unavailable": "当前会话不可用",
     "Add Hook Card": "添加生命周期钩子卡片",
-    "Add MCP Server": "添加 MCP 服务器",
-    "Add MCP Servers": "批量添加 MCP 服务端",
+    "Add MCP Server": "添加 MCP 服务",
+    "Add MCP Servers": "批量添加 MCP 服务",
     "Configure hooks that run on agent lifecycle events.": "配置在智能体生命周期事件中触发执行的脚本钩子。",
-    "Ask the agent to diagnose and fix this server": "让智能体协助诊断并修复该 MCP 服务端",
+    "Ask the agent to diagnose and fix this server": "让智能体协助诊断并修复该 MCP 服务",
     "A shell setup script run before every command the agent executes.": "在智能体执行每条命令前预先运行的 Shell 配置脚本。",
     "Configure workspace-specific permissions, resources, and customizations.": "配置当前工作区专属的权限、资源绑定与自定义扩展选项。",
     "Configure the default width of markdown artifacts.": "配置 Markdown 成果展示的默认宽度。",
@@ -2063,7 +1857,7 @@
     "installed": "已安装",
     "enabled": "已启用",
     "disabled": "已禁用",
-    "active": "活跃",
+    "active": "活跃中",
     "Inactive": "未激活",
     "inactive": "未激活",
     "Included": "已包含",
@@ -2095,7 +1889,7 @@
     "No skills defined": "尚未定义任何技能",
     "No subagents found": "未发现任何子智能体",
     "No subagents defined": "尚未定义任何子智能体",
-    "No MCP servers configured": "暂未配置 MCP 服务器",
+    "No MCP servers configured": "暂未配置 MCP 服务",
     "No MCP servers connected": "尚未连接任何 MCP 服务",
     "No plugins found": "未发现任何插件",
     "marketplace": "插件市场",
@@ -2159,7 +1953,7 @@
     "Signed in as": "当前登录账号",
     "Not signed in": "未登录",
     "Reconnect account": "重新连接账号",
-    "Connect account": "绑定账号",
+    "Connect account": "连接账号",
     "Disconnect": "断开连接",
     "Configure in Settings": "在设置中配置",
     "Plugin Settings": "插件设置",
@@ -2178,7 +1972,7 @@
     "Antigravity plugins marketplace catalog.": "Antigravity 插件市场官方目录。",
     "Browse plugins": "浏览插件",
     "Added": "已添加",
-    "Connect Account": "绑定账号",
+    "Connect Account": "连接账号",
     "Connected": "已连接",
     "Not Connected": "未连接",
     "Runs on schedule": "按计划定时运行",
@@ -2668,7 +2462,7 @@
     "Confirming this undo action will make the following changes": "确认此撤回操作将产生以下修改：",
     "Delete Conversation": "删除会话",
     "Delete Skill": "删除技能",
-    "Delete MCP Server": "删除 MCP 服务器",
+    "Delete MCP Server": "删除 MCP 服务",
     "Delete All Remote Agents Data?": "删除所有远程智能体数据？",
     "Delete all recordings?": "删除所有录音？",
     "Are you sure you want to delete this conversation? This action cannot be undone.": "确定要删除此会话吗？此操作无法撤销。",
@@ -2757,7 +2551,7 @@
     "This window opens it again once it has started.": "服务端启动完成后，此窗口将自动重新载入。",
     "Unnamed device": "未命名设备",
     "NO_STREAMS: no computer agent of that conversation is running": "无可用串流：当前会话中没有正在运行的桌面控制智能体",
-    "INVALID_DEVICE: replayed device proof": "无效设备：重放的设备凭证",
+    "INVALID_DEVICE: replayed device proof": "无效设备：重放的设备凭据",
     "UNKNOWN_SESSION: the view expired during pairing": "未知会话：预览视图在配对过程中已过期",
     "Open Keyboard Shortcuts": "打开快捷键设置",
     "open keyboard shortcuts": "打开快捷键设置",
@@ -2961,8 +2755,8 @@
     "disabled. open the plugin page to finish setup.": "已禁用。打开插件页面完成设置。",
     "Edit Model": "编辑模型",
     "edit model": "编辑模型",
-    "Enter the configuration values this MCP server needs. Saving restarts the server with them.": "输入此 MCP 服务器所需的配置参数。保存后服务器将以新配置重启。",
-    "enter the configuration values this mcp server needs. saving restarts the server with them.": "输入此 MCP 服务器所需的配置参数。保存后服务器将以新配置重启。",
+    "Enter the configuration values this MCP server needs. Saving restarts the server with them.": "输入此 MCP 服务所需的配置参数。保存后服务将以新配置重启。",
+    "enter the configuration values this mcp server needs. saving restarts the server with them.": "输入此 MCP 服务所需的配置参数。保存后服务将以新配置重启。",
     "Error fetching MCP prompt": "获取 MCP 提示词失败",
     "error fetching mcp prompt": "获取 MCP 提示词失败",
     "Error Loading Models": "模型加载失败",
@@ -2979,10 +2773,10 @@
     "filter plugins": "筛选插件",
     "GitHub Personal Access Token": "GitHub 个人访问令牌",
     "github personal access token": "GitHub 个人访问令牌",
-    "Go to Accounts": "前往账户",
-    "go to accounts": "前往账户",
-    "Ignore events emitted by automated review or robot accounts (groupagent-*).": "忽略自动审查或机器人账户（groupagent-*）发出的事件。",
-    "ignore events emitted by automated review or robot accounts (groupagent-*).": "忽略自动审查或机器人账户（groupagent-*）发出的事件。",
+    "Go to Accounts": "前往账号",
+    "go to accounts": "前往账号",
+    "Ignore events emitted by automated review or robot accounts (groupagent-*).": "忽略自动审查或机器人账号（groupagent-*）发出的事件。",
+    "ignore events emitted by automated review or robot accounts (groupagent-*).": "忽略自动审查或机器人账号（groupagent-*）发出的事件。",
     "Include default customizations, such as default skills.": "包含默认自定义项（如默认技能）。",
     "include default customizations, such as default skills.": "包含默认自定义项（如默认技能）。",
     "Include Jetski Default Customizations": "包含 Jetski 默认自定义项",
@@ -3001,8 +2795,8 @@
     "mcp configuration error:": "MCP 配置错误：",
     "MCP Install Error:": "MCP 安装错误：",
     "mcp install error:": "MCP 安装错误：",
-    "MCP server error": "MCP 服务器错误",
-    "mcp server error": "MCP 服务器错误",
+    "MCP server error": "MCP 服务错误",
+    "mcp server error": "MCP 服务错误",
     "MCP tools": "MCP 工具",
     "mcp tools": "MCP 工具",
     "Model quota reached": "模型配额已用尽",
@@ -3035,14 +2829,14 @@
     "proceed with plan": "执行计划",
     "Profile N": "配置方案 N",
     "profile n": "配置方案 N",
-    "Removed from the marketplace. Stays installed until you uninstall it.": "已从应用市场下架，在您手动卸载前将继续保持安装状态。",
-    "removed from the marketplace. stays installed until you uninstall it.": "已从应用市场下架，在您手动卸载前将继续保持安装状态。",
+    "Removed from the marketplace. Stays installed until you uninstall it.": "已从插件市场下架，在您手动卸载前将继续保持安装状态。",
+    "removed from the marketplace. stays installed until you uninstall it.": "已从插件市场下架，在您手动卸载前将继续保持安装状态。",
     "Review plans and walkthroughs": "查看计划与操作演练",
     "review plans and walkthroughs": "查看计划与操作演练",
     "See Plans": "查看套餐",
     "see plans": "查看套餐",
-    "Select a passkey account to continue:": "请选择通行密钥账户以继续：",
-    "select a passkey account to continue:": "请选择通行密钥账户以继续：",
+    "Select a passkey account to continue:": "请选择通行密钥账号以继续：",
+    "select a passkey account to continue:": "请选择通行密钥账号以继续：",
     "Select another model": "选择其他模型",
     "select another model": "选择其他模型",
     "Select Model to Send Message": "选择发送消息使用的模型",
@@ -3059,8 +2853,8 @@
     "sign in again from antigravity.": "请从 Antigravity 重新登录。",
     "Sign in to finish setting up this plugin.": "请登录以完成此插件的设置。",
     "sign in to finish setting up this plugin.": "请登录以完成此插件的设置。",
-    "Signed-in accounts": "已登录账户",
-    "signed-in accounts": "已登录账户",
+    "Signed-in accounts": "已登录账号",
+    "signed-in accounts": "已登录账号",
     "Simulate a different host (Electron, desktop or mobile Web, Extension, remote control, or installed PWA).": "模拟不同宿主环境（Electron、桌面/移动 Web、扩展、远程控制或已安装的 PWA）。",
     "simulate a different host (electron, desktop or mobile web, extension, remote control, or installed pwa).": "模拟不同宿主环境（Electron、桌面/移动 Web、扩展、远程控制或已安装的 PWA）。",
     "UI Plugins": "UI 插件",
@@ -3369,6 +3163,7 @@
     "Replacing stale capture window": "正在替换过时的截取窗口",
     "replacing stale capture window": "正在替换过时的截取窗口",
     "Runs on this computer": "在本机上运行",
+    "Runs in a cloud environment": "在云端环境中运行",
     "runs on this computer": "在本机上运行",
     "Save audio recordings": "保存录音记录",
     "save audio recordings": "保存录音记录",
@@ -4180,8 +3975,8 @@
     "Manage rules": "管理规则",
     "Manage workflows": "管理工作流",
     "Manage skills": "管理技能",
-    "Manage MCP servers": "管理 MCP 服务器",
-    "Manage MCP Servers": "管理 MCP 服务器",
+    "Manage MCP servers": "管理 MCP 服务",
+    "Manage MCP Servers": "管理 MCP 服务",
     "Global rules": "全局规则",
     "Workspace rules": "工作区规则",
     "Global workflows": "全局工作流",
@@ -4213,8 +4008,8 @@
     "Slash commands": "斜杠指令",
     "User": "用户",
     "Browse marketplace": "浏览插件市场",
-    "Add MCP server": "添加 MCP 服务器",
-    "No MCP servers": "暂无 MCP 服务器",
+    "Add MCP server": "添加 MCP 服务",
+    "No MCP servers": "暂无 MCP 服务",
     "View raw config": "查看原始配置",
     "Reconnect": "重新连接",
     "Resources": "资源",
@@ -4237,7 +4032,7 @@
     "Try asking": "试试这样问",
     "Add account": "添加账号",
     "Add Account": "添加账号",
-    "Disconnect account": "解绑账号",
+    "Disconnect account": "断开账号",
     "Manage accounts": "管理账号",
     "No accounts connected": "尚未绑定任何账号",
     "Set as default": "设为默认",
@@ -4290,7 +4085,7 @@
     "Search scientific papers, clinical trials, FDA records, and historical texts.": "检索学术论文、临床试验、FDA 官方档案以及历史文献资料。",
     "AlphaFold, 3D visualization tools, and protein databases to explore protein structures, sequences, pathways, and drug interactions.": "集成 AlphaFold、3D 可视化工具与蛋白质数据库，用于探索蛋白结构、序列、生物通路及药物相互作用。",
     "Build, test, and manage n8n workflows and Agents through your instance MCP server. Use official skills for node setup, credentials, and debugging.": "通过您的实例 MCP 服务构建、测试与管理 n8n 工作流及智能体，并配备节点配置、凭据管理与调试官方技能。",
-    "Read-only marketing analytics: report spend, conversions, CPA and ROAS across ad platforms, GA4 and Search Console. It never changes your accounts.": "只读营销数据分析：汇总各广告平台、GA4 与 Search Console 的花费、转化、CPA 与 ROAS 报表，绝不修改您的账户配置。",
+    "Read-only marketing analytics: report spend, conversions, CPA and ROAS across ad platforms, GA4 and Search Console. It never changes your accounts.": "只读营销数据分析：汇总各广告平台、GA4 与 Search Console 的花费、转化、CPA 与 ROAS 报表，绝不修改您的账号配置。",
     "Add authentication and user management with Clerk. Skills for setup, frameworks, organizations, billing, webhooks, and testing, plus the Clerk MCP server.": "借助 Clerk 快速集成身份认证与用户管理，涵盖初始化、框架适配、组织管理、计费、Webhook 与测试技能，并附带 Clerk MCP 服务。",
     "Connect Antigravity to your ClickUp workspace — manage tasks, track time, and collaborate with your team without switching context.": "将 Antigravity 接入您的 ClickUp 工作区——无需切换窗口即可管理任务、追踪工时并与团队高效协作。",
     "Search European procurement data and manage your tender pipeline.": "检索欧洲公共采购数据并全流程管理您的投标项目管线。",
@@ -4391,7 +4186,7 @@
     "What are the Supabase auth methods?": "Supabase 支持哪些身份认证方式？",
     "Show me new high severity detections from the last 7 days": "显示过去 7 天内新增的高危安全检测告警",
     "Find threat actors targeting financial services": "检索针对金融服务行业的活跃威胁组织情报",
-    "Which MCP servers have AI agents connected to across the fleet?": "整个集群中 AI 智能体目前已连接到了哪些 MCP 服务器？",
+    "Which MCP servers have AI agents connected to across the fleet?": "整个集群中 AI 智能体目前已连接到了哪些 MCP 服务？",
     "Show me error logs for the \"checkout\" service from the last hour": "查看 \"checkout\" 服务过去一小时内的错误日志",
     "What monitors are currently alerting?": "目前有哪些监控项正在触发告警？",
     "Find traces for service \"api-gateway\" with latency > 500ms": "查找 \"api-gateway\" 服务中延迟大于 500ms 的请求链路追踪",
@@ -4481,7 +4276,7 @@
     "Search unpublished BIA and AAO decisions on extreme hardship waivers": "检索关于“极端困难豁免（extreme hardship waiver）”的未公开 BIA 与 AAO 裁决书",
     "Look up the current INA, CFR, and USCIS Policy Manual rules for unlawful presence waivers": "查阅现行 INA、CFR 及 USCIS 政策手册中关于非法居留豁免的法规条文",
     "Register a new OIDC application and connect it to a login flow in my PingOne environment.": "在我的 PingOne 环境中注册一个全新的 OIDC 应用并将其接入登录流程。",
-    "Enable MFA for this user — complete common user security and access tasks.": "为该用户启用 MFA 多因素认证——完成常见账户安全与访问控制配置。",
+    "Enable MFA for this user — complete common user security and access tasks.": "为该用户启用 MFA 多因素认证——完成常见账号安全与访问控制配置。",
     "Investigate audit logs for suspicious activity, jamie@example.com had trouble signing on this afternoon. What happened?": "排查审计日志中的可疑活动：jamie@example.com 今天下午登录遇到异常，究竟发生了什么？",
     "I'm changing the credit card service. What APIs in my company use it?": "我正在修改信用卡服务（credit card service），公司里还有哪些 API 依赖它？",
     "What depends on the billing-api collection, and what would changing its response schema break?": "有哪些接口依赖于 billing-api 集合？调整其响应结构会破坏哪些调用方？",
@@ -4560,7 +4355,7 @@
     "Manage local Antigravity conversations programmatically over HTTP+JSON: create a new conversation (with an optional initial prompt), list conversations, read conversation metadata and run state, rename, archive, pin, star, tag, or group conversations, and delete conversations. Use when the user asks to list, rename, pin, star, archive, delete, or start conversations, including the current one, or when a script, plugin, or automation needs to manage conversations outside of subagent tool calls.": "通过 HTTP+JSON 以编程方式管理本地 Antigravity 会话：创建新会话（可选附带初始提示）、列出或读取会话元数据与运行状态，以及重命名、归档、置顶、星标、打标签、分组或删除会话。",
     "Build, package, and debug MCP Apps for Antigravity: MCP server tools whose results render as interactive UI in the conversation, in the side pane, or full-page from the sidebar. Use when adding a UI to an MCP tool, building or theming the app itself, packaging it as a plugin, or debugging an app that doesn't render or behave as expected.": "为 Antigravity 构建、打包并调试 MCP Apps：支持将 MCP 服务工具的返回结果以交互式 UI 形式呈现在对话内、侧边栏或全屏页面中。适用于为 MCP 工具添加界面、主题适配、插件打包或排查渲染异常。",
     "Migrates the user's MCP servers, skills, slash commands, subagents, and instruction files from other coding agents (Claude Code, Codex, Cursor, Gemini CLI) into one new Antigravity plugin. Use when the user wants to bring over, import, or migrate their setup or config from another agent or tool. Don't use for installing Marketplace plugins or authoring a new plugin from scratch (use the plugin skill).": "将用户从其他编码智能体（Claude Code、Codex、Cursor、Gemini CLI）迁移而来的 MCP 服务、技能、斜杠指令、子智能体与指令文件统一整合为新的 Antigravity 插件。",
-    "How to manage and create plugins — namespaced bundles of skills, agents, rules, MCP servers and hooks that install, enable and disable as a single unit. Use this skill when the user wants to enable, disable, install or uninstall a plugin, when they want to create a new plugin, or when a new customization should be packaged into a plugin rather than left loose. Also triggered by the /plugin slash command. Don't use for the underlying customization system itself — discovery roots, loading priority, or authoring a standalone skill, agent, rule, hook or MCP server outside a plugin; see the customizations guide skill for those.": "插件管理与创建指南（支持 /plugin 指令）：将技能、智能体、规则、MCP 服务与钩子打包为独立命名空间插件单元，实现一键安装、启用与卸载。",
+    "How to manage and create plugins — namespaced bundles of skills, agents, rules, MCP servers and hooks that install, enable and disable as a single unit. Use this skill when the user wants to enable, disable, install or uninstall a plugin, when they want to create a new plugin, or when a new customization should be packaged into a plugin rather than left loose. Also triggered by the /plugin slash command. Don't use for the underlying customization system itself — discovery roots, loading priority, or authoring a standalone skill, agent, rule, hook or MCP server outside a plugin; see the customizations guide skill for those.": "插件管理与创建指南（支持 /plugin 指令）：将技能、智能体、规则、MCP 服务与钩子打包为独立命名空间插件单元，实现一键安装、启用、禁用与卸载。",
     "How to write and run a dynamic workflow script with the `run_workflow` tool: a Python script that orchestrates many agents with `agent`, `parallel`, `pipeline`, and `phase`. Use when a task splits into many independent or staged pieces of agent work (fan out over files, modules, bugs, or review angles, then aggregate), or when the user asks for a workflow. Don't use for a single delegated task (use a subagent) or for legacy workflow files (see migrate-workflows).": "使用 `run_workflow` 工具编写并运行动态 Python 工作流脚本：通过 `agent`、`parallel`、`pipeline` 与 `phase` 编排多智能体并发或分阶段流水线任务。",
     "ONLY for the native-swarm worker whose brief says it is the narrator. It watches the board and keeps the facts behind the user's Overview (view.json) current. Coordinators and other workers: do not load this.": "仅供职责为记录员（narrator）的 Swarm 成员使用：持续关注看板动态并维护用户概览视图（view.json）中的事实状态。（协调员与其他成员请勿加载）",
     "ONLY for the coordinator of an active /swarm session. What the coordinator writes so the Swarm UI's Overview can show the swarm's goal, its groups of work and a screenshot timeline; load it before you brief and add the first workers. Outside /swarm, do not load this.": "仅供活跃 /swarm 会话的协调员使用：指导如何编写计划视图与截图时间线，以便在 Swarm UI 概览中清晰展示协作目标与分组进展。",
@@ -4642,7 +4437,9 @@
     "Higher rate limits on AI Ultra": "AI Ultra 享有更高速率限制",
     "Higher rate limits on AI Pro": "AI Pro 享有更高速率限制",
     "Search Hosts...": "搜索主机...",
+    "Search Hosts…": "搜索主机…",
     "Search hosts...": "搜索主机...",
+    "Search hosts…": "搜索主机…",
     "search hosts...": "搜索主机...",
     "Search Hosts": "搜索主机",
     "Search SSH Hosts...": "搜索 SSH 主机...",
@@ -4710,6 +4507,8 @@
     "Search Settings...": "搜索设置...",
     "No settings found": "未找到匹配设置",
     "No matching settings": "无匹配设置项",
+    "No matching results": "无匹配结果",
+    "No matching result": "无匹配结果",
     "No results found": "未找到相关结果",
     "Zoom in": "放大",
     "zoom in": "放大",
@@ -4763,6 +4562,9 @@
     "Add your Google AI Studio key to use Gemini models at API pricing for chats on this computer.": "添加您的 Google AI Studio 密钥，即可在本机对话中按 API 计费标准使用 Gemini 模型。",
     "Hide snow": "隐藏飘雪",
     "hide snow": "隐藏飘雪",
+    "Hide Seasonal Touches": "隐藏节日氛围装饰",
+    "Hide seasonal touches": "隐藏节日氛围装饰",
+    "hide seasonal touches": "隐藏节日氛围装饰",
     "Your Google AI Pro trial has lower rate limits and fewer models than paid Pro. You can upgrade to a paid Google AI Pro or Ultra plan for full access.": "您的 Google AI Pro 试用版在速率限制与可用模型数量上低于付费 Pro 方案。您可以升级到付费 Google AI Pro 或 Ultra 计划以解锁完整访问权限。",
     "your google ai pro trial has lower rate limits and fewer models than paid pro. you can upgrade to a paid google ai pro or ultra plan for full access.": "您的 Google AI Pro 试用版在速率限制与可用模型数量上低于付费 Pro 方案。您可以升级到付费 Google AI Pro 或 Ultra 计划以解锁完整访问权限。",
     "Google AI Pro · Trial": "Google AI Pro · 试用版",
@@ -5063,6 +4865,26 @@
     "environments": "环境",
     "Configure remote control, network secrets, environment variables, and runtime settings for your local and remote environments.": "配置本地与远程环境的远程控制、网络密钥、环境变量及运行时设置。",
     "Configure remote control, network secrets, environment variables, and runtime settings for your local and remote environments": "配置本地与远程环境的远程控制、网络密钥、环境变量及运行时设置",
+    "Network secrets": "网络密钥",
+    "Add secret": "添加密钥",
+    "+ Add secret": "+ 添加密钥",
+    "Never exposed inside your environment. Injected by the proxy only on requests to allowed hosts.": "不会暴露在您的环境中，仅在向允许的主机发起请求时由代理注入。",
+    "No global network secrets saved yet.": "尚未保存全局网络密钥。",
+    "No folders added yet.": "尚未添加任何文件夹。",
+    "Manage project resources and settings.": "管理项目资源与相关设置。",
+    "Add Resource": "添加资源",
+    "+ Add Resource": "+ 添加资源",
+    "Uploaded files and connected resources are mounted in your cloud environment.": "已上传的文件和已连接的资源将挂载到您的云端环境中。",
+    "A bash script run in your cloud environment after cloning repositories (or configure interactively in chat with /env-setup).": "在克隆仓库后于您的云端环境中运行的 Bash 脚本（也可在对话中使用 /env-setup 进行交互式配置）。",
+    "A bash script run in your cloud environment after cloning repositories (or configure interactively in chat with": "在克隆仓库后于您的云端环境中运行的 Bash 脚本（也可在对话中使用",
+    "No network secrets saved for this project yet.": "此项目尚未保存网络密钥。",
+    "No environment variables saved for this project yet.": "此项目尚未保存环境变量。",
+    "Cloud Conversation": "云端会话",
+    "Local Conversation": "本地会话",
+    "Remote Conversation": "远程会话",
+    "Available directly inside your environment. Code running in the environment can read these values.": "在您的环境中直接可用，运行在环境中的代码可读取这些值。",
+    "No global environment variables saved yet.": "尚未保存全局环境变量。",
+    "Configure what the agent can do in local and remote conversations.": "配置智能体在本地和远程会话中可执行的操作。",
     "to ask for content changes for legal reasons.": "以因法律原因申请内容变更。",
     "to ask for content changes for legal reasons": "以因法律原因申请内容变更",
     "Terminal commands": "终端命令",
@@ -5085,12 +4907,443 @@
     "User canceled agent execution": "用户已取消智能体执行",
     "Revert file changes": "撤回文件更改",
     "Revert File Changes": "撤回文件更改",
-    "revert file changes": "撤回文件更改"
+    "revert file changes": "撤回文件更改",
+    "plugin": "插件",
+    "install": "安装",
+    "Install plugin": "安装插件",
+    "uninstall": "卸载",
+    "Uninstall plugin": "卸载插件",
+    "Enable plugin": "启用插件",
+    "Disable plugin": "禁用插件",
+    "All Plugins": "全部插件",
+    "Manage plugins": "管理插件",
+    "MCP server": "MCP 服务",
+    "Delete MCP server": "删除 MCP 服务",
+    "sign in": "登录授权",
+    "sign out": "退出登录",
+    "connect": "连接",
+    "connected": "已连接",
+    "disconnect": "断开连接",
+    "Disconnect Account": "断开账号",
+    "Manage Accounts": "管理账号",
+    "Switch Account": "切换账号",
+    "Default Account": "默认账号",
+    "Allow once": "仅允许本次",
+    "Always ask": "始终询问",
+    "Waiting": "等待中",
+    "waiting": "等待中",
+    "Select all": "全选",
+    "configure": "配置",
+    "update": "更新",
+    "reconnect": "重新连接",
+    "open": "打开",
+    "new": "新建",
+    "run": "运行",
+    "Plugin Marketplace": "插件市场",
+    "Available Plugins": "可用插件",
+    "Catalog": "目录",
+    "Verified": "已认证",
+    "Outdated": "已过期",
+    "Deprecated": "已弃用",
+    "Reload Plugin": "重新加载插件",
+    "Reload plugin": "重新加载插件",
+    "Reinstall": "重新安装",
+    "Reinstall plugin": "重新安装插件",
+    "View details": "查看详情",
+    "View Details": "查看详情",
+    "No plugins match": "无匹配插件",
+    "Loading plugins...": "正在加载插件...",
+    "Loading plugins…": "正在加载插件…",
+    "Loading plugin details...": "正在加载插件详情...",
+    "Loading plugin details…": "正在加载插件详情…",
+    "Update plugin": "更新插件",
+    "Update Plugin": "更新插件",
+    "No changelog available": "暂无更新日志",
+    "No README available": "暂无说明文档",
+    "Install to enable": "安装后即可启用",
+    "Requires restart": "需要重启生效",
+    "MCP tools provided": "提供的 MCP 工具",
+    "Agents provided": "提供的智能体",
+    "Hooks provided": "提供的钩子",
+    "Commands provided": "提供的命令",
+    "MCP Config": "MCP 配置",
+    "MCP config": "MCP 配置",
+    "MCP Apps": "MCP 应用",
+    "MCP Resource": "MCP 资源",
+    "MCP Resources": "MCP 资源",
+    "MCP Prompts": "MCP 提示词",
+    "Reconnect server": "重连服务",
+    "Reconnect Server": "重连服务",
+    "Test connection": "测试连接",
+    "Test Connection": "测试连接",
+    "Server logs": "服务日志",
+    "Server Logs": "服务日志",
+    "Stdio": "标准输入输出 (Stdio)",
+    "SSE": "服务器推送事件 (SSE)",
+    "Streamable HTTP": "流式 HTTP (Streamable HTTP)",
+    "Needs auth": "需要认证",
+    "Auth required": "需要身份认证",
+    "Sign in required": "需要登录",
+    "Sidecar": "伴生面板",
+    "Sidecars": "伴生面板",
+    "Side pane": "侧边面板",
+    "Sign in with Google": "使用 Google 账号登录",
+    "Signed out": "已退出登录",
+    "Signing in...": "正在登录...",
+    "Signing in…": "正在登录…",
+    "Remove account": "移除账号",
+    "Remove Account": "移除账号",
+    "Authorize": "授权",
+    "Authorization": "授权",
+    "Unauthorized": "未授权",
+    "Token expired": "令牌已过期",
+    "Revoke access": "撤销访问权限",
+    "Revoke Access": "撤销访问权限",
+    "Grant access": "授予访问权限",
+    "Grant Access": "授予访问权限",
+    "API key": "API 密钥",
+    "API Key": "API 密钥",
+    "Scopes": "权限范围",
+    "Permissions required": "需要授权",
+    "Permission denied": "权限被拒绝",
+    "Manage permissions": "管理权限",
+    "Manage Permissions": "管理权限",
+    "Read-only": "只读",
+    "Full access": "完全访问",
+    "Restricted": "受限",
+    "Installing…": "正在安装…",
+    "Uninstalling…": "正在卸载…",
+    "Updating…": "正在更新…",
+    "Reloading...": "正在重新加载...",
+    "Reloading…": "正在重新加载…",
+    "Restarting…": "正在重启…",
+    "Healthy": "健康",
+    "Unhealthy": "异常",
+    "Starting": "启动中",
+    "Stopping": "停止中",
+    "Plugin Details": "插件详情",
+    "Configure plugin": "配置插件",
+    "Delete Server": "删除服务",
+    "View Raw Config": "查看原始配置",
+    "Denied by you": "已由您拒绝",
+    "Granted by you": "已由您授权",
+    "Blocked by you": "已由您拦截",
+    "Allowed": "已允许",
+    "Denied": "已拒绝",
+    "Granted": "已授权",
+    "Revoked": "已撤销",
+    "Always deny": "始终拒绝",
+    "Always Deny": "始终拒绝",
+    "Deny access": "拒绝访问",
+    "Reset permissions": "重置权限",
+    "Reset Permissions": "重置权限",
+    "Inherit from global": "继承全局设置",
+    "Override global": "覆盖全局设置",
+    "No allowed paths": "暂无允许的路径",
+    "No denied paths": "暂无拒绝的路径",
+    "Add path": "添加路径",
+    "Add domain": "添加域名",
+    "Glob pattern": "通配符模式",
+    "Path pattern": "路径模式",
+    "Domain pattern": "域名模式",
+    "Network Rules": "网络规则",
+    "Plugin Permissions": "插件权限",
+    "Save config": "保存配置",
+    "Reload config": "重新加载配置",
+    "Validate config": "校验配置",
+    "Invalid JSON": "JSON 格式无效",
+    "Edit server": "编辑服务",
+    "Remove server": "移除服务",
+    "Args": "参数",
+    "Working directory": "工作目录",
+    "Headers": "请求头",
+    "Endpoint": "端点地址",
+    "Timeout": "超时时间",
+    "Auto-start": "自动启动",
+    "No logs yet": "暂无日志",
+    "Auto-scroll": "自动滚动",
+    "Filter logs": "筛选日志",
+    "Add header": "添加请求头",
+    "Add variable": "添加变量",
+    "+ Add variable": "+ 添加变量",
+    "Secret": "密钥",
+    "Show value": "显示值",
+    "Hide value": "隐藏值",
+    "Environment": "运行环境",
+    "New environment": "新建环境",
+    "Add environment": "添加环境",
+    "Edit environment": "编辑环境",
+    "Delete environment": "删除环境",
+    "Default environment": "默认环境",
+    "Switch environment": "切换环境",
+    "Cloud sandbox": "云端沙箱",
+    "Container": "容器",
+    "WSL distro": "WSL 发行版",
+    "Dev container": "开发容器",
+    "Setup script": "初始化脚本",
+    "Startup script": "启动脚本",
+    "Base image": "基础镜像",
+    "Region": "区域",
+    "Memory": "内存",
+    "Disk": "磁盘",
+    "Environment ready": "环境已就绪",
+    "Environment stopped": "环境已停止",
+    "Environment failed": "环境启动失败",
+    "No environments configured": "暂未配置任何运行环境",
+    "Reset environment": "重置环境",
+    "Rebuild environment": "重建环境",
+    "Create worktree": "创建工作树",
+    "Disable Remote Control": "禁用远程控制",
+    "Pair device": "配对设备",
+    "Pairing code": "配对码",
+    "Scan QR code": "扫描二维码",
+    "Copy pairing link": "复制配对链接",
+    "Connected devices": "已连接设备",
+    "Paired devices": "已配对设备",
+    "No devices connected": "暂无已连接设备",
+    "Disconnect device": "断开设备",
+    "Revoke device": "撤销设备",
+    "Remove device": "移除设备",
+    "Rename device": "重命名设备",
+    "Last active": "上次活跃",
+    "Last seen": "上次在线",
+    "Online": "在线",
+    "Offline": "离线",
+    "Session expired": "会话已过期",
+    "Pairing expired": "配对已过期",
+    "Generate new code": "生成新配对码",
+    "Stop sharing": "停止共享",
+    "Start sharing": "开始共享",
+    "Require approval": "需要人工批准",
+    "Relay server": "中继服务",
+    "End-to-end encrypted": "端到端加密",
+    "Connect to SSH": "通过 SSH 连接",
+    "Connect via SSH": "通过 SSH 连接",
+    "Add host": "添加主机",
+    "Remove host": "移除主机",
+    "Delete host": "删除主机",
+    "Connection lost": "连接已断开",
+    "Connection timed out": "连接超时",
+    "Hostname": "主机名",
+    "Username": "用户名",
+    "Port": "端口",
+    "Identity file": "密钥文件",
+    "Private key": "私钥",
+    "Passphrase": "私钥口令",
+    "Password": "密码",
+    "OTP": "一次性验证码",
+    "Jump host": "跳板机",
+    "Forward agent": "转发 SSH 代理",
+    "SOCKS proxy": "SOCKS 代理",
+    "Port forwarding": "端口转发",
+    "Fingerprint": "主机指纹",
+    "Host key verification": "主机密钥校验",
+    "Trust host": "信任此主机",
+    "Install server on remote": "在远端安装服务",
+    "Test SSH connection": "测试 SSH 连接",
+    "Copy SSH command": "复制 SSH 命令",
+    "Open in browser": "在浏览器中打开",
+    "Browser Actuation": "浏览器操作",
+    "Stop loading": "停止加载",
+    "Address bar": "地址栏",
+    "Connection info": "连接信息",
+    "Connection info…": "连接信息…",
+    "Certificate": "证书",
+    "Site permissions": "网站权限",
+    "Clear cookies": "清除 Cookie",
+    "Clear site data": "清除网站数据",
+    "Clear cache": "清除缓存",
+    "Clear browsing data": "清除浏览数据",
+    "Ask where to save": "保存前询问位置",
+    "Block pop-ups": "拦截弹窗",
+    "Allow pop-ups": "允许弹窗",
+    "Pop-up blocked": "已拦截弹窗",
+    "Allow JavaScript": "允许 JavaScript",
+    "Block trackers": "拦截追踪器",
+    "Incognito": "无痕模式",
+    "Bookmarks": "书签",
+    "Find in page": "在页面中查找",
+    "Attach browser": "附加浏览器",
+    "Detach browser": "分离浏览器",
+    "Allow notifications?": "允许发送通知吗？",
+    "Keymap": "快捷键方案",
+    "Search keybindings": "搜索快捷键",
+    "Filter by key": "按按键筛选",
+    "Record key": "录制按键",
+    "Press desired key combination": "请按下目标组合键",
+    "Change keybinding": "修改快捷键",
+    "Add keybinding": "添加快捷键",
+    "Remove keybinding": "移除快捷键",
+    "Reset keybinding": "重置快捷键",
+    "Reset all shortcuts": "重置全部快捷键",
+    "Restore defaults": "恢复默认设置",
+    "Unbind": "解除绑定",
+    "Unbound": "未绑定",
+    "Not assigned": "未分配",
+    "Keybinding conflict": "快捷键冲突",
+    "When expression": "生效条件表达式",
+    "Export keybindings": "导出快捷键配置",
+    "Import keybindings": "导入快捷键配置",
+    "No shortcuts match": "无匹配快捷键",
+    "Review Changes": "审查变更",
+    "Changed files": "变更文件",
+    "Uncommitted changes": "未提交变更",
+    "Staged changes": "已暂存变更",
+    "Unstaged changes": "未暂存变更",
+    "Show diff": "显示差异",
+    "Hide diff": "隐藏差异",
+    "Side-by-side": "并排对比",
+    "Word wrap": "自动换行",
+    "Collapse unchanged": "折叠未修改行",
+    "Expand unchanged": "展开未修改行",
+    "Next change": "下一处变更",
+    "Previous change": "上一处变更",
+    "Next file": "下一个文件",
+    "Previous file": "上一个文件",
+    "Stage": "暂存",
+    "Unstage": "取消暂存",
+    "Stage all": "全部暂存",
+    "Unstage all": "全部取消暂存",
+    "Discard": "放弃修改",
+    "Discard all": "放弃全部修改",
+    "Revert": "还原",
+    "Accept all": "全部接受",
+    "Reject all": "全部拒绝",
+    "Keep all": "全部保留",
+    "Mark as reviewed": "标记为已审查",
+    "Resolve comment": "解决评论",
+    "Send to agent": "发送给智能体",
+    "Compare with HEAD": "与 HEAD 对比",
+    "Commit message": "提交说明",
+    "Commit & push": "提交并推送",
+    "Create PR": "创建 PR",
+    "Working tree clean": "工作区干净",
+    "Binary file": "二进制文件",
+    "File deleted": "文件已删除",
+    "File added": "文件已新增",
+    "File renamed": "文件已重命名",
+    "No narrator in this swarm. Ask the coordinator to add one.": "当前集群暂无记录员，请告知协调员添加。",
+    "Showing the last good view.json; the current file is over 64 KB.": "当前显示上次有效的 view.json；最新文件已超过 64 KB。",
+    "Showing the last good view.json; the current file is not valid JSON.": "当前显示上次有效的 view.json；最新文件不是合法 JSON。",
+    "The narrator's view.json is over 64 KB, so it isn't shown.": "记录员的 view.json 超过 64 KB，已跳过显示。",
+    "The narrator's view.json isn't valid JSON yet.": "记录员的 view.json 暂非有效 JSON。",
+    "The narrator hasn't published an overview yet.": "记录员尚未发布概览。",
+    "Your swarm is starting": "智能体集群正在启动",
+    "One goal": "一个目标",
+    "The coordinator splits it into tasks.": "协调员将目标拆分为多项任务。",
+    "Many workers": "多名工作者",
+    "Each takes a task, and they run in parallel.": "各自认领任务并并行推进。",
+    "One board": "统一看板",
+    "Updates land here. You step in only when asked.": "所有动态汇集于此，仅在需要时请您介入。",
+    "Waiting for the first update": "等待首条进展更新",
+    "Clear filters": "清除筛选",
+    "No loaded posts match": "已加载发言中无匹配项",
+    "Try a different search or member filter.": "请尝试其他搜索关键词或成员筛选条件。",
+    "Posts to the swarm board will appear here as members talk.": "成员开始协作交流后，发言将自动显示在此处。",
+    "Retry loading earlier posts": "重试加载更早发言",
+    "Right-click image to save, or open in a new tab.": "右键图片另存为，或在新标签页中打开。",
+    "Compare with now": "与当前对比",
+    "Hide compare": "隐藏对比",
+    "Swarm stalled — no agents working": "集群已停滞 — 暂无运行中的智能体",
+    "Not on the roster": "不在成员名单中",
+    "not on roster": "不在名单中",
+    "Legal": "法律合规",
+    "legal": "法律合规",
+    "Identity and Access Management": "身份与访问管理",
+    "identity and access management": "身份与访问管理",
+    "Marketing": "市场营销",
+    "marketing": "市场营销",
+    "agents": "智能体",
+    "authentication": "身份认证",
+    "browser": "浏览器",
+    "cloud": "云端",
+    "community": "社区",
+    "conversations": "会话",
+    "databases": "数据库",
+    "dependencies": "依赖项",
+    "design": "设计创意",
+    "docs": "官方文档",
+    "documentation": "官方文档",
+    "documents": "文档",
+    "email": "电子邮箱",
+    "files": "文件",
+    "folders": "项目文件夹",
+    "goals": "目标",
+    "notes": "笔记",
+    "observability": "可观测性",
+    "productivity": "效率工具",
+    "projects": "项目列表",
+    "prompts": "提示词",
+    "search": "搜索",
+    "security": "安全合规",
+    "voice": "语音",
+    "mcp": "MCP",
+    "case-law": "判例法",
+    "web": "网页",
+    "legal-research": "法律检索",
+    "automation": "自动化",
+    "tasks": "任务",
+    "monitoring": "监控",
+    "law": "法律",
+    "legislation": "法规立法",
+    "web-search": "网页搜索",
+    "mobile": "移动端",
+    "debugging": "调试",
+    "deployment": "部署",
+    "serverless": "无服务器",
+    "webhooks": "Webhook 回调",
+    "database": "数据库",
+    "tracing": "链路追踪",
+    "project-management": "项目管理",
+    "code-review": "代码审查",
+    "citations": "引用溯源",
+    "pipelines": "流水线",
+    "meetings": "会议",
+    "hosting": "托管",
+    "backend": "后端",
+    "app development": "应用开发",
+    "multimodal": "多模态",
+    "streaming": "流式传输",
+    "best-practices": "最佳实践",
+    "simulation": "仿真",
+    "robotics": "机器人",
+    "billing": "账单计费",
+    "analytics": "数据分析",
+    "testing": "测试",
+    "storage": "存储",
+    "logging": "日志",
+    "metrics": "指标",
+    "notifications": "通知",
+    "calendar": "日历",
+    "compliance": "合规",
+    "contracts": "合同",
+    "governance": "治理",
+    "networking": "网络",
+    "containers": "容器",
+    "scheduling": "日程调度",
+    "collaboration": "协作",
+    "payments": "支付",
+    "finance": "财务",
+    "support": "客户支持",
+    "crm": "客户关系管理",
+    "Tools to work with molecules, their properties, and the data associated with them.": "用于处理分子结构、理化性质及相关数据的专业工具集。",
+    "Collection of tools for tandem mass spectrometry (MS/MS) analysis, including spectrum preprocessing, GNPS and MoNA spectral library search, SIRIUS formula prediction, and MetFrag and MAGMa fragment annotation.": "用于串联质谱（MS/MS）分析的工具集合，涵盖谱图预处理、GNPS 与 MoNA 谱库检索、SIRIUS 分子式预测以及 MetFrag 和 MAGMa 碎片注释。",
+    "Search, synthesize, and review scientific literature, clinical trials, and preprints.": "检索、综合分析并审查科学文献、临床试验与预印本论文。",
+    "Tools to analyze protein sequence, structure, function, interactions, and pathways.": "用于分析蛋白质序列、空间结构、生物学功能、相互作用及代谢通路的工具集。",
+    "3D mechanical & electrical CAD, PCB layout, FEA, CFD, thermal, and circuit simulation with an interactive 3D STEP/STL/GLB viewer. Build parametric parts and assemblies, run real physics solvers, and automate DFM checks.": "集成交互式 3D STEP/STL/GLB 查看器的机械与电气 CAD、PCB 布局、有限元（FEA）、计算流体力学（CFD）、热分析及电路仿真工具。支持构建参数化零件与装配体、运行真实物理求解器并自动化 DFM 检查。",
+    "Analyze the Q-TOF tandem mass spectrum in spectrum.json (precursor m/z 395.1387, [M-H]-) end-to-end and summarize the chemical evidence for the top candidate.": "端到端分析 spectrum.json 中的 Q-TOF 串联质谱（母离子 m/z 395.1387，[M-H]-），并总结首选候选化合物的化学证据。",
+    "Predict the top candidate molecular formulas and fragment-peak formulas for the Q-TOF MS2 spectrum in spectrum.json (precursor m/z 395.1387, [M-H]-) using SIRIUS.": "使用 SIRIUS 预测 spectrum.json 中 Q-TOF MS2 谱图（母离子 m/z 395.1387，[M-H]-）的首选候选分子式与碎片峰分子式。",
+    "Search the GNPS reference libraries for experimental MS2 matches (including mass-shifted analogs) to spectrum.json (precursor m/z 395.1387, [M-H]-) within a 0.01 Da tolerance.": "在 0.01 Da 容差范围内检索 GNPS 参考谱库，查找与 spectrum.json（母离子 m/z 395.1387，[M-H]-）匹配的实验 MS2 谱图（含质量偏移类似物）。",
+    "Open the interactive 3D robotic actuator assembly demo in the viewport and inspect its joints, cross-section, and exploded view.": "在视口中打开交互式 3D 机器人执行器装配体演示，查看其关节结构、剖视图与爆炸图。",
+    "Generate a parametric aluminum mounting bracket with M4 heat-set inserts, export STEP, run DFM checks, and inspect it in 3D.": "生成带 M4 热熔螺母柱的参数化铝制安装支架，导出 STEP 文件、运行 DFM 可制造性检查并在 3D 视口中审查。",
+    "Size a 12V-to-5V 3A synchronous buck converter, verify ripple and phase margin in SPICE, and inspect the waveforms in the viewport.": "为 12V 转 5V 3A 同步降压转换器进行器件选型，在 SPICE 中验证纹波与相位裕度，并在视口中查看仿真波形。",
+    "Could not load earlier posts": "无法加载更早的发言"
   },
   "reverse_map": {
     "始终询问": [
       "Always Ask",
-      "always ask"
+      "always ask",
+      "Always ask"
     ],
     "自动继续": [
       "Always Proceed",
@@ -5531,7 +5784,8 @@
       "MCP Server",
       "MCP Servers",
       "MCP servers",
-      "mcp servers"
+      "mcp servers",
+      "MCP server"
     ],
     "子智能体": [
       "Subagent",
@@ -5565,7 +5819,9 @@
       "built-in"
     ],
     "插件市场": [
-      "marketplace"
+      "marketplace",
+      "Marketplace",
+      "Plugin Marketplace"
     ],
     "概览": [
       "Overview",
@@ -5796,10 +6052,6 @@
     ],
     "已暂停": [
       "Paused"
-    ],
-    "活跃": [
-      "Active",
-      "active"
     ],
     "运行中": [
       "Running"
@@ -7009,7 +7261,8 @@
       "All categories"
     ],
     "全部插件": [
-      "All plugins"
+      "All plugins",
+      "All Plugins"
     ],
     "全部扩展": [
       "All extensions"
@@ -7027,7 +7280,8 @@
       "Popular"
     ],
     "最近更新": [
-      "Recently updated"
+      "Recently updated",
+      "Last updated"
     ],
     "名称 (A-Z)": [
       "Name (A-Z)"
@@ -7232,6 +7486,322 @@
     ],
     "在新工作树创建分支": [
       "Fork in New Worktree"
+    ],
+    "活跃中": [
+      "Active",
+      "active"
+    ],
+    "连接账号": [
+      "Connect Account",
+      "Connect account"
+    ],
+    "断开账号": [
+      "Disconnect Account",
+      "Disconnect account"
+    ],
+    "配置": [
+      "Configure",
+      "configure"
+    ],
+    "更新": [
+      "Update",
+      "update"
+    ],
+    "仍要更新": [
+      "Update Anyway"
+    ],
+    "连接": [
+      "Connect",
+      "connect"
+    ],
+    "断开连接": [
+      "Disconnect",
+      "disconnect"
+    ],
+    "重新连接": [
+      "Reconnect",
+      "reconnect"
+    ],
+    "登录授权": [
+      "Sign In",
+      "sign in"
+    ],
+    "退出登录": [
+      "Sign Out",
+      "sign out"
+    ],
+    "身份认证": [
+      "Authenticate"
+    ],
+    "重新认证": [
+      "Re-authenticate"
+    ],
+    "切换账号": [
+      "Switch Account",
+      "Switch account"
+    ],
+    "添加账号": [
+      "Add Account",
+      "Add account"
+    ],
+    "管理账号": [
+      "Manage Accounts",
+      "Manage accounts"
+    ],
+    "默认账号": [
+      "Default Account",
+      "Default account"
+    ],
+    "账号管理": [
+      "Accounts"
+    ],
+    "本地项目权限": [
+      "Local Permissions"
+    ],
+    "扩展": [
+      "Extensions"
+    ],
+    "浏览插件": [
+      "Browse Plugins"
+    ],
+    "浏览插件市场": [
+      "Browse Marketplace"
+    ],
+    "搜索插件市场": [
+      "Search Marketplace"
+    ],
+    "安装插件": [
+      "Install Plugin",
+      "Install plugin"
+    ],
+    "卸载插件": [
+      "Uninstall Plugin",
+      "Uninstall plugin"
+    ],
+    "启用插件": [
+      "Enable Plugin",
+      "Enable plugin"
+    ],
+    "禁用插件": [
+      "Disable Plugin",
+      "Disable plugin"
+    ],
+    "配置插件": [
+      "Configure Plugin",
+      "Configure plugin"
+    ],
+    "管理插件": [
+      "Manage Plugins",
+      "Manage plugins"
+    ],
+    "已安装插件": [
+      "Installed Plugins"
+    ],
+    "软件内置": [
+      "Bundled with the app"
+    ],
+    "用户安装": [
+      "Installed by you"
+    ],
+    "用户配置": [
+      "Listed in your config"
+    ],
+    "MCP 工具": [
+      "MCP Tools"
+    ],
+    "添加 MCP": [
+      "Add MCP"
+    ],
+    "添加 MCP 服务": [
+      "Add MCP Server",
+      "Add MCP server"
+    ],
+    "刷新 MCP 服务": [
+      "Refresh MCP servers"
+    ],
+    "删除服务器": [
+      "Delete server"
+    ],
+    "删除服务": [
+      "Delete Server"
+    ],
+    "删除 MCP 服务": [
+      "Delete MCP Server",
+      "Delete MCP server"
+    ],
+    "重启服务": [
+      "Restart Server",
+      "Restart server"
+    ],
+    "打开 MCP 配置": [
+      "Open MCP Config"
+    ],
+    "查看原始配置": [
+      "View raw config",
+      "View Raw Config"
+    ],
+    "暂无 MCP 服务": [
+      "No MCP servers"
+    ],
+    "暂未配置 MCP 服务": [
+      "No MCP servers configured"
+    ],
+    "未安装任何 MCP 服务": [
+      "No MCP servers installed"
+    ],
+    "插件详情": [
+      "Plugin details",
+      "Plugin Details"
+    ],
+    "发布者": [
+      "Publisher"
+    ],
+    "作者": [
+      "Author"
+    ],
+    "版本": [
+      "Version"
+    ],
+    "最新版本": [
+      "Latest version"
+    ],
+    "依赖项": [
+      "Dependencies"
+    ],
+    "说明文档": [
+      "Readme"
+    ],
+    "资源": [
+      "Resources"
+    ],
+    "提示词": [
+      "Prompts"
+    ],
+    "查看日志": [
+      "View Logs",
+      "View logs"
+    ],
+    "需要身份认证": [
+      "Authentication required"
+    ],
+    "需要登录授权": [
+      "Requires sign-in"
+    ],
+    "需要 API 密钥": [
+      "Requires API key"
+    ],
+    "已登录": [
+      "Signed in"
+    ],
+    "未登录": [
+      "Not signed in"
+    ],
+    "已退出登录": [
+      "Signed out"
+    ],
+    "已连接": [
+      "Connected",
+      "connected"
+    ],
+    "未连接": [
+      "Not Connected",
+      "Not connected"
+    ],
+    "已断开连接": [
+      "Disconnected"
+    ],
+    "正在安装...": [
+      "Installing..."
+    ],
+    "正在卸载...": [
+      "Uninstalling..."
+    ],
+    "正在更新...": [
+      "Updating..."
+    ],
+    "仅允许本次": [
+      "Allow Once",
+      "Allow once"
+    ],
+    "始终拒绝": [
+      "Always deny",
+      "Always Deny"
+    ],
+    "等待中": [
+      "Waiting",
+      "waiting"
+    ],
+    "管理权限": [
+      "Manage Permissions",
+      "Manage permissions"
+    ],
+    "授予访问权限": [
+      "Grant access"
+    ],
+    "撤销访问权限": [
+      "Revoke access"
+    ],
+    "移除账号": [
+      "Remove account",
+      "Remove Account"
+    ],
+    "测试连接": [
+      "Test connection"
+    ],
+    "重连服务": [
+      "Reconnect server"
+    ],
+    "重新加载插件": [
+      "Reload Plugin"
+    ],
+    "重新安装": [
+      "Reinstall"
+    ],
+    "查看详情": [
+      "View details",
+      "View Details"
+    ],
+    "MCP 配置": [
+      "MCP Config"
+    ],
+    "服务日志": [
+      "Server logs"
+    ],
+    "授权": [
+      "Authorize"
+    ],
+    "未授权": [
+      "Unauthorized"
+    ],
+    "权限被拒绝": [
+      "Permission denied"
+    ],
+    "需要授权": [
+      "Permissions required"
+    ],
+    "只读": [
+      "Read-only"
+    ],
+    "完全访问": [
+      "Full access"
+    ],
+    "已认证": [
+      "Verified"
+    ],
+    "已过期": [
+      "Outdated"
+    ],
+    "已弃用": [
+      "Deprecated"
+    ],
+    "可用插件": [
+      "Available Plugins"
+    ],
+    "目录": [
+      "Catalog"
+    ],
+    "展开 @all": [
+      "Expand @all"
     ]
   },
   "regex_rules": [
@@ -7312,8 +7882,8 @@
       "replacement": "在 $1"
     },
     {
-      "pattern": "^(\\d+(?:\\.\\d+)?)\\s*k?\\s*tokens?$",
-      "replacement": "$1 Token"
+      "pattern": "^(\\d+(?:\\.\\d+)?)\\s*(k?)\\s*tokens?$",
+      "replacement": "$1$2 Token"
     },
     {
       "pattern": "^(\\d+)\\s*of\\s*(\\d+)\\s*tokens?$",
@@ -7516,8 +8086,16 @@
       "replacement": "使用以下命令从官方模板初始化 $1："
     },
     {
-      "pattern": "^(Rules|Skills|Mcp Tools):\\s*([\\d,]+)\\s*tokens$",
-      "replacement": "$1: $2 tokens (提示词占用)"
+      "pattern": "^Rules:\\s*([\\d,]+)\\s*tokens$",
+      "replacement": "规则：$1 Token（提示词占用）"
+    },
+    {
+      "pattern": "^Skills:\\s*([\\d,]+)\\s*tokens$",
+      "replacement": "技能：$1 Token（提示词占用）"
+    },
+    {
+      "pattern": "^(?:MCP|Mcp)\\s+Tools:\\s*([\\d,]+)\\s*tokens$",
+      "replacement": "MCP 工具：$1 Token（提示词占用）"
     },
     {
       "pattern": "^STEP (\\d+) IMPROVEMENT WORKER$",
@@ -7708,8 +8286,8 @@
       "replacement": "$1 条包含规则"
     },
     {
-      "pattern": "^Plugins (\\d+)$",
-      "replacement": "插件列表 ($1)"
+      "pattern": "^Plugins\\s+(\\d+)$",
+      "replacement": "$1 个插件"
     },
     {
       "pattern": "^(.+?)\\s+·\\s+sign in for more$",
@@ -7877,7 +8455,7 @@
     },
     {
       "pattern": "^Account this MCP server uses:\\s*(.+)$",
-      "replacement": "该 MCP 服务端使用的关联账号：$1"
+      "replacement": "该 MCP 服务使用的关联账号：$1"
     },
     {
       "pattern": "^Remove shortcut\\s+(.+)\\s+for\\s+(.+)$",
@@ -7905,7 +8483,7 @@
     },
     {
       "pattern": "^Select model, current: (.*)$",
-      "replacement": "选择模型，当前: $1"
+      "replacement": "选择模型，当前：$1"
     },
     {
       "pattern": "^Deploy\\s+(.+?)\\s+to\\s+(.+)$",
@@ -7917,7 +8495,7 @@
     },
     {
       "pattern": "^Opens external link: (.*)$",
-      "replacement": "打开外部链接: $1"
+      "replacement": "打开外部链接：$1"
     },
     {
       "pattern": "^Branch,\\s*current:\\s*(.+)$",
@@ -7965,7 +8543,7 @@
     },
     {
       "pattern": "^Plugin:\\s*(.*)$",
-      "replacement": "插件: $1"
+      "replacement": "插件：$1"
     },
     {
       "pattern": "^(.*) finished$",
@@ -8164,15 +8742,15 @@
       "replacement": "侧边栏中的已归档项（$1）。"
     },
     {
-      "pattern": "^Swarms started in this conversation appear here automatically.+?Start one with\\s*(?:<code>)?/swarm(?:</code>)?\\.?$",
+      "pattern": "^Swarms started in this conversation appear here automatically.+?Start one with\\s+/swarm\\.?$",
       "replacement": "在当前会话中启动的智能体集群将自动显示在此处，包含协作看板、成员列表以及 @提及拓扑图。可以通过 /swarm 发起协作。"
     },
     {
-      "pattern": "^Open this pane from a conversation to see its swarm.+?start one with\\s*(?:<code>)?/swarm(?:</code>)?\\.?$",
+      "pattern": "^Open this pane from a conversation to see its swarm.+?start one with\\s+/swarm\\.?$",
       "replacement": "从正在进行智能体协作的会话中打开此面板以查看其集群动态。在此处发起集群请使用 /swarm。"
     },
     {
-      "pattern": "^Controls whether terminal commands require your approval before running\\.(?:\\s*\\n*.*)*$",
+      "pattern": "^Controls whether terminal commands require your approval before running\\.[\\s\\S]*$",
       "replacement": "控制终端命令在运行前是否需要人工批准。\n\n注意：此设置仅对向智能体发送的新消息生效，正在执行的响应将沿用先前的设置值。"
     },
     {
@@ -8229,7 +8807,7 @@
     },
     {
       "pattern": "^The\\ (.+?)\\ MCP\\ server\\ requires\\ configuration\\ parameters\\ before\\ it\\ can\\ be\\ started\\.$",
-      "replacement": "$1 MCP 服务器启动前需要先填写配置参数。"
+      "replacement": "$1 MCP 服务启动前需要先填写配置参数。"
     },
     {
       "pattern": "^When\\ toggled\\ on,\\ (.+?)\\ will\\ use\\ your\\ AI\\ credits\\ to\\ fulfill\\ model\\ requests\\ once\\ you…$",
@@ -8330,6 +8908,330 @@
     {
       "pattern": "^(.+?)\\s+\\((\\d+)\\s+image\\s+attachments?\\)$",
       "replacement": "$1 ($2 张图片附件)"
+    },
+    {
+      "pattern": "^(\\d+)\\s+off$",
+      "replacement": "$1 个已禁用"
+    },
+    {
+      "pattern": "^Allowed\\s+by\\s+you$",
+      "replacement": "已由您允许"
+    },
+    {
+      "pattern": "^Denied\\s+by\\s+you$",
+      "replacement": "已由您拒绝"
+    },
+    {
+      "pattern": "^Granted\\s+by\\s+you$",
+      "replacement": "已由您授权"
+    },
+    {
+      "pattern": "^Blocked\\s+by\\s+you$",
+      "replacement": "已由您拦截"
+    },
+    {
+      "pattern": "^Allow\\s+([A-Za-z0-9_.\\- ]+?)\\s+to\\s+use\\s+([A-Za-z0-9_.\\-/ ]+?)\\?$",
+      "replacement": "允许 $1 使用 $2 吗？"
+    },
+    {
+      "pattern": "^Allow\\s+([A-Za-z0-9_.\\- ]+?)\\s+to\\s+access\\s+([A-Za-z0-9_.\\-/ ]+?)\\?$",
+      "replacement": "允许 $1 访问 $2 吗？"
+    },
+    {
+      "pattern": "^Allow\\s+([A-Za-z0-9_.\\- ]+?)\\s+to\\s+read\\s+([A-Za-z0-9_.\\-/ ]+?)\\?$",
+      "replacement": "允许 $1 读取 $2 吗？"
+    },
+    {
+      "pattern": "^Allow\\s+([A-Za-z0-9_.\\- ]+?)\\s+to\\s+write\\s+([A-Za-z0-9_.\\-/ ]+?)\\?$",
+      "replacement": "允许 $1 写入 $2 吗？"
+    },
+    {
+      "pattern": "^Allow\\s+([A-Za-z0-9_.\\- ]+?)\\s+to\\s+execute\\s+([A-Za-z0-9_.\\-/ ]+?)\\?$",
+      "replacement": "允许 $1 执行 $2 吗？"
+    },
+    {
+      "pattern": "^No\\s+allowed\\s+paths(?:\\s+yet)?\\.?$",
+      "replacement": "暂无允许的路径"
+    },
+    {
+      "pattern": "^No\\s+denied\\s+paths(?:\\s+yet)?\\.?$",
+      "replacement": "暂无拒绝的路径"
+    },
+    {
+      "pattern": "^No\\s+allowed\\s+domains(?:\\s+yet)?\\.?$",
+      "replacement": "暂无允许的域名"
+    },
+    {
+      "pattern": "^No\\s+denied\\s+domains(?:\\s+yet)?\\.?$",
+      "replacement": "暂无拒绝的域名"
+    },
+    {
+      "pattern": "^No\\s+allowed\\s+rules(?:\\s+yet)?\\.?$",
+      "replacement": "暂无允许规则"
+    },
+    {
+      "pattern": "^No\\s+denied\\s+rules(?:\\s+yet)?\\.?$",
+      "replacement": "暂无拒绝规则"
+    },
+    {
+      "pattern": "^No\\s+allowed\\s+commands(?:\\s+yet)?\\.?$",
+      "replacement": "暂无允许的命令"
+    },
+    {
+      "pattern": "^No\\s+denied\\s+commands(?:\\s+yet)?\\.?$",
+      "replacement": "暂无拒绝的命令"
+    },
+    {
+      "pattern": "^(?:Failed to|Unable to)\\s+start\\s+(.+?)\\.?$",
+      "replacement": "无法启动 $1"
+    },
+    {
+      "pattern": "^(?:Failed to|Unable to)\\s+stop\\s+(.+?)\\.?$",
+      "replacement": "无法停止 $1"
+    },
+    {
+      "pattern": "^(?:Failed to|Unable to)\\s+restart\\s+(.+?)\\.?$",
+      "replacement": "无法重启 $1"
+    },
+    {
+      "pattern": "^(?:Failed to|Unable to)\\s+connect to\\s+(.+?)\\.?$",
+      "replacement": "无法连接到 $1"
+    },
+    {
+      "pattern": "^(?:Failed to|Unable to)\\s+load\\s+(.+?)\\.?$",
+      "replacement": "无法加载 $1"
+    },
+    {
+      "pattern": "^(?:Failed to|Unable to)\\s+install\\s+(.+?)\\.?$",
+      "replacement": "无法安装 $1"
+    },
+    {
+      "pattern": "^(?:Failed to|Unable to)\\s+uninstall\\s+(.+?)\\.?$",
+      "replacement": "无法卸载 $1"
+    },
+    {
+      "pattern": "^(?:Failed to|Unable to)\\s+enable\\s+(.+?)\\.?$",
+      "replacement": "无法启用 $1"
+    },
+    {
+      "pattern": "^(?:Failed to|Unable to)\\s+disable\\s+(.+?)\\.?$",
+      "replacement": "无法禁用 $1"
+    },
+    {
+      "pattern": "^(?:Failed to|Unable to)\\s+remove\\s+(.+?)\\.?$",
+      "replacement": "无法移除 $1"
+    },
+    {
+      "pattern": "^(?:Failed to|Unable to)\\s+delete\\s+(.+?)\\.?$",
+      "replacement": "无法删除 $1"
+    },
+    {
+      "pattern": "^(?:Failed to|Unable to)\\s+save\\s+(.+?)\\.?$",
+      "replacement": "无法保存 $1"
+    },
+    {
+      "pattern": "^Process exited with code\\s+(-?\\d+)\\.?$",
+      "replacement": "进程已退出，退出码：$1"
+    },
+    {
+      "pattern": "^Starting\\s+(.+?)(\\.\\.\\.|…)$",
+      "replacement": "正在启动 $1$2"
+    },
+    {
+      "pattern": "^Stopping\\s+(.+?)(\\.\\.\\.|…)$",
+      "replacement": "正在停止 $1$2"
+    },
+    {
+      "pattern": "^Connecting to\\s+(.+?)(\\.\\.\\.|…)$",
+      "replacement": "正在连接到 $1$2"
+    },
+    {
+      "pattern": "^Installing\\s+(.+?)(\\.\\.\\.|…)$",
+      "replacement": "正在安装 $1$2"
+    },
+    {
+      "pattern": "^Uninstalling\\s+(.+?)(\\.\\.\\.|…)$",
+      "replacement": "正在卸载 $1$2"
+    },
+    {
+      "pattern": "^Updating\\s+(.+?)(\\.\\.\\.|…)$",
+      "replacement": "正在更新 $1$2"
+    },
+    {
+      "pattern": "^([A-Za-z0-9_.\\- ]+?)\\s+is\\s+ready\\.?$",
+      "replacement": "$1 已就绪"
+    },
+    {
+      "pattern": "^([A-Za-z0-9_.\\- ]+?)\\s+is\\s+stopped\\.?$",
+      "replacement": "$1 已停止"
+    },
+    {
+      "pattern": "^([A-Za-z0-9_.\\- ]+?)\\s+is\\s+offline\\.?$",
+      "replacement": "$1 已离线"
+    },
+    {
+      "pattern": "^([A-Za-z0-9_.\\- ]+?)\\s+is\\s+online\\.?$",
+      "replacement": "$1 已在线"
+    },
+    {
+      "pattern": "^([A-Za-z0-9_.\\- ]+?)\\s+is\\s+healthy\\.?$",
+      "replacement": "$1 运行正常"
+    },
+    {
+      "pattern": "^([A-Za-z0-9_.\\- ]+?)\\s+is\\s+unhealthy\\.?$",
+      "replacement": "$1 运行异常"
+    },
+    {
+      "pattern": "^([A-Za-z0-9_.\\- ]+?)\\s+is\\s+connected\\.?$",
+      "replacement": "$1 已连接"
+    },
+    {
+      "pattern": "^([A-Za-z0-9_.\\- ]+?)\\s+is\\s+disconnected\\.?$",
+      "replacement": "$1 已断开连接"
+    },
+    {
+      "pattern": "^([A-Za-z0-9_.\\- ]+?)\\s+is\\s+unreachable\\.?$",
+      "replacement": "$1 无法访问"
+    },
+    {
+      "pattern": "^(\\d+)\\s+files?\\s+changed\\.?$",
+      "replacement": "已修改 $1 个文件"
+    },
+    {
+      "pattern": "^(\\d+)\\s+devices?\\s+connected\\.?$",
+      "replacement": "已连接 $1 台设备"
+    },
+    {
+      "pattern": "^(\\d+)\\s+devices?\\s+paired\\.?$",
+      "replacement": "已配对 $1 台设备"
+    },
+    {
+      "pattern": "^(\\d+)\\s+hosts?\\s+configured\\.?$",
+      "replacement": "已配置 $1 台主机"
+    },
+    {
+      "pattern": "^(\\d+)\\s+plugins?\\s+installed\\.?$",
+      "replacement": "已安装 $1 个插件"
+    },
+    {
+      "pattern": "^(\\d+)\\s+plugins?\\s+enabled\\.?$",
+      "replacement": "已启用 $1 个插件"
+    },
+    {
+      "pattern": "^(\\d+)\\s+plugins?\\s+disabled\\.?$",
+      "replacement": "已禁用 $1 个插件"
+    },
+    {
+      "pattern": "^(\\d+)\\s+plugins?\\s+available\\.?$",
+      "replacement": "$1 个可用插件"
+    },
+    {
+      "pattern": "^(\\d+)\\s+skills?\\s+available\\.?$",
+      "replacement": "$1 个可用技能"
+    },
+    {
+      "pattern": "^(\\d+)\\s+rules?\\s+matched\\.?$",
+      "replacement": "匹配 $1 条规则"
+    },
+    {
+      "pattern": "^(\\d+)\\s+hooks?\\s+installed\\.?$",
+      "replacement": "已安装 $1 个钩子"
+    },
+    {
+      "pattern": "^(\\d+)\\s+tools?\\s+available\\.?$",
+      "replacement": "$1 个可用工具"
+    },
+    {
+      "pattern": "^(\\d+)\\s+commands?\\s+available\\.?$",
+      "replacement": "$1 个可用命令"
+    },
+    {
+      "pattern": "^File\\s+modified:\\s*(.+)$",
+      "replacement": "文件已修改：$1"
+    },
+    {
+      "pattern": "^File\\s+added:\\s*(.+)$",
+      "replacement": "文件已新增：$1"
+    },
+    {
+      "pattern": "^File\\s+deleted:\\s*(.+)$",
+      "replacement": "文件已删除：$1"
+    },
+    {
+      "pattern": "^File\\s+renamed:\\s*(.+)$",
+      "replacement": "文件已重命名：$1"
+    },
+    {
+      "pattern": "^File\\s+moved:\\s*(.+)$",
+      "replacement": "文件已移动：$1"
+    },
+    {
+      "pattern": "^Already assigned to\\s+(.+)$",
+      "replacement": "已分配给 $1"
+    },
+    {
+      "pattern": "^Conflicts with\\s+(.+)$",
+      "replacement": "与 $1 冲突"
+    },
+    {
+      "pattern": "^Used by\\s+(.+)$",
+      "replacement": "已被 $1 占用"
+    },
+    {
+      "pattern": "^Reset\\s+(.+?)\\s+keybinding$",
+      "replacement": "重置 $1 快捷键"
+    },
+    {
+      "pattern": "^Clear\\s+(.+?)\\s+keybinding$",
+      "replacement": "清除 $1 快捷键"
+    },
+    {
+      "pattern": "^Remove\\s+(.+?)\\s+keybinding$",
+      "replacement": "移除 $1 快捷键"
+    },
+    {
+      "pattern": "^Reset\\s+(.+?)\\s+shortcut$",
+      "replacement": "重置 $1 快捷键"
+    },
+    {
+      "pattern": "^Clear\\s+(.+?)\\s+shortcut$",
+      "replacement": "清除 $1 快捷键"
+    },
+    {
+      "pattern": "^Remove\\s+(.+?)\\s+shortcut$",
+      "replacement": "移除 $1 快捷键"
+    },
+    {
+      "pattern": "^Last active:\\s*(.+)$",
+      "replacement": "上次活跃：$1"
+    },
+    {
+      "pattern": "^Last seen:\\s*(.+)$",
+      "replacement": "上次在线：$1"
+    },
+    {
+      "pattern": "^Last updated:\\s*(.+)$",
+      "replacement": "最近更新：$1"
+    },
+    {
+      "pattern": "^Last synced:\\s*(.+)$",
+      "replacement": "上次同步：$1"
+    },
+    {
+      "pattern": "^[Ll]ast seen\\s+(\\d+[smhd])\\s+ago$",
+      "replacement": "$1 前在线"
+    },
+    {
+      "pattern": "^Waiting on\\s+@([A-Za-z0-9_\\-]+)$",
+      "replacement": "等待 @$1 响应"
+    },
+    {
+      "pattern": "^Runs on\\s+([A-Za-z0-9_.\\-@]+)$",
+      "replacement": "运行于 $1"
+    },
+    {
+      "pattern": "^Post #(\\d+) was not found$",
+      "replacement": "未找到发言 #$1"
     }
   ],
   "exemptions": []
