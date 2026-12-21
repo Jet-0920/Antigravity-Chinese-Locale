@@ -77,6 +77,14 @@
     const RE_PROSE_EXEMPT_CLS = /copy-code-button|monaco-hover|badge/;
     const RE_CURSOR_POINTER = /\bcursor-pointer\b/;
     const RE_PROSE_CLS = /(?:^|\s)(?:markdown-body|prose|chat-message-content|conversation-turn)(?=\s|$)/;
+    const RE_CHAT_PROSE_CLS = /(?:^|\s)(?:chat-message-content|conversation-turn)(?=\s|$)/;
+    const INLINE_TEMPLATE_TAGS = nullMap({ P: true, TD: true, TH: true, LI: true, DD: true, EM: true, A: true });
+    const INLINE_TEMPLATE_CHILD_TAGS = nullMap({
+        A: true, CODE: true, STRONG: true, EM: true, B: true, I: true, SPAN: true, BR: true
+    });
+    const RE_CTX_FEEDBACK_DESC = /Feedback\s+Type|反馈类型|Bug\s+Report|错误报告|Steps\s+to\s+reproduce|复现步骤|Submit\s+Feedback|提交反馈/i;
+    const RE_LEADING_CJK_NO_SPACE = /^[，。；：！？、）】》”’（【《“‘]/;
+    const RE_TRAILING_CJK_NO_SPACE = /[（【《“‘，。；：！？、）】》”’]$/;
 
     const UI_CONTEXT_TAGS = nullMap({ BUTTON: true, NAV: true, LABEL: true, LEGEND: true });
     const UI_CONTEXT_ROLES = nullMap({
@@ -559,6 +567,9 @@
         let prefixBuckets = new Map();
         let fallbackRuleIndices = [];
         let exemptionsList = [];
+        let inlineTemplates = Object.create(null);
+        let inlineTemplateCount = 0;
+        let inlineTemplateCache = new WeakMap();
 
         const nativeMapProto = view.Map && view.Map.prototype ? view.Map.prototype : Map.prototype;
         const nativeMapHas = nativeMapProto.has;
@@ -651,6 +662,19 @@
             exact = Object.assign(Object.create(null), data.exact);
             reverse = Object.assign(Object.create(null), data.reverse_map);
             exemptionsList = Array.isArray(data.exemptions) ? data.exemptions.slice() : [];
+            inlineTemplates = Object.create(null);
+            inlineTemplateCount = 0;
+            if (data.inline_templates && typeof data.inline_templates === "object" && !Array.isArray(data.inline_templates)) {
+                for (const tplKey in data.inline_templates) {
+                    if (!Object.prototype.hasOwnProperty.call(data.inline_templates, tplKey)) continue;
+                    const tplVal = data.inline_templates[tplKey];
+                    if (Array.isArray(tplVal)) {
+                        inlineTemplates[tplKey] = tplVal;
+                        inlineTemplateCount++;
+                    }
+                }
+            }
+            inlineTemplateCache = new WeakMap();
             regexRules = [];
             prefixBuckets = new Map();
             fallbackRuleIndices = [];
@@ -681,7 +705,7 @@
             revision++;
             ruleResults.clear();
             if (typeof _onDictionaryLoaded === "function") {
-                _onDictionaryLoaded({ exact, reverse, regexRules, exemptionsList });
+                _onDictionaryLoaded({ exact, reverse, regexRules, exemptionsList, inlineTemplates });
             }
         }
 
@@ -1057,6 +1081,17 @@
                     }
                 }
                 return wrapWhitespace(original, trimmed, "用量");
+            }
+            if (trimmed === "Description" && contextNode && !checkInProse()) {
+                let dChk = contextNode.nodeType === 3 ? parentOrHost(contextNode) : contextNode;
+                for (let dd = 0; dd < 6 && dChk && dChk !== document.body && dChk !== document.documentElement; dd++) {
+                    const dtc = typeof dChk.textContent === "string" ? dChk.textContent : "";
+                    if (dtc.length > 1200) break;
+                    if (RE_CTX_FEEDBACK_DESC.test(dtc)) {
+                        return wrapWhitespace(original, trimmed, "问题描述");
+                    }
+                    dChk = parentOrHost(dChk);
+                }
             }
             if (trimmed === "Free" && contextNode && !checkInProse()) {
                 let fChk = contextNode.nodeType === 3 ? parentOrHost(contextNode) : contextNode;
@@ -1479,6 +1514,128 @@
             }
         }
 
+        function isInsideChatMessage(node) {
+            let curr = node;
+            while (curr && curr !== document.body && curr !== document.documentElement) {
+                if (curr.nodeType === 1) {
+                    if (typeof curr.hasAttribute === "function" && curr.hasAttribute("data-message-id")) {
+                        return true;
+                    }
+                    const clsStr = typeof curr.className === "string" ? curr.className : "";
+                    if (clsStr && RE_CHAT_PROSE_CLS.test(clsStr)) return true;
+                }
+                curr = parentOrHost(curr);
+            }
+            return false;
+        }
+
+        function isInlineSubtreeSafe(el, depth) {
+            if (depth > 4 || !INLINE_TEMPLATE_CHILD_TAGS[el.tagName]) return null;
+            if (el.isContentEditable || (typeof el.hasAttribute === "function" && el.hasAttribute("data-no-translate"))) {
+                return null;
+            }
+            let hasLinkOrCode = el.tagName === "A" || el.tagName === "CODE";
+            const children = el.childNodes;
+            if (children) {
+                if (children.length > 24) return null;
+                for (let i = 0; i < children.length; i++) {
+                    const ch = children[i];
+                    if (ch.nodeType === 1) {
+                        const res = isInlineSubtreeSafe(ch, depth + 1);
+                        if (res === null) return null;
+                        if (res) hasLinkOrCode = true;
+                    } else if (ch.nodeType !== 3 && ch.nodeType !== 8) {
+                        return null;
+                    }
+                }
+            }
+            return hasLinkOrCode;
+        }
+
+        function tryApplyInlineTemplate(el, force) {
+            if (inlineTemplateCount === 0 || !el || el.nodeType !== 1 || !INLINE_TEMPLATE_TAGS[el.tagName]) return false;
+            if (!force) {
+                const cached = inlineTemplateCache.get(el);
+                if (cached && cached.rev === revision) return cached.matched;
+            }
+            const children = el.childNodes;
+            if (!children || children.length < 2 || children.length > 24) {
+                inlineTemplateCache.set(el, { rev: revision, matched: false });
+                return false;
+            }
+            let rawTotalLen = 0;
+            let hasLinkOrCode = false;
+            let slotIdx = 0;
+            let sig = "";
+            const textSlots = [];
+            for (let i = 0; i < children.length; i++) {
+                const ch = children[i];
+                if (ch.nodeType === 3) {
+                    const prev = normalizeRecord(textSources.get(ch));
+                    const src = (prev && prev.output === ch.data) ? prev.source : ch.data;
+                    rawTotalLen += src.length;
+                    if (rawTotalLen > 1200) {
+                        inlineTemplateCache.set(el, { rev: revision, matched: false });
+                        return false;
+                    }
+                    sig += src.replace(RE_SPACE_RUN, " ");
+                    const trimmed = src.trim();
+                    if (trimmed) textSlots.push({ node: ch, source: src, trimmed });
+                } else if (ch.nodeType === 1) {
+                    const subHas = isInlineSubtreeSafe(ch, 1);
+                    if (subHas === null) {
+                        inlineTemplateCache.set(el, { rev: revision, matched: false });
+                        return false;
+                    }
+                    if (subHas) hasLinkOrCode = true;
+                    rawTotalLen += (ch.textContent || "").length;
+                    if (rawTotalLen > 1200) {
+                        inlineTemplateCache.set(el, { rev: revision, matched: false });
+                        return false;
+                    }
+                    sig += "{{" + (slotIdx++) + "}}";
+                } else if (ch.nodeType !== 8) {
+                    inlineTemplateCache.set(el, { rev: revision, matched: false });
+                    return false;
+                }
+            }
+            const finalSig = sig.trim().replace(RE_SPACE_RUN, " ");
+            const reps = hasLinkOrCode && textSlots.length > 0 ? inlineTemplates[finalSig] : undefined;
+            if (!Array.isArray(reps) || reps.length !== textSlots.length) {
+                inlineTemplateCache.set(el, { rev: revision, matched: false });
+                return false;
+            }
+            const ctxMask = getNodeContextMask(el, false);
+            if ((ctxMask & CTX_EXCLUDED) !== 0 || isInsideChatMessage(el)) {
+                inlineTemplateCache.set(el, { rev: revision, matched: false });
+                return false;
+            }
+            const nextValues = new Array(reps.length);
+            for (let i = 0; i < reps.length; i++) {
+                const rawRep = reps[i];
+                if (typeof rawRep !== "string") {
+                    inlineTemplateCache.set(el, { rev: revision, matched: false });
+                    return false;
+                }
+                const slot = textSlots[i];
+                let nextVal = rawRep;
+                if (rawRep !== "" && rawRep.trim() === rawRep) {
+                    nextVal = wrapWhitespace(slot.source, slot.trimmed, rawRep);
+                    if (RE_LEADING_CJK_NO_SPACE.test(rawRep)) nextVal = nextVal.trimStart();
+                    if (RE_TRAILING_CJK_NO_SPACE.test(rawRep)) nextVal = nextVal.trimEnd();
+                }
+                nextValues[i] = nextVal;
+            }
+            for (let i = 0; i < textSlots.length; i++) {
+                const slot = textSlots[i];
+                const nextData = nextValues[i];
+                textSources.set(slot.node, { source: slot.source, output: nextData, revision, ctx: ctxMask, inline: true });
+                if (slot.node.data !== nextData) slot.node.data = nextData;
+            }
+            inlineTemplateCache.set(el, { rev: revision, matched: true });
+            return true;
+        }
+
         function translateTextNode(node, force) {
             const previous = normalizeRecord(textSources.get(node));
             const current = node.data;
@@ -1487,6 +1644,10 @@
 
             const ctxMask = getNodeContextMask(node, false);
             const allowed = (ctxMask & CTX_EXCLUDED) === 0;
+            if (previous && previous.inline && previous.output === current && previous.revision === revision &&
+                allowed && previous.ctx === ctxMask && !isInsideChatMessage(node)) {
+                return;
+            }
             if (!force && previous && previous.output === current && previous.revision === revision &&
                 allowed && previous.ctx === ctxMask) {
                 return;
@@ -1557,6 +1718,7 @@
                 translateTextNode(node, force);
             } else if (node.nodeType === 1) {
                 if (node.hasAttributes()) translateAttributes(node, LABEL_ATTRIBUTES, force);
+                if (inlineTemplateCount > 0 && !(walkOpts && walkOpts.restoreMode)) tryApplyInlineTemplate(node, force);
                 if (node.shadowRoot && node.shadowRoot.mode === "open") attachShadowRoot(node, walkOpts);
             }
         }
@@ -1609,6 +1771,7 @@
                 }
                 const cls = typeof node.className === "string" ? node.className : "";
                 if (cls && RE_EXCLUDED_CLS.test(cls)) return FILTER_REJECT;
+                if (inlineTemplateCount > 0 && INLINE_TEMPLATE_TAGS[tag]) return FILTER_ACCEPT;
                 return (node.hasAttributes() || (node.shadowRoot && node.shadowRoot.mode === "open")) ? FILTER_ACCEPT : FILTER_SKIP;
             }
             return FILTER_SKIP;
@@ -1750,12 +1913,18 @@
             const record = batch.records[batch.index];
             if (record.type === "childList" && batch.addedIndex < record.addedNodes.length) {
                 const added = record.addedNodes[batch.addedIndex++];
+                const tp = inlineTemplateCount > 0 ? parentOrHost(added) : null;
+                const canInline = !!(tp && tp.nodeType === 1 && INLINE_TEMPLATE_TAGS[tp.tagName]);
+                if (canInline) inlineTemplateCache.delete(tp);
                 if (added.nodeType === 3) {
                     if (isTracked(added)) {
-                        translateTextNode(added, false);
-                        recheckScheduleSiblings(added);
+                        if (!canInline || !tryApplyInlineTemplate(tp, true)) {
+                            translateTextNode(added, false);
+                            recheckScheduleSiblings(added);
+                        }
                     }
                 } else if (added.nodeType === 1) {
+                    if (canInline) tryApplyInlineTemplate(tp, true);
                     queueWalk(added, { force: false });
                     recheckScheduleSiblings(added);
                 }
@@ -1764,8 +1933,13 @@
                 if (record.type === "characterData") {
                     const prevText = normalizeRecord(textSources.get(record.target));
                     if (!prevText || prevText.output !== record.target.data || prevText.revision !== revision) {
-                        translateTextNode(record.target, false);
-                        recheckScheduleSiblings(record.target);
+                        const tp = inlineTemplateCount > 0 ? parentOrHost(record.target) : null;
+                        const canInline = !!(tp && tp.nodeType === 1 && INLINE_TEMPLATE_TAGS[tp.tagName]);
+                        if (canInline) inlineTemplateCache.delete(tp);
+                        if (!canInline || !tryApplyInlineTemplate(tp, true)) {
+                            translateTextNode(record.target, false);
+                            recheckScheduleSiblings(record.target);
+                        }
                     }
                 } else if (record.type === "attributes") {
                     const attrName = record.attributeName;
@@ -1822,6 +1996,9 @@
                 }
                 if (walk.root.hasAttributes()) {
                     translateAttributes(walk.root, LABEL_ATTRIBUTES, walk.force);
+                    workDone++;
+                }
+                if (inlineTemplateCount > 0 && !walk.restoreMode && tryApplyInlineTemplate(walk.root, walk.force)) {
                     workDone++;
                 }
                 if (walk.root.shadowRoot && walk.root.shadowRoot.mode === "open") {
@@ -2063,6 +2240,7 @@
             shadowCount = 0;
             queuedRoots = new WeakMap();
             ruleResults.clear();
+            inlineTemplateCache = new WeakMap();
             missedMap.clear();
             samplerEnabled = false;
             forceUrgentFirst = false;

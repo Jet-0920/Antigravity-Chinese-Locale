@@ -358,7 +358,7 @@
     "Auth and Billing": "账号与账单问题",
     "Remote Control Issue": "远程控制故障",
     "General Feedback": "常规使用反馈",
-    "Description": "问题描述",
+    "Description": "说明",
     "Steps to reproduce the issue": "复现此问题的详细步骤",
     "Expected behavior": "预期行为",
     "Actual behavior": "实际行为",
@@ -661,7 +661,7 @@
     "Skill": "技能",
     "Rule": "规则",
     "MCP Server": "MCP 服务",
-    "Hook": "钩子 (Hook)",
+    "Hook": "钩子",
     "Hooks": "钩子",
     "Built-in": "内置",
     "Custom": "自定义",
@@ -1311,7 +1311,7 @@
     "To no one": "未指定接收者",
     "All channels": "所有频道",
     "Follow": "跟随最新",
-    "Latest": "最新消息",
+    "Latest": "最新",
     "Interface Layout": "界面布局",
     "Knowledge Work": "知识工作",
     "Simplified interface for research, writing, and everyday tasks.": "适用于研究、写作与日常事务的精简界面。",
@@ -1939,7 +1939,7 @@
     "Dependencies": "依赖项",
     "Permissions": "权限管理",
     "Author": "作者",
-    "Official": "官方扩展",
+    "Official": "官方",
     "Partner": "合作伙伴",
     "Community": "社区",
     "version": "版本",
@@ -4050,7 +4050,7 @@
     "Installed only": "仅看已安装",
     "Enabled only": "仅看已启用",
     "Sort by": "排序方式",
-    "Popular": "热门扩展",
+    "Popular": "热门",
     "Recently updated": "最近更新",
     "Name (A-Z)": "名称 (A-Z)",
     "Newest": "最新发布",
@@ -5337,7 +5337,374 @@
     "Open the interactive 3D robotic actuator assembly demo in the viewport and inspect its joints, cross-section, and exploded view.": "在视口中打开交互式 3D 机器人执行器装配体演示，查看其关节结构、剖视图与爆炸图。",
     "Generate a parametric aluminum mounting bracket with M4 heat-set inserts, export STEP, run DFM checks, and inspect it in 3D.": "生成带 M4 热熔螺母柱的参数化铝制安装支架，导出 STEP 文件、运行 DFM 可制造性检查并在 3D 视口中审查。",
     "Size a 12V-to-5V 3A synchronous buck converter, verify ripple and phase margin in SPICE, and inspect the waveforms in the viewport.": "为 12V 转 5V 3A 同步降压转换器进行器件选型，在 SPICE 中验证纹波与相位裕度，并在视口中查看仿真波形。",
-    "Could not load earlier posts": "无法加载更早的发言"
+    "Could not load earlier posts": "无法加载更早的发言",
+    "Added plugins sync with Antigravity remote.": "已添加的插件会与 Antigravity 远程版同步。",
+    "Added plugins sync with Antigravity app.": "已添加的插件会与 Antigravity 应用同步。",
+    "Added plugins are available in new conversations": "已添加的插件将在新对话中可用",
+    "Added plugins are available in new conversations and sync with Antigravity app.": "已添加的插件将在新对话中可用，并与 Antigravity 应用同步。",
+    "Added plugins are available on your next message": "已添加的插件将在您的下一条消息中可用",
+    "Added plugins are available on your next message and sync with Antigravity app.": "已添加的插件将在您的下一条消息中可用，并与 Antigravity 应用同步。",
+    "What's included": "包含内容",
+    "Example prompts": "示例提示词",
+    "What's in this bundle": "此组合包包含的内容",
+    "No plugins available in the marketplace.": "插件市场中暂无可用插件。",
+    "No plugins available": "暂无可用插件",
+    "No Plugins Available": "暂无可用插件",
+    "No matching plugins found.": "未找到匹配的插件。",
+    "No plugins match your search.": "没有符合您搜索条件的插件。",
+    "No description available.": "暂无说明。",
+    "No bundles available.": "暂无可用组合包。",
+    "No MCP servers available.": "暂无可用的 MCP 服务。",
+    "No MCP servers yet. Use Add to browse the store.": "暂无 MCP 服务。请使用“添加”浏览商店。",
+    "No MCP servers are currently allowed by your organization.": "您的组织目前未允许任何 MCP 服务。",
+    "No organization-approved MCP servers are available": "暂无经组织批准的可用 MCP 服务",
+    "No skills or rules match this filter.": "没有符合此筛选条件的技能或规则。",
+    "No skills or rules yet.": "暂无技能或规则。",
+    "No apps connected yet. Connect one from Marketplace.": "尚未连接任何应用。请从插件市场连接应用。",
+    "Add a plugin": "添加插件",
+    "Add a skill": "添加技能",
+    "Plugins views": "插件视图",
+    "See more in Plugins": "在“插件”中查看更多",
+    "See less in Plugins": "在“插件”中收起",
+    "See more results": "查看更多结果",
+    "Bundles": "组合包",
+    "Add bundle": "添加组合包",
+    "Curated sets of plugins for common workflows and roles.": "适用于常见工作流与角色的精选插件合集。",
+    "Review bundle before adding": "添加前请先检查组合包",
+    "This bundle has no plugins yet.": "此组合包中暂无插件。",
+    "Bundle contents updated": "组合包内容已更新",
+    "Disabling or removing this bundle doesn't affect it.": "禁用或移除此组合包不会影响该插件。",
+    "All plugins in this bundle are blocked by organization policy.": "此组合包中的所有插件均已被组织政策阻止。",
+    "Remaining plugins in this bundle are blocked by organization policy.": "此组合包中的其余插件均已被组织政策阻止。",
+    "Could not verify update status after bundle update. Retry to update.": "组合包更新后无法验证更新状态。请重试更新。",
+    "Marketplace notice": "插件市场声明",
+    "Included with plugin": "插件附带的权限",
+    "Included in:": "包含于：",
+    "These come with the plugin and can't be revoked.": "这些权限随插件附带，无法撤销。",
+    "Loading...": "正在加载...",
+    "Loading bundle...": "正在加载组合包...",
+    "Loading bundles...": "正在加载组合包...",
+    "Loading hooks...": "正在加载钩子...",
+    "Loading MCP servers...": "正在加载 MCP 服务...",
+    "Loading skills…": "正在加载技能…",
+    "Loading workspace plugins...": "正在加载工作区插件...",
+    "Adding...": "正在添加...",
+    "Removing...": "正在移除...",
+    "Replacing...": "正在替换...",
+    "Try again": "重试",
+    "Try Again": "重试",
+    "Updated": "已更新",
+    "Removed": "已移除",
+    "Auto-updated": "已自动更新",
+    "Search...": "搜索...",
+    "MCP error": "MCP 错误",
+    "Sort": "排序",
+    "All plugins updated": "所有插件均已更新",
+    "Updating all plugins": "正在更新所有插件",
+    "Clear auto-updated plugins": "清除已自动更新的插件",
+    "Updates also apply automatically on next restart.": "更新也会在下次重启时自动应用。",
+    "Configure MCP Server": "配置 MCP 服务",
+    "View MCP servers": "查看 MCP 服务",
+    "Your MCP servers": "您的 MCP 服务",
+    "Add custom MCP server": "添加自定义 MCP 服务",
+    "Add a remote MCP server by URL to use its tools in your agents.": "通过 URL 添加远程 MCP 服务，即可在您的智能体中使用其工具。",
+    "Search for MCP servers to add to your configuration": "搜索要添加到配置中的 MCP 服务",
+    "Search MCP servers by name": "按名称搜索 MCP 服务",
+    "Browse MCP resources": "浏览 MCP 资源",
+    "Use Add MCP to browse the store.": "请使用“添加 MCP”浏览商店。",
+    "MCP Servers Disabled": "MCP 服务已禁用",
+    "MCP servers are disabled by your organization's administrator.": "MCP 服务已被您的组织管理员禁用。",
+    "MCP servers are unavailable until your organization's policy loads.": "在您的组织政策加载完成前，MCP 服务暂不可用。",
+    "Your administrator has disabled MCP servers for this workspace.": "您的管理员已为此工作区禁用 MCP 服务。",
+    "Organization MCP Allowlist (Read-Only)": "组织 MCP 允许列表（只读）",
+    "These MCP allowlist rules are enforced by your organization's administrator.": "这些 MCP 允许列表规则由您的组织管理员强制执行。",
+    "Your organization's allowlist controls which MCP servers can be installed.": "您的组织允许列表控制可安装哪些 MCP 服务。",
+    "Unnamed MCP Server": "未命名 MCP 服务",
+    "Error while running MCP tool": "运行 MCP 工具时出错",
+    "Allow using this MCP tool?": "允许使用此 MCP 工具？",
+    "Save rule to always allow using this MCP tool?": "保存规则以始终允许使用此 MCP 工具？",
+    "How this server appears in your list of MCP servers. You can change the suggested name.": "此服务在您的 MCP 服务列表中的显示名称。您可以更改建议的名称。",
+    "If you add multiple accounts, MCP servers use the one marked Default.": "如果您添加了多个账号，MCP 服务会使用标记为“默认”的账号。",
+    "Enter the required configuration values to install this MCP server.": "请输入安装此 MCP 服务所需的配置值。",
+    "Only use MCP servers from developers you trust. Google does not control which tools developers make available and cannot verify that they will work as intended or that they won't change.": "请仅使用您信任的开发者提供的 MCP 服务。Google 无法控制开发者提供哪些工具，也无法验证这些工具是否能按预期运行或不会发生变化。",
+    "Could not determine MCP config file path": "无法确定 MCP 配置文件路径",
+    "Could not determine MCP config file path. Please check your home directory settings.": "无法确定 MCP 配置文件路径。请检查您的主目录设置。",
+    "Could not find the MCP config file.": "无法找到 MCP 配置文件。",
+    "Could not read MCP config file": "无法读取 MCP 配置文件",
+    "Failed to open MCP config file": "未能打开 MCP 配置文件",
+    "MCP config file already exists. Try again.": "MCP 配置文件已存在。请重试。",
+    "MCP config file contains invalid JSON. Fix the file and try again.": "MCP 配置文件包含无效的 JSON。请修复该文件并重试。",
+    "This will remove it from your MCP configuration.": "此操作会将其从您的 MCP 配置中移除。",
+    "This deletes the server from your plugins and signs you out of it.": "此操作会从您的插件中删除该服务，并使您退出该服务的登录状态。",
+    "Sign in required.": "需要登录。",
+    "Account Error:": "账号错误：",
+    "Enable the plugin to sign in.": "请启用该插件以登录。",
+    "Enable this plugin to manage its accounts.": "请启用此插件以管理其账号。",
+    "This plugin requires authentication before the agent can use its tools.": "此插件需要先完成身份验证，智能体才能使用其工具。",
+    "Add your API key or configuration to use this plugin.": "请添加您的 API 密钥或配置以使用此插件。",
+    "Services this plugin connects to on your behalf.": "此插件代表您连接的服务。",
+    "Replace": "替换",
+    "Replace with": "替换为",
+    "Replacing removes the currently installed plugin and installs the new one in its place.": "替换会移除当前安装的插件，并在原位置安装新插件。",
+    "Add anyway": "仍要添加",
+    "Review contents": "检查内容",
+    "Review hooks before enabling": "启用前请检查钩子",
+    "Disabled until you review and enable this plugin.": "在您检查并启用此插件之前将保持禁用。",
+    "This plugin was force disabled.": "此插件已被强制禁用。",
+    "This skill was force disabled.": "此技能已被强制禁用。",
+    "Paused: review changes to re-enable.": "已暂停：请审查更改以重新启用。",
+    "Paused: setup required to re-enable.": "已暂停：请完成设置以重新启用。",
+    "Plugin contents updated": "插件内容已更新",
+    "Plugin disabled": "插件已禁用",
+    "Plugin operations are not supported in this environment.": "此环境中不支持插件操作。",
+    "Plugin panel is unavailable.": "插件面板不可用。",
+    "Plugin removal is not available.": "插件移除功能不可用。",
+    "Plugin view unavailable": "插件视图不可用",
+    "Plugins are disabled by your organization. Built-in plugins remain active.": "插件已被您的组织禁用。内置插件仍处于启用状态。",
+    "Plugins are unavailable until your organization's policy loads.": "在您的组织政策加载完成前，插件暂不可用。",
+    "The plugin marketplace is disabled by your organization.": "插件市场已被您的组织禁用。",
+    "The suggested plugin isn't in the marketplace.": "推荐的插件不在插件市场中。",
+    "Marketplace installs aren't available remotely. Open this chat on the paired computer to add this plugin.": "无法在远程端安装插件市场插件。请在已配对的电脑上打开此对话以添加该插件。",
+    "This plugin may be uninstalled, disabled, or unavailable in your current conversation.": "此插件可能已卸载、已禁用，或在当前对话中不可用。",
+    "This plugin view runs inside a conversation. Start a new conversation, then open it again.": "此插件视图需在对话中运行。请发起新对话后再重新打开。",
+    "This plugin is currently stopped. Events and stdout streams will appear here once started.": "此插件当前已停止。启动后，事件和 stdout 流将显示在此处。",
+    "Start Plugin": "启动插件",
+    "Open plugin page": "打开插件页面",
+    "Open Plugins": "打开插件",
+    "Open skill page": "打开技能页面",
+    "Collapse Plugins": "收起插件",
+    "Expand Plugins": "展开插件",
+    "Explore other marketplace plugins": "探索插件市场中的其他插件",
+    "Build With Google plugins": "Build With Google 插件",
+    "Choose plugins environment": "选择插件环境",
+    "Default Plugins": "默认插件",
+    "Include default plugins, such as default skills.": "包含默认插件，例如默认技能。",
+    "Include Jetski default plugins": "包含 Jetski 默认插件",
+    "When enabled, the agent will include default plugins, including default skills.": "启用后，智能体将包含默认插件（包括默认技能）。",
+    "Skills & MCP": "技能与 MCP",
+    "Active Skills": "活跃技能",
+    "Enable Recommended Skills": "启用推荐技能",
+    "Replace Skill": "替换技能",
+    "Remote skill storage limit reached.": "已达到远程技能存储上限。",
+    "This removes it from your remote personal skills.": "此操作会将其从您的远程个人技能中移除。",
+    "This skill came from the marketplace, so you can add it again whenever you need it.": "此技能来自插件市场，您可以随时重新添加。",
+    "Install this plugin to see the commands it adds, along with its skills, agents and MCP servers.": "安装此插件即可查看其添加的命令，以及其中的技能、智能体和 MCP 服务。",
+    "Plugins are packaged collections of skills and MCPs to help the Agent work with Google developer products. You can always change your choices in Settings.": "插件是打包整合的技能与 MCP 集合，可帮助智能体配合使用 Google 开发者产品。您随时可以在“设置”中更改选择。",
+    "UI Plugin (SidePanel)": "UI 插件（侧边栏）",
+    "UI plugins": "UI 插件",
+    "From a plugin": "来自插件",
+    ", from a plugin": "，来自插件",
+    "Managed by a plugin": "由插件管理",
+    "Could not load plugin panels": "无法加载插件面板",
+    "Could not load plugin panels.": "无法加载插件面板列表。",
+    "Could not load the plugin panel.": "无法加载插件面板。",
+    "Could not start the plugin panel.": "无法启动插件面板。",
+    "Couldn't load plugin configuration.": "无法加载插件配置。",
+    "Couldn't load the suggested plugin.": "无法加载推荐的插件。",
+    "Encountered an error while running the plugin.": "运行插件时出错。",
+    "Failed to toggle plugin. Please try again.": "未能启用或禁用插件。请重试。",
+    "Failed to upload skills.": "未能上传技能。",
+    "Plugin configuration is missing a server URL variable.": "插件配置缺少服务 URL 变量。",
+    "Plugin configuration is missing an allowed host.": "插件配置缺少允许的主机。",
+    "Reconnect this machine to view or manage its plugins, skills, and servers.": "请重新连接此机器，以查看或管理其插件、技能和服务。",
+    "You can view or manage plugins, skills, and servers once this machine is connected and available.": "此机器连接并可用后，您即可查看或管理插件、技能和服务。",
+    "Configure workspace-specific permissions, resources, and plugins.": "配置工作区特定的权限、资源和插件。",
+    "Bring rules, skills, MCP servers, and recent local chats from other coding apps into Antigravity.": "将其他编程应用中的规则、技能、MCP 服务和近期本地对话导入 Antigravity。",
+    "Install or enable the Google Drive plugin in Plugins to search files with @drive: or paste Drive links": "在“插件”中安装或启用 Google Drive 插件，以便使用 @drive: 搜索文件或粘贴 Drive 链接",
+    "Put large folders or batches of files in Google Drive, then set up the Google Drive plugin to reference them directly with @drive.": "将大型文件夹或批量文件放入 Google Drive，然后配置 Google Drive 插件，即可通过 @drive 直接引用它们。",
+    "Server URL must start with https:// (for example, https://server.example.com/mcp).": "服务 URL 必须以 https:// 开头（例如 https://server.example.com/mcp）。",
+    "Enter a valid public https:// server URL without credentials, backslashes, or \"..\" path segments (for example, https://server.example.com/mcp).": "请输入有效的公开 https:// 服务 URL，不要包含凭据、反斜杠或“..”路径段（例如 https://server.example.com/mcp）。",
+    "Failed to download Firebase skill.": "未能下载 Firebase 技能。",
+    "This project uses Firebase. Do you want to download the Firebase skill?": "此项目使用 Firebase。要下载 Firebase 技能吗？",
+    "Upload Debug Bundle": "上传调试包",
+    "+ Add Hook": "+ 添加钩子",
+    "Agent Hooks Configuration": "智能体钩子配置",
+    "Manage Hooks": "管理钩子",
+    "Manage hooks": "管理钩子",
+    "New hook name": "新钩子名称",
+    "Hook commands could not be loaded for preview.": "无法加载钩子命令以供预览。",
+    "Hook will trigger if any tool is executed.": "执行任何工具时都会触发钩子。",
+    "Hook with this name already exists": "此名称的钩子已存在",
+    "Hooks run local commands automatically during agent lifecycle events with access to conversation context.": "钩子会在智能体生命周期事件发生时自动运行本地命令，并可访问对话上下文。",
+    "Hooks run local commands automatically during agent lifecycle events with access to conversation context. Review commands before installing.": "钩子会在智能体生命周期事件发生时自动运行本地命令，并可访问对话上下文。请在安装前检查命令。",
+    "Support": "支持",
+    "Report": "报告",
+    "Issues": "问题",
+    "Terms": "条款",
+    "Summary": "摘要",
+    "Metadata": "元数据",
+    "Maintainer": "维护者",
+    "Owner": "所有者",
+    "Release": "发行版",
+    "Published": "已发布",
+    "Created": "已创建",
+    "Available": "可用",
+    "Updates": "更新",
+    "Revoke": "撤销",
+    "Capabilities": "能力",
+    "Contents": "内容",
+    "Installs": "安装量",
+    "Size": "大小",
+    "Logs": "日志",
+    "Health": "健康状态",
+    "Warning": "警告",
+    "Compatibility": "兼容性",
+    "Requires": "依赖项",
+    "Env vars": "环境变量",
+    "OAuth": "OAuth 授权",
+    "Auth": "身份验证",
+    "Discover plugins": "发现插件",
+    "Add plugin": "添加插件",
+    "Remove plugin": "移除插件",
+    "Import plugin": "导入插件",
+    "Custom plugin": "自定义插件",
+    "Local plugin": "本地插件",
+    "Reload plugins": "重新加载插件",
+    "Refresh marketplace": "刷新插件市场",
+    "CAD and Simulation": "CAD 与仿真",
+    "Chemistry": "化学",
+    "Genomics": "基因组学",
+    "Mass Spectrometry": "质谱分析",
+    "Robotics": "机器人技术",
+    "Science Overview": "科学概览",
+    "Scientific Literature": "科学文献",
+    "Structural Biology": "结构生物学",
+    "Connect Harvey's legal AI to Antigravity for general legal Q&A, Vault project document analysis, and specialized knowledge source research.": "将 Harvey 法律 AI 接入 Antigravity，用于通用法律问答、Vault 项目文档分析及专业知识库检索研究。",
+    "Easily deploy managed PostgreSQL (pg), Kafka, OpenSearch, Clickhouse and other databases, streaming and apps. Free tier available, up and running in minutes.": "轻松部署托管的 PostgreSQL (pg)、Kafka、OpenSearch、ClickHouse 等数据库、流式服务与应用。提供免费套餐，几分钟内即可启动运行。",
+    "Manage Any.do personal tasks, workspace boards and sections, subtasks, reminders, and connected calendar events from your agent.": "通过智能体直接管理 Any.do 个人任务、工作区看板与分区、子任务、提醒及已关联的日历事件。",
+    "General guidance for licensed professionals facing licensing-board complaints, investigations, CE audits, deadlines and next steps. Not legal advice.": "面向执业专业人士的通用指引，协助应对执照管理委员会投诉、调查、继续教育（CE）审核、截止日期及后续步骤（不构成法律建议）。",
+    "Real-time SAST guardrails, supply chain package risk enrichment, and secrets/SCA scanning of agent file edits, powered by Palo Alto Networks Cortex AppSec.": "由 Palo Alto Networks Cortex AppSec 提供支持，为智能体的文件编辑提供实时 SAST 安全护栏、供应链依赖风险增强以及密钥/SCA 扫描。",
+    "Search U.S. case law, federal dockets and filings, judges and oral arguments from CourtListener, and verify legal citations. Includes skills for legal research, citation checking, docket research and judge research.": "从 CourtListener 检索美国判例法、联邦案卷与诉讼文件、法官信息及口头辩论记录，并核验法律引用。包含法律研究、引用核查、案卷检索与法官研究技能。",
+    "Civil legal guidance for people handling a U.S. court case without a lawyer: assess a case, find procedural deadlines, and get next steps.": "面向自行处理美国民事诉讼当事人的法律指引：评估案件、查找程序截止日期并获取后续行动建议。",
+    "Databricks skills for the CLI, Apps, Lakebase, Model Serving, Lakeflow Jobs, Spark Declarative Pipelines, Declarative Automation Bundles (DABs), and classic-to-serverless migration. On CLI v1.27.0+, the skills tag CLI requests with loaded skill names in the User-Agent, sent to your Databricks workspace or account and, for some auth types, the token provider. Opt out with DATABRICKS_CLI_DISABLE_TELEMETRY=1.": "提供 Databricks CLI、Apps、Lakebase、Model Serving、Lakeflow Jobs、Spark Declarative Pipelines、Declarative Automation Bundles (DABs) 以及经典架构迁移至无服务架构的技能。在 CLI v1.27.0+ 中，技能会在 User-Agent 中附加已加载技能名称并发送至您的 Databricks 工作区或账号（部分认证方式还会发送至令牌提供方），可通过设置 DATABRICKS_CLI_DISABLE_TELEMETRY=1 退出。",
+    "Legal research over national and EU law for lawyers: legislation, case law and regulatory decisions, every result linked to its source.": "面向律师的国家与欧盟法律研究工具：涵盖法规、判例法及监管决定，每项结果均附带原始来源链接。",
+    "Develop, verify, deploy, and monitor mobile apps with Expo and React Native, from Expo docs to EAS builds, TestFlight, and app stores.": "使用 Expo 和 React Native 开发、验证、部署并监控移动应用，覆盖从 Expo 文档到 EAS 构建、TestFlight 及各大应用商店的全流程。",
+    "Search and access more data. Search the web, scrape any page into clean Markdown or structured data, and interact with live pages through hosted Firecrawl MCP.": "检索并获取更多数据。通过托管的 Firecrawl MCP 服务搜索网页、将任意页面抓取为整洁的 Markdown 或结构化数据，并与实时网页进行交互。",
+    "Export Google Antigravity agent, model, tool, and sub-agent spans through the CoreWeave Forge SDK.": "通过 CoreWeave Forge SDK 导出 Google Antigravity 智能体、模型、工具及子智能体的链路追踪 Span。",
+    "Work with your Ideals virtual data rooms: find and read documents, manage rooms, folders, users and permissions, and handle Q&A for due diligence.": "操作您的 Ideals 虚拟数据室：查找与阅读文档、管理数据室、文件夹、用户及权限，并处理尽职调查问答。",
+    "Create and edit images with Kling Image 4.0, generate Kling 4.0 and Flash videos with supported HDR settings, reuse Elements, and track tasks.": "使用 Kling Image 4.0 创建与编辑图像，生成支持 HDR 设置的 Kling 4.0 与 Flash 视频，复用主体元素并跟踪任务进度。",
+    "Use legal methods and guidance shared by practitioners directly in Antigravity. Discover legal agent skills and apply their authors' methodologies.": "直接在 Antigravity 中运用执业律师分享的法律方法与指引。发现法律智能体技能并应用其作者的方法论。",
+    "Search and resolve primary legal sources across 230+ jurisdictions: legislation, case law, and citations, via the Legal Data Hunter MCP.": "通过 Legal Data Hunter MCP 服务在 230 多个司法管辖区中检索并解析一手法律渊源，涵盖法规、判例法及法律引用。",
+    "Search what LegalQuants members know about legal AI: community discussions, curated notes and your member profile. Sign in with your LegalQuants account.": "检索 LegalQuants 成员关于法律 AI 的知识积累：包括社区讨论、精选笔记及您的会员资料。请使用您的 LegalQuants 账号登录。",
+    "Bring Claude, GPT, Kimi & more into Antigravity. Run a multi-model panel with cross-model reactions, or ask one model for a second opinion. US & Canada only.": "将 Claude、GPT、Kimi 等多款模型引入 Antigravity。可运行带跨模型互评的多模型评审团，或向单一模型征询第二意见（仅限美国和加拿大）。",
+    "Work with local Obsidian vaults using the Obsidian CLI and skills for Markdown, Bases, Canvas, Sync and Publish, web extraction, and templates.": "借助 Obsidian CLI 及相关技能操作本地 Obsidian 知识库，涵盖 Markdown、Bases、Canvas、Sync 与 Publish、网页提取及模板。",
+    "Search legislation, regulation, hearings and transcripts, and read your PolicyMate feed, daily briefings and upcoming events.": "检索立法、法规、听证会与会议记录，并阅读您的 PolicyMate 动态、每日简报及即将到来的日程。",
+    "Research and note up New Zealand case law and legislation, read judgment text, and search persuasive England & Wales authority. A Res Ipsa account is required.": "研究并核查新西兰判例法与法规援引状态（note up）、阅读判决书全文，并检索具说服力的英格兰及威尔士法律权威文献。需要 Res Ipsa 账号。",
+    "Antigravity CLI plugin for Sinch: Conversation API (SMS, RCS, WhatsApp), Voice, Verification, Fax, Numbers, 10DLC, Email (Mailgun, Mailjet), and more": "适用于 Sinch 的 Antigravity CLI 插件：支持 Conversation API（SMS、RCS、WhatsApp）、语音、验证、传真、号码、10DLC、邮件（Mailgun、Mailjet）等能力。",
+    "Draft client-ready legal documents through natural conversation. Every document is generated deterministically from your firm's approved precedents in Smarter Drafter.": "通过自然对话起草可直接交付客户的法律文书。每份文件均基于贵所在 Smarter Drafter 中获批的标准范本确定性生成。",
+    "Search patent publications and non-patent literature, check patent status, and look up patent law and standards with Solve Intelligence.": "使用 Solve Intelligence 检索专利公开文本与非专利文献、查询专利状态，并查阅专利法与相关标准。",
+    "Ask questions across your contracts and get answers quoted from the clause text, find provisions, and redline documents in your Syntheia workspace.": "在您的合同库中跨文档提问并获取直接引用条款原文的解答，在 Syntheia 工作区中查找特定条款并进行文档修订标记。",
+    "Direct access to the US state trial court system, enabling legal research and insights on cases, verdicts, judges, attorneys, motions, litigation trends, and more - all grounded and sourced from trial court data and documents.": "直连美国州级初审法院系统，支持对案件、判决、法官、律师、动议及诉讼趋势等进行法律研究与洞察，所有结果均基于真实初审法院数据与文书。",
+    "Reliable Polish, Lithuanian and EU legal sources – legal acts and court rulings, including ECJ rulings, plus ECHR case law. Every result has a link your agent can cite.": "可靠的波兰、立陶宛与欧盟法律渊源——涵盖法律法规与法院裁决（包括欧盟法院 ECJ 裁决）及欧洲人权法院（ECHR）判例。每项结果均附有可供智能体引用的链接。",
+    "Build and manage Whenever workflow automations from Antigravity: write and save workflows, turn them on, and read the results of past runs.": "在 Antigravity 中构建并管理 Whenever 自动化工作流：编写与保存工作流、启用运行，并查看历史执行结果。",
+    "What Vault projects do I have access to in Harvey, and what documents are in them?": "我在 Harvey 中有权访问哪些 Vault 项目？里面包含哪些文档？",
+    "Analyze the contracts in my Vault project and summarize key indemnification and termination clauses.": "分析我 Vault 项目中的合同，并总结关键的赔偿与终止条款。",
+    "List the knowledge sources available in my Harvey workspace and tell me what each one covers.": "列出我的 Harvey 工作区中可用的知识来源，并说明各自涵盖的内容。",
+    "Create a free PostgreSQL service on Aiven": "在 Aiven 上创建一个免费版 PostgreSQL 服务",
+    "List my Aiven services and their status": "列出我的 Aiven 服务及其当前状态",
+    "Create a Kafka topic and produce a test message": "创建一个 Kafka 主题并发送一条测试消息",
+    "Show my Any.do lists.": "显示我的 Any.do 清单。",
+    "Find my tasks due this week.": "查找本周到期的任务。",
+    "Show my calendar events for tomorrow.": "显示我明天的日历日程。",
+    "I got a letter from my state nursing board. What does it mean?": "我收到了州护理委员会的来信，它是什么意思？",
+    "Find the deadlines in this board notice.": "查找这份委员会通知中的所有截止日期。",
+    "What documents do I need for a CE audit?": "接受继续教育（CE）审核需要准备哪些材料？",
+    "Fetch our Cortex AppSec security context plan before writing this feature": "在编写此功能前获取我们的 Cortex AppSec 安全上下文方案",
+    "Use Cortex AppSec to check these dependencies for malicious or typosquatted packages": "使用 Cortex AppSec 检查这些依赖是否存在恶意包或名称仿冒包",
+    "Review this file against our Cortex AppSec secure coding rules": "对照我们的 Cortex AppSec 安全编码规范审查此文件",
+    "Find recent federal appellate opinions on qualified immunity for excessive force": "查找近期联邦上诉法院关于过度使用武力中有限豁免权的判决意见",
+    "Check whether the citations in this brief are real": "检查这份起诉状/法律摘要中的引用是否真实有效",
+    "Show me the docket and latest filings in a federal case": "向我展示某联邦案件的案卷摘要及最新提交文件",
+    "My landlord in North Carolina kept my whole security deposit after I moved out. Do I have a case?": "我在北卡罗来纳州搬出后，房东扣留了我的全部押金。我是否可以起诉维权？",
+    "I was served with a debt collection lawsuit in North Carolina on November 10. How long do I have to respond?": "我于 11 月 10 日在北卡罗来纳州收到债务催收诉讼传票。我有多长时间可以提交答辩？",
+    "I filed my answer in a small claims case in Florida. What should I do next?": "我已在佛罗里达州的小额诉讼案件中提交了答辩书。接下来该怎么做？",
+    "Find CJEU case law on the right to be forgotten and summarize the key holdings with citations": "查找欧盟法院（CJEU）关于被遗忘权的判例法，并附引用总结核心裁判要点",
+    "Quote Article 6(1)(f) GDPR and show how courts have interpreted legitimate interest": "引用 GDPR 第 6(1)(f) 条原文，并说明法院如何解释“合法利益”",
+    "Check the case citations in this document against DirectCase sources": "对照 DirectCase 来源核查此文档中的判例引用",
+    "Build an iOS and Android app with Expo and React Native": "使用 Expo 和 React Native 构建 iOS 与 Android 应用",
+    "Run and test my app on an iOS simulator or Android emulator": "在 iOS 模拟器或 Android 仿真器上运行并测试我的应用",
+    "Build and deploy my mobile app to TestFlight, the App Store, or Google Play": "构建我的移动应用并部署至 TestFlight、App Store 或 Google Play",
+    "Use Firecrawl to find the current upgrade guide for this project's main framework and list what we'd need to change": "使用 Firecrawl 查找本项目主框架的最新升级指南，并列出我们需要修改的内容",
+    "Scrape the pricing pages of our top three competitors into a comparison table": "抓取我们前三名竞争对手的定价页面并整理为对比表格",
+    "Map the docs site for a library we use and summarize the pages relevant to this feature": "梳理我们所用依赖库的文档站点结构，并总结与当前功能相关的页面",
+    "Verify my CoreWeave Agent Lens setup and prerequisites": "验证我的 CoreWeave Agent Lens 配置与前置条件",
+    "Configure CoreWeave Agent Lens privacy mode to exclude prompt and tool content": "配置 CoreWeave Agent Lens 隐私模式以排除提示词和工具内容",
+    "Troubleshoot why my traces are not appearing in CoreWeave Agent Lens": "排查为何我的链路追踪记录未显示在 CoreWeave Agent Lens 中",
+    "List my Ideals data rooms and show recent activity in the most active one": "列出我的 Ideals 数据室，并展示最活跃数据室的近期动态",
+    "Find the latest signed NDA in my data room and summarize its key terms": "在我的数据室中查找最新签署的 NDA 保密协议并总结其关键条款",
+    "Show open Q&A questions in my data room that have no answer yet": "显示我的数据室中尚未回复的待办问答",
+    "Show my Kling AI models and credit balance.": "查看我的 Kling AI 可用模型与积分余额。",
+    "Prepare a Kling Image 4.0 product photo of a ceramic mug in soft morning light. Show me the settings before generating.": "准备一张 Kling Image 4.0 晨光陶瓷马克杯产品图，生成前先向我展示参数设置。",
+    "Prepare a 5-second 1080p HDR video with Kling 4.0 of neon reflecting on a rain-soaked street. Show me the settings and wait for approval.": "准备一段 Kling 4.0 生成的 5 秒 1080p HDR 雨夜霓虹街道倒影视频，展示参数并等待我确认。",
+    "Find a skill on Lawve to review this legal argument from opposing counsel’s perspective, then identify weaknesses I should address.": "在 Lawve 上查找一项技能，从对方律师视角审查这段法律论证，并指出我需要改进的薄弱环节。",
+    "Find and apply a skill on Lawve to help classify our recruitment AI tool under the EU AI Act and identify the obligations that follow.": "在 Lawve 上查找并应用一项技能，依据《欧盟人工智能法案》对我们的招聘 AI 工具进行分级并明确相应合规义务。",
+    "Use a relevant skill on Lawve to make this legal letter clearer and more persuasive, while preserving the facts and my position.": "使用 Lawve 上的相关技能润色这封法律函件，在保留事实与我方立场的前提下使其更清晰、更具说服力。",
+    "Analyze EU-to-third-country data transfers under GDPR Article 46 SCCs, with verified citations": "结合经核验的引用，分析 GDPR 第 46 条标准合同条款（SCCs）下的欧盟至第三国数据传输合规问题",
+    "Find Article 1240 of the French Code civil and give me the official source link": "查找《法国民法典》第 1240 条并提供官方来源链接",
+    "Compare how France, Germany, and the EU handle the GDPR one-stop-shop mechanism": "对比法国、德国与欧盟如何执行 GDPR 一站式监管机制",
+    "What have LegalQuants members learned about using AI for contract review?": "LegalQuants 成员在使用 AI 审查合同方面积累了哪些经验？",
+    "Find LegalQuants community discussions on evaluating legal AI tools, with citations.": "附引用查找 LegalQuants 社区中关于评估法律 AI 工具的讨论。",
+    "Show my LegalQuants profile and what is missing before I can publish it.": "查看我的 LegalQuants 个人资料，以及公开发布前还缺少哪些内容。",
+    "Is there anything we've discussed recently, or in this project, that could benefit from another perspective? Give me a few options, then have Claude and GPT weigh in on the one I pick.": "我们最近讨论的内容或当前项目中，有哪些值得从不同视角探讨？先给我几个选项，再让 Claude 和 GPT 就我选中的议题发表意见。",
+    "Summarize what we're building and the risks most likely to prevent a successful outcome. Then have Claude and GPT weigh in. Ask specifically how we can best mitigate those risks, and if there are others we're missing.": "总结我们正在构建的内容及最可能影响成功的风险，然后让 Claude 和 GPT 分别评估，重点询问如何有效缓解这些风险及是否遗漏了其他风险。",
+    "Ask Claude and GPT: Postgres or MongoDB for a new SaaS app? Show me where they agree and disagree, then give me your recommendation.": "向 Claude 和 GPT 提问：新建 SaaS 应用应选 Postgres 还是 MongoDB？展示它们的共识与分歧，并给出你的推荐。",
+    "Find notes about my current project and summarize the open tasks.": "查找与我当前项目相关的笔记，并总结其中的待办任务。",
+    "Create a reading list Base from the books in my vault.": "根据我知识库中的书籍创建一个阅读清单数据库（Base）。",
+    "Make a Canvas connecting the main ideas in these notes.": "创建一个白板（Canvas），将这些笔记的核心观点连接起来。",
+    "What are the three most important updates in my PolicyMate feed this week?": "本周我的 PolicyMate 动态中最重要的三条更新是什么？",
+    "Which hearings and committee meetings are coming up in my PolicyMate spaces?": "我的 PolicyMate 空间中近期有哪些即将召开的听证会和委员会会议？",
+    "Turn this morning's PolicyMate briefing into a short client email": "将今早的 PolicyMate 简报改写为一封简短的客户邮件",
+    "Find leading New Zealand cases on contractual interpretation and note up the leading authority.": "查找新西兰关于合同解释的代表性判例，并核查核心权威判例的后续援引状态。",
+    "Note up Hessell v R [2009] NZCA 450 — what happened on appeal, and which later cases should I read?": "核查 Hessell v R [2009] NZCA 450 的后续援引——上诉结果如何，还有哪些后续判例值得阅读？",
+    "Find New Zealand legislation and cases on propensity evidence under s 43 of the Evidence Act 2006.": "查找《2006 年证据法》第 43 条下关于倾向性证据的新西兰法规与判例。",
+    "Draft an NDA for a new client using our firm's Smarter Drafter template": "使用贵所在 Smarter Drafter 中的范本为新客户起草一份 NDA 保密协议",
+    "Find the Smarter Drafter form for a letter of engagement": "查找 Smarter Drafter 中的聘用委托书表单",
+    "Which details does our employment agreement form need?": "我们的雇佣合同表单需要填写哪些详细信息？",
+    "Use Solve to find patents on solid-state battery separators and cite the publications.": "使用 Solve 检索固态电池隔膜相关专利，并引用公开文献号。",
+    "Use Solve to find EPO guidance on the problem-solution approach and cite the source.": "使用 Solve 查找欧洲专利局（EPO）关于“问题-解决方案”方法的审查指引并注明出处。",
+    "Use Solve to find non-patent literature on aluminium-ion battery electrolytes.": "使用 Solve 检索关于铝离子电池电解液的非专利文献。",
+    "List the documents in my Syntheia workspace and their indexing status": "列出我 Syntheia 工作区中的文档及其索引状态",
+    "What is the termination notice period in each of my agreements? Quote the clause.": "我的每份协议中的终止通知期分别是多久？请引用具体条款原文。",
+    "Redline the two Word documents in this folder with Syntheia and summarise the key changes": "使用 Syntheia 对比修订此文件夹中的两份 Word 文档，并总结关键变更",
+    "Summarize the status and recent motion practice in People of the State of New York v. Valve Corporation, NY No. 450952/2026": "总结 People of the State of New York v. Valve Corporation（纽约案号 450952/2026）的当前进展与近期动议情况",
+    "Give me a profile of lawsuits filed against Tesla in the past 3 years.": "向我展示过去 3 年针对 Tesla 提起的诉讼概况。",
+    "How does Judge Timothy B. Taylor in California handle discovery disputes?": "加利福尼亚州的 Timothy B. Taylor 法官通常如何处理证据开示争议？",
+    "Find rulings on contractual penalties that courts held to be grossly excessive and reduced.": "查找法院认定合同违约金明显过高并予以调减的裁决。",
+    "Wyszukaj orzecznictwo, w którym sądy uznały zastrzeżoną w umowie karę umowną za rażąco wygórowaną i dokonały jej miarkowania.": "检索法院认定合同约定违约金明显过高并予以酌减的判例（波兰语）。",
+    "Rask teismų sprendimus, kuriuose sutartyje numatytos netesybos pripažintos aiškiai per didelėmis ir sumažintos.": "检索法院认定合同约定违约金明显过高并予以调减的裁决（立陶宛语）。",
+    "Help me turn a recurring task into a Whenever workflow.": "帮我将一项周期性任务转化为 Whenever 自动化工作流。",
+    "Show my Whenever workflows and their current state.": "查看我的 Whenever 工作流及其当前状态。",
+    "Explain the latest recorded failure in one of my workflows.": "解释我某个工作流中最近一次记录的执行失败原因。",
+    "Use this skill when writing code that calls the Gemini API for text generation, multi-turn chat, multimodal understanding, image generation, video generation, interactive world simulation (Genie 4), audio transcription (speech-to-text), speech generation (TTS), voice design, voice replication, voice remixing, music generation and editing, streaming responses, background research tasks, function calling, structured output, calibrated decisions (yes/no, choice, rubric scoring), or migrating from the old generateContent API. Covers SDK usage and best practices for Gemini models and agents in Python and TypeScript.": "在编写调用 Gemini API 的代码时使用本技能，涵盖文本生成、多轮对话、多模态理解、图像生成、视频生成、交互式世界仿真（Genie 4）、音频转录（语音转文本）、语音生成（TTS）、音色设计、音色复刻、音色混音、音乐生成与编辑、流式响应、后台研究任务、函数调用、结构化输出、校准决策（是/否、选项、评分细则），或从旧版 generateContent API 迁移。涵盖 Python 与 TypeScript 中 Gemini 模型及智能体的 SDK 用法与最佳实践。",
+    "Use this skill when building real-time, bidirectional streaming applications with the Gemini Live API, or migrating legacy Live models (2.0/2.5/3.1/3.5/3.8) to Gemini 4 Live, Gemini 4 Live Translate, and Gemini Transcribe Live 1. Covers WebSocket-based audio/video/text streaming, Proactive Video, mid-session context updates, 2,000+ preset voices, voice activity detection (VAD), background reasoning, asynchronous function calling, session management, ephemeral tokens, live transcription, and live translation. SDKs covered - google-genai (Python), @google/genai (JavaScript/TypeScript).": "在使用 Gemini Live API 构建实时双向流式应用，或将旧版 Live 模型（2.0/2.5/3.1/3.5/3.8）迁移至 Gemini 4 Live、Gemini 4 Live Translate 及 Gemini Transcribe Live 1 时使用本技能。涵盖基于 WebSocket 的音频/视频/文本流式传输、主动视频（Proactive Video）、会话中上下文更新、2,000+ 预设音色、语音活动检测（VAD）、后台推理、异步函数调用、会话管理、临时令牌、实时转录及实时翻译。涵盖 SDK：google-genai（Python）、@google/genai（JavaScript/TypeScript）。",
+    "Equip your agent with current SDK patterns, CLI workflows, model identifiers, and live documentation lookup for building with the Gemini API.": "为您的智能体配备最新的 SDK 模式、CLI 工作流、模型标识符及实时文档查询能力，用于基于 Gemini API 进行构建。",
+    "Build applications with the Interactions API and Decisions API. Covers text generation, stateful multi-turn chat, streaming, function calling, structured output, calibrated decisions (gemini-decision-2), image generation and editing (gemini-nano-banana-3 / Nano Banana 3), audio transcription (gemini-transcribe-1), speech generation (TTS), Voice Design, Voice Replication, Voice Remixing, music generation and editing (lyria-4), managed agents, Deep Research, and migrations from generateContent.": "使用 Interactions API 与 Decisions API 构建应用。涵盖文本生成、有状态多轮对话、流式输出、函数调用、结构化输出、校准决策（gemini-decision-2）、图像生成与编辑（gemini-nano-banana-3 / Nano Banana 3）、音频转录（gemini-transcribe-1）、语音生成（TTS）、音色设计、音色复刻、音色混音、音乐生成与编辑（lyria-4）、托管智能体、深度研究以及从 generateContent 迁移。",
+    "Build low-latency, bidirectional voice and video applications over WebSockets with the Gemini Live API (gemini-4-live, gemini-4-live-translate, and gemini-transcribe-live-1). Covers real-time audio/video streaming, Proactive Video, mid-session context updates, 2,000+ preset voices, background reasoning, asynchronous non-blocking tool calls, real-time transcription, live speech translation, and session management.": "使用 Gemini Live API（gemini-4-live、gemini-4-live-translate 和 gemini-transcribe-live-1）通过 WebSocket 构建低延迟、双向语音与视频应用。涵盖实时音视频流式传输、主动视频（Proactive Video）、会话中上下文更新、2,000+ 预设音色、后台推理、异步非阻塞工具调用、实时转录、实时语音翻译及会话管理。",
+    "Generate and edit videos with Gemini Omni Flash using the Interactions API, including text-to-video, first-and-last-frame transitions, reference-guided generation, and video extensions.": "通过 Interactions API 使用 Gemini Omni Flash 生成与编辑视频，包括文生视频、首尾帧过渡、参考图引导生成及视频扩展。",
+    "Build real-time interactive 3D/video world generation and simulation apps with Genie 4 (models/genie-4) over interactions.connect() (WebRTC and WebSocket), including ephemeral auth tokens, world_setup, keyboard user_action controls, and mid-session prompt steering.": "使用 Genie 4（models/genie-4）通过 interactions.connect()（WebRTC 与 WebSocket）构建实时交互式 3D/视频世界生成与仿真应用，涵盖临时鉴权令牌、world_setup、键盘 user_action 控制以及会话中提示词引导。",
+    "Call the Gemini API from the shell with the gemini-api CLI. Covers media generation (images, TTS, music, video), local file and YouTube analysis, audio and video transcription, Deep Research, and sandboxed agents.": "通过 gemini-api CLI 从终端调用 Gemini API。涵盖多媒体生成（图像、TTS、音乐、视频）、本地文件与 YouTube 分析、音视频转录、深度研究及沙箱智能体。",
+    "Provides gemini_search_docs and gemini_get_doc so your agent can search and read official Gemini API documentation directly without manual URL fetching.": "提供 gemini_search_docs 和 gemini_get_doc，让您的智能体可直接搜索并阅读官方 Gemini API 文档，无需手动获取 URL。",
+    "API key: Set the GEMINI_API_KEY environment variable with a key from Google AI Studio.": "API 密钥：将 GEMINI_API_KEY 环境变量设置为来自 Google AI Studio 的密钥。",
+    "SDK installation": "SDK 安装",
+    "SDK installation:": "SDK 安装：",
+    "CLI installation": "CLI 安装",
+    "(optional, for shell workflows)": "（可选，用于终端工作流）",
+    "CLI installation (optional, for shell workflows):": "CLI 安装（可选，用于终端工作流）：",
+    "Build a stateful multi-turn chat script using the Interactions API and the latest models.": "使用 Interactions API 和最新模型构建有状态的多轮对话脚本。",
+    "\"Build a stateful multi-turn chat script using the Interactions API and the latest models.\"": "“使用 Interactions API 和最新模型构建有状态的多轮对话脚本。”",
+    "Create a real-time voice agent using the Gemini Live API and non-blocking function calling.": "使用 Gemini Live API 和非阻塞函数调用创建实时语音智能体。",
+    "\"Create a real-time voice agent using the Gemini Live API and non-blocking function calling.\"": "“使用 Gemini Live API 和非阻塞函数调用创建实时语音智能体。”",
+    "Generate multi-speaker dialogue audio using the latest Gemini TTS models and speech_metadata annotations.": "使用最新的 Gemini TTS 模型和 speech_metadata 注释生成多说话人对话音频。",
+    "\"Generate multi-speaker dialogue audio using the latest Gemini TTS models and speech_metadata annotations.\"": "“使用最新的 Gemini TTS 模型和 speech_metadata 注释生成多说话人对话音频。”",
+    "Use the gemini-api CLI to transcribe ./interview.mp4 to an SRT file and summarize the action items.": "使用 gemini-api CLI 将 ./interview.mp4 转录为 SRT 文件并总结行动项。",
+    "\"Use the gemini-api CLI to transcribe ./interview.mp4 to an SRT file and summarize the action items.\"": "“使用 gemini-api CLI 将 ./interview.mp4 转录为 SRT 文件并总结行动项。”",
+    "Migrate src/ from client.models.generate_content to client.interactions.create.": "将 src/ 从 client.models.generate_content 迁移至 client.interactions.create。",
+    "\"Migrate src/ from client.models.generate_content to client.interactions.create.\"": "“将 src/ 从 client.models.generate_content 迁移至 client.interactions.create。”",
+    "Gemini API Documentation in Google AI Studio": "Google AI Studio 中的 Gemini API 文档",
+    "Interactions API Guide": "Interactions API 指南",
+    "GitHub Repository (google-gemini/gemini-skills)": "GitHub 仓库（google-gemini/gemini-skills）",
+    "Live view of the native swarm board, roster and @mention graph for the current conversation's swarm.": "当前对话原生蜂群（Swarm）的消息板、成员列表与 @提及 关系图实时视图。",
+    "Swarm Plugin": "蜂群插件"
   },
   "reverse_map": {
     "始终询问": [
@@ -7276,9 +7643,6 @@
     "精选推荐": [
       "Featured"
     ],
-    "热门扩展": [
-      "Popular"
-    ],
     "最近更新": [
       "Recently updated",
       "Last updated"
@@ -7325,9 +7689,6 @@
     ],
     "未安装": [
       "Not installed"
-    ],
-    "官方扩展": [
-      "Official"
     ],
     "合作伙伴": [
       "Partner",
@@ -7802,6 +8163,25 @@
     ],
     "展开 @all": [
       "Expand @all"
+    ],
+    "说明": [
+      "Description"
+    ],
+    "问题描述": [
+      "Description"
+    ],
+    "钩子": [
+      "Hook",
+      "Hooks"
+    ],
+    "官方": [
+      "Official"
+    ],
+    "热门": [
+      "Popular"
+    ],
+    "最新": [
+      "Latest"
     ]
   },
   "regex_rules": [
@@ -8378,11 +8758,11 @@
       "replacement": "在 $1 中搜索符号$2"
     },
     {
-      "pattern": "^Search\\s+for\\s+(.+?)\\s+in\\s+(.+)$",
+      "pattern": "^Search\\s+for\\s+(?!(?:what|whether|how|why|if|where|when|who|which)\\b)([^.!?\\n:]+?)\\s+in\\s+([^.!?\\n]+)$",
       "replacement": "在 $2 中搜索 $1"
     },
     {
-      "pattern": "^Search\\s+(.+?)\\s+in\\s+(.+)$",
+      "pattern": "^Search\\s+(?!(?:what|whether|how|why|if|where|when|who|which|for)\\b)([^.!?\\n:]+?)\\s+in\\s+([^.!?\\n]+)$",
       "replacement": "在 $2 中搜索 $1"
     },
     {
@@ -8490,7 +8870,7 @@
       "replacement": "部署 $1 至 $2"
     },
     {
-      "pattern": "^Check\\s+(.+?)\\s+in\\s+(.+)$",
+      "pattern": "^Check\\s+(?!(?:what|whether|how|why|if|where|when|who|which|that)\\b)(?!(?:[^.!?\\n]*\\bagainst\\b))([^.!?\\n:]+?)\\s+in\\s+([^.!?\\n]+)$",
       "replacement": "检查 $2 中的 $1"
     },
     {
@@ -8548,6 +8928,22 @@
     {
       "pattern": "^(.*) finished$",
       "replacement": "$1 已完成"
+    },
+    {
+      "pattern": "^Updated\\s+(\\d+)\\s+plugins?;\\s+(\\d+)\\s+paused\\s+to\\s+review\\s+changes$",
+      "replacement": "已更新 $1 个插件；$2 个已暂停以供审查更改"
+    },
+    {
+      "pattern": "^Updated\\s+(\\d+)\\s+plugins?$",
+      "replacement": "已更新 $1 个插件"
+    },
+    {
+      "pattern": "^Updated\\s+in\\s+(.+)$",
+      "replacement": "已在 $1 中更新"
+    },
+    {
+      "pattern": "^Updated\\s+with\\s+(.+)$",
+      "replacement": "已随 $1 一同更新"
     },
     {
       "pattern": "^Updated (.*)$",
@@ -9232,7 +9628,363 @@
     {
       "pattern": "^Post #(\\d+) was not found$",
       "replacement": "未找到发言 #$1"
+    },
+    {
+      "pattern": "^(\\d+)\\s+plugins?\\s+auto-updated$",
+      "replacement": "$1 个插件已自动更新"
+    },
+    {
+      "pattern": "^(\\d+)\\s+plugin\\s+updates?\\s+available$",
+      "replacement": "有 $1 项插件更新可用"
+    },
+    {
+      "pattern": "^Update\\s+all\\s+(\\d+)\\s+plugins?$",
+      "replacement": "更新全部 $1 个插件"
+    },
+    {
+      "pattern": "^(\\d+)\\s+auto-updated\\s*·\\s*(\\d+)\\s+needs?\\s+setup$",
+      "replacement": "$1 个已自动更新 · $2 个需要设置"
+    },
+    {
+      "pattern": "^(\\d+)\\s+auto-updated\\s+plugins?\\s+needs?\\s+setup$",
+      "replacement": "$1 个自动更新的插件需要设置"
+    },
+    {
+      "pattern": "^(\\d+)\\s+auto-updated$",
+      "replacement": "$1 个已自动更新"
+    },
+    {
+      "pattern": "^Setup\\s+required\\s+to\\s+finish\\s+updating\\s+(\\d+)\\s+plugins?$",
+      "replacement": "需要设置才能完成 $1 个插件的更新"
+    },
+    {
+      "pattern": "^(\\d+)\\s+plugins?\\s+blocked\\s+by\\s+organization\\s+policy\\s+(?:is|are)\\s+skipped\\.$",
+      "replacement": "系统将跳过 $1 个已被组织政策阻止的插件。"
+    },
+    {
+      "pattern": "^(\\d+)\\s+plugins?\\.\\s+All\\s+plugins\\s+in\\s+this\\s+bundle\\s+are\\s+blocked\\s+by\\s+organization\\s+policy\\.$",
+      "replacement": "$1 个插件。此组合包中的所有插件均已被组织政策阻止。"
+    },
+    {
+      "pattern": "^(\\d+)\\s+plugins?\\.\\s+Remaining\\s+plugins\\s+are\\s+blocked\\s+by\\s+organization\\s+policy\\.$",
+      "replacement": "$1 个插件。其余插件已被组织政策阻止。"
+    },
+    {
+      "pattern": "^Add\\s+bundle\\s+installs\\s+(\\d+)\\s+plugins?\\.$",
+      "replacement": "点击“添加组合包”将安装 $1 个插件。"
+    },
+    {
+      "pattern": "^Add\\s+bundle\\s+installs\\s+(\\d+)\\s+plugins?;\\s+the\\s+ones\\s+you\\s+already\\s+have\\s+stay\\s+as\\s+they\\s+are\\.$",
+      "replacement": "点击“添加组合包”将安装 $1 个插件；已安装的插件将保持不变。"
+    },
+    {
+      "pattern": "^(\\d+)\\s+skills?,\\s+MCP\\s+servers?,\\s+(?:or|and)\\s+tools?\\s+from\\s+selected\\s+apps$",
+      "replacement": "来自所选应用的 $1 个技能、MCP 服务或工具"
+    },
+    {
+      "pattern": "^(\\d+)\\s+tools?\\s+in\\s+this\\s+MCP\\s+server\\s+\\(([\\d,]+)\\s+tokens\\)\\s+exceeded\\s+the\\s+customization\\s+budget\\s+and\\s+were\\s+excluded\\s+from\\s+context\\.$",
+      "replacement": "此 MCP 服务中有 $1 个工具（$2 个 token）超出了自定义预算，已从上下文中排除。"
+    },
+    {
+      "pattern": "^All\\s+tools\\s+in\\s+this\\s+MCP\\s+server\\s+\\(([\\d,]+)\\s+tokens\\)\\s+exceeded\\s+the\\s+customization\\s+budget\\s+and\\s+were\\s+excluded\\s+from\\s+context\\.$",
+      "replacement": "此 MCP 服务中的所有工具（$1 个 token）均超出了自定义预算，已从上下文中排除。"
+    },
+    {
+      "pattern": "^Adding\\.\\.\\.\\s+([^.!?\\n]{1,80})$",
+      "replacement": "正在添加 $1..."
+    },
+    {
+      "pattern": "^Updating\\s+([^.!?\\n]{1,80})$",
+      "replacement": "正在更新 $1"
+    },
+    {
+      "pattern": "^Retry\\s+updating\\s+([^.!?\\n]{1,80})$",
+      "replacement": "重试更新 $1"
+    },
+    {
+      "pattern": "^New\\s+version\\s+([vV]?\\d[\\w.\\-+]*)$",
+      "replacement": "新版本 $1"
+    },
+    {
+      "pattern": "^Added\\s+with\\s+update\\s+in\\s+(.+)$",
+      "replacement": "已在更新 $1 时添加"
+    },
+    {
+      "pattern": "^Removed\\s+with\\s+update\\s+in\\s+(.+)$",
+      "replacement": "已在更新 $1 时移除"
+    },
+    {
+      "pattern": "^See\\s+more\\s+in\\s+(.+)$",
+      "replacement": "在“$1”中查看更多"
+    },
+    {
+      "pattern": "^See\\s+less\\s+in\\s+(.+)$",
+      "replacement": "在“$1”中显示更少"
+    },
+    {
+      "pattern": "^Add\\s+bundle\\s+(.+)$",
+      "replacement": "添加组合包“$1”"
+    },
+    {
+      "pattern": "^Adding\\s+plugins\\s+from\\s+(.+)$",
+      "replacement": "正在从“$1”添加插件"
+    },
+    {
+      "pattern": "^Include\\s+(.+)\\s+in\\s+bundle$",
+      "replacement": "在组合包中包含 $1"
+    },
+    {
+      "pattern": "^Install\\s+folder\\s+\\\"([^\\\"]+)\\\"\\s+is\\s+already\\s+in\\s+use$",
+      "replacement": "安装文件夹“$1”已被占用"
+    },
+    {
+      "pattern": "^No\\s+bundle\\s+found\\s+for\\s+([^.!?\\n]+)\\.$",
+      "replacement": "未找到 $1 对应的组合包。"
+    },
+    {
+      "pattern": "^No\\s+plugin\\s+found\\s+for\\s+([^.!?\\n]+)\\.$",
+      "replacement": "未找到 $1 对应的插件。"
+    },
+    {
+      "pattern": "^No\\s+plugins\\s+found\\s+for\\s+\\\"([^\\\"]+)\\\"\\.$",
+      "replacement": "未找到与“$1”匹配的插件。"
+    },
+    {
+      "pattern": "^No\\s+MCP\\s+servers\\s+found\\s+for\\s+\\\"([^\\\"]+)\\\"$",
+      "replacement": "未找到与“$1”匹配的 MCP 服务"
+    },
+    {
+      "pattern": "^Plugin\\s+installed:\\s*(.+)$",
+      "replacement": "已安装插件：$1"
+    },
+    {
+      "pattern": "^Skill\\s+installed:\\s*(.+)$",
+      "replacement": "已安装技能：$1"
+    },
+    {
+      "pattern": "^Suggested\\s+plugin:\\s*(.+)$",
+      "replacement": "推荐插件：$1"
+    },
+    {
+      "pattern": "^Plugins\\s+environment:\\s*(.+?)\\s+\\(Offline\\)$",
+      "replacement": "插件环境：$1（离线）"
+    },
+    {
+      "pattern": "^Plugins\\s+environment:\\s*(.+)$",
+      "replacement": "插件环境：$1"
+    },
+    {
+      "pattern": "^Plugins\\s+·\\s+(.+)$",
+      "replacement": "插件 · $1"
+    },
+    {
+      "pattern": "^Managed\\s+by\\s+plugin\\s+(.+)$",
+      "replacement": "由“$1”插件管理"
+    },
+    {
+      "pattern": "^Managed\\s+by\\s+the\\s+(.+)\\s+plugin$",
+      "replacement": "由“$1”插件管理"
+    },
+    {
+      "pattern": "^Configure\\s+([^.!?\\n:]{1,60})$",
+      "replacement": "配置 $1"
+    },
+    {
+      "pattern": "^MCP\\s+error:\\s*(.+)$",
+      "replacement": "MCP 错误：$1"
+    },
+    {
+      "pattern": "^MCP\\s+server\\s+([^\\s]+)\\s+requires\\s+authentication$",
+      "replacement": "MCP 服务 $1 需要身份验证"
+    },
+    {
+      "pattern": "^MCP\\s+server\\s+([^\\s]+)\\s+requires\\s+authentication:\\s+sign\\s+in\\s+to\\s+\\\"([^\\\"]+)\\\"\\s+in\\s+the\\s+Accounts\\s+section\\s+of\\s+plugin\\s+\\\"([^\\\"]+)\\\"$",
+      "replacement": "MCP 服务 $1 需要身份验证：请在“$3”插件的“账号”部分登录“$2”"
+    },
+    {
+      "pattern": "^An\\s+MCP\\s+server\\s+with\\s+this\\s+URL\\s+is\\s+already\\s+configured:\\s*(.+)\\.$",
+      "replacement": "已配置使用此 URL 的 MCP 服务：$1。"
+    },
+    {
+      "pattern": "^Error\\s+deleting\\s+MCP\\s+server:\\s*(.+)$",
+      "replacement": "删除 MCP 服务时出错：$1"
+    },
+    {
+      "pattern": "^Error\\s+disconnecting\\s+MCP\\s+server:\\s*(.+)$",
+      "replacement": "断开 MCP 服务连接时出错：$1"
+    },
+    {
+      "pattern": "^Error\\s+installing\\s+MCP\\s+server:\\s*(.+)$",
+      "replacement": "安装 MCP 服务时出错：$1"
+    },
+    {
+      "pattern": "^Error\\s+refreshing\\s+MCP\\s+servers:\\s*(.+)$",
+      "replacement": "刷新 MCP 服务时出错：$1"
+    },
+    {
+      "pattern": "^Error\\s+restarting\\s+MCP\\s+server:\\s*(.+)$",
+      "replacement": "重启 MCP 服务时出错：$1"
+    },
+    {
+      "pattern": "^Error\\s+signing\\s+in\\s+to\\s+MCP\\s+server:\\s*(.+)$",
+      "replacement": "登录 MCP 服务时出错：$1"
+    },
+    {
+      "pattern": "^Error\\s+toggling\\s+MCP\\s+server:\\s*(.+)$",
+      "replacement": "启用或禁用 MCP 服务时出错：$1"
+    },
+    {
+      "pattern": "^Failed\\s+to\\s+write\\s+MCP\\s+config:\\s*(.+)$",
+      "replacement": "未能写入 MCP 配置：$1"
+    },
+    {
+      "pattern": "^Added\\s+MCP\\s+server\\s+\\\"([^\\\"]+)\\\",\\s+but\\s+it\\s+failed\\s+to\\s+start:\\s*(.+)$",
+      "replacement": "已添加 MCP 服务“$1”，但未能启动：$2"
+    },
+    {
+      "pattern": "^Are\\s+you\\s+sure\\s+you\\s+want\\s+to\\s+delete\\s+the\\s+hook\\s+\\\"([^\\\"]+)\\\"\\?$",
+      "replacement": "确定要删除钩子“$1”吗？"
+    },
+    {
+      "pattern": "^A\\s+personal\\s+skill\\s+named\\s+([^\\s]+)\\s+already\\s+exists\\.\\s+Replace\\s+it\\s+with\\s+the\\s+selected\\s+folder\\?$",
+      "replacement": "已存在名为“$1”的个人技能。要使用所选文件夹将其替换吗？"
+    },
+    {
+      "pattern": "^Hook\\s+will\\s+only\\s+trigger\\s+if\\s+the\\s+tool\\s+name\\s+matches\\s+([^\\s]+)\\s+or\\s+([^\\s]+)\\.$",
+      "replacement": "仅当工具名称与 $1 或 $2 匹配时才会触发钩子。"
+    },
+    {
+      "pattern": "^Hook\\s+will\\s+only\\s+trigger\\s+if\\s+the\\s+tool\\s+name\\s+matches\\s+([^\\s]+)\\.$",
+      "replacement": "仅当工具名称与 $1 匹配时才会触发钩子。"
+    },
+    {
+      "pattern": "^Hook\\s+will\\s+only\\s+trigger\\s+if\\s+the\\s+tool\\s+name\\s+starts\\s+with\\s+([^\\s]+)\\.$",
+      "replacement": "仅当工具名称以 $1 开头时才会触发钩子。"
+    },
+    {
+      "pattern": "^All\\s+plugins\\s+in\\s+this\\s+bundle\\s+are\\s+blocked\\s+by\\s+organization\\s+policy:\\s*(.+)$",
+      "replacement": "此组合包中的所有插件均已被组织政策阻止：$1"
+    },
+    {
+      "pattern": "^Remaining\\s+plugins\\s+in\\s+this\\s+bundle\\s+are\\s+blocked\\s+by\\s+organization\\s+policy:\\s*(.+)$",
+      "replacement": "此组合包中的其余插件均已被组织政策阻止：$1"
+    },
+    {
+      "pattern": "^Server\\s+domain\\s+is\\s+not\\s+allowed\\s+for\\s+this\\s+plugin\\.\\s+Allowed\\s+domains:\\s*(.+)\\.$",
+      "replacement": "此插件不允许使用该服务域名。允许的域名：$1。"
+    },
+    {
+      "pattern": "^Couldn't\\s+load\\s+plugin\\s+configuration:\\s*(.+)$",
+      "replacement": "无法加载插件配置：$1"
+    },
+    {
+      "pattern": "^This\\s+plugin\\s+in\\s+(.+)\\s+may\\s+have\\s+looser\\s+code\\s+review\\.\\s+Review\\s+its\\s+contents\\s+before\\s+adding\\s+the\\s+bundle\\.$",
+      "replacement": "“$1”中的此插件的代码审查可能相对宽松。请在添加此组合包前检查其内容。"
+    },
+    {
+      "pattern": "^These\\s+plugins\\s+in\\s+(.+)\\s+may\\s+have\\s+looser\\s+code\\s+review\\.\\s+Review\\s+their\\s+contents\\s+before\\s+adding\\s+the\\s+bundle\\.$",
+      "replacement": "“$1”中的这些插件的代码审查可能相对宽松。请在添加此组合包前检查其内容。"
+    },
+    {
+      "pattern": "^(.+)\\s+may\\s+have\\s+looser\\s+code\\s+review\\.\\s+Review\\s+(?:its|their)\\s+contents\\s+before\\s+adding\\s+the\\s+bundle\\.$",
+      "replacement": "$1 的代码审查可能相对宽松。请在添加此组合包前检查其内容。"
+    },
+    {
+      "pattern": "^This\\s+plugin's\\s+source\\s+is\\s+in\\s+(.+),\\s+which\\s+can\\s+have\\s+looser\\s+review\\s+standards\\s+than\\s+standard\\s+Google\\s+code\\.\\s+Review\\s+its\\s+contents\\s+before\\s+installing\\.$",
+      "replacement": "此插件的来源位于 $1，其审查标准可能不如标准 Google 代码严格。请在安装前检查其内容。"
+    },
+    {
+      "pattern": "^This\\s+skill's\\s+source\\s+is\\s+in\\s+(.+),\\s+which\\s+can\\s+have\\s+looser\\s+review\\s+standards\\s+than\\s+standard\\s+Google\\s+code\\.\\s+Review\\s+its\\s+contents\\s+before\\s+installing\\.$",
+      "replacement": "此技能的来源位于 $1，其审查标准可能不如标准 Google 代码严格。请在安装前检查其内容。"
+    },
+    {
+      "pattern": "^UI\\s+Plugin\\s+(\\d+)$",
+      "replacement": "UI 插件 $1"
     }
   ],
-  "exemptions": []
+  "exemptions": [],
+  "inline_templates": {
+    "Equip your agent with current SDK patterns, CLI workflows, model identifiers, and live documentation lookup for building with the {{0}}.": [
+      "为您的智能体配备最新的 SDK 模式、CLI 工作流、模型标识符及实时文档查询能力，用于基于 ",
+      " 进行构建。"
+    ],
+    "Build applications with the {{0}} and {{1}}. Covers text generation, stateful multi-turn chat, streaming, function calling, structured output, calibrated decisions ({{2}}), image generation and editing ({{3}} / Nano Banana 3), audio transcription ({{4}}), speech generation (TTS), Voice Design, Voice Replication, Voice Remixing, music generation and editing ({{5}}), managed agents, Deep Research, and migrations from {{6}}.": [
+      "使用 ",
+      " 与 ",
+      " 构建应用。涵盖文本生成、有状态多轮对话、流式输出、函数调用、结构化输出、校准决策（",
+      "）、图像生成与编辑（",
+      " / Nano Banana 3）、音频转录（",
+      "）、语音生成（TTS）、音色设计、音色复刻、音色混音、音乐生成与编辑（",
+      "）、托管智能体、深度研究以及从 ",
+      " 迁移。"
+    ],
+    "Build low-latency, bidirectional voice and video applications over WebSockets with the {{0}} ({{1}}, {{2}}, and {{3}}). Covers real-time audio/video streaming, Proactive Video, mid-session context updates, 2,000+ preset voices, background reasoning, asynchronous non-blocking tool calls, real-time transcription, live speech translation, and session management.": [
+      "使用 ",
+      "（",
+      "、",
+      " 和 ",
+      "）通过 WebSocket 构建低延迟、双向语音与视频应用。涵盖实时音视频流式传输、主动视频（Proactive Video）、会话中上下文更新、2,000+ 预设音色、后台推理、异步非阻塞工具调用、实时转录、实时语音翻译及会话管理。"
+    ],
+    "Build real-time interactive 3D/video world generation and simulation apps with Genie 4 ({{0}}) over {{1}} (WebRTC and WebSocket), including ephemeral auth tokens, {{2}}, keyboard {{3}} controls, and mid-session prompt steering.": [
+      "使用 Genie 4（",
+      "）通过 ",
+      "（WebRTC 与 WebSocket）构建实时交互式 3D/视频世界生成与仿真应用，涵盖临时鉴权令牌、",
+      "、键盘 ",
+      " 控制以及会话中提示词引导。"
+    ],
+    "Call the Gemini API from the shell with the {{0}}. Covers media generation (images, TTS, music, video), local file and YouTube analysis, audio and video transcription, Deep Research, and sandboxed agents.": [
+      "通过 ",
+      " 从终端调用 Gemini API。涵盖多媒体生成（图像、TTS、音乐、视频）、本地文件与 YouTube 分析、音视频转录、深度研究及沙箱智能体。"
+    ],
+    "{{0}} ({{1}}): Provides {{2}} and {{3}} so your agent can search and read official Gemini API documentation directly without manual URL fetching.": [
+      "（",
+      "）：提供 ",
+      " 和 ",
+      "，让您的智能体可直接搜索并阅读官方 Gemini API 文档，无需手动获取 URL。"
+    ],
+    "Provides {{0}} and {{1}} so your agent can search and read official Gemini API documentation directly without manual URL fetching.": [
+      "提供 ",
+      " 和 ",
+      "，让您的智能体可直接搜索并阅读官方 Gemini API 文档，无需手动获取 URL。"
+    ],
+    "{{0}}: Set the {{1}} environment variable with a key from {{2}}.": [
+      "：将 ",
+      " 环境变量设置为来自 ",
+      " 的密钥。"
+    ],
+    "\"Generate multi-speaker dialogue audio using the latest Gemini TTS models and {{0}} annotations.\"": [
+      "“使用最新的 Gemini TTS 模型和 ",
+      " 注释生成多说话人对话音频。”"
+    ],
+    "Generate multi-speaker dialogue audio using the latest Gemini TTS models and {{0}} annotations.": [
+      "使用最新的 Gemini TTS 模型和 ",
+      " 注释生成多说话人对话音频。"
+    ],
+    "\"Use the {{0}} CLI to transcribe {{1}} to an SRT file and summarize the action items.\"": [
+      "“使用 ",
+      " CLI 将 ",
+      " 转录为 SRT 文件并总结行动项。”"
+    ],
+    "Use the {{0}} CLI to transcribe {{1}} to an SRT file and summarize the action items.": [
+      "使用 ",
+      " CLI 将 ",
+      " 转录为 SRT 文件并总结行动项。"
+    ],
+    "\"Migrate {{0}} from {{1}} to {{2}}.\"": [
+      "“将 ",
+      " 从 ",
+      " 迁移至 ",
+      "。”"
+    ],
+    "Migrate {{0}} from {{1}} to {{2}}.": [
+      "将 ",
+      " 从 ",
+      " 迁移至 ",
+      "。"
+    ],
+    "GitHub Repository ({{0}})": [
+      "GitHub 仓库（",
+      "）"
+    ]
+  }
 }
