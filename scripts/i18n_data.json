@@ -470,6 +470,17 @@
     "Notice": "提示通知",
     "Legal Help": "法律支持",
     "Automations": "自动化任务",
+    "Connect an account so the agent can run automations while you're offline.": "连接账号，以便智能体在您离线时仍能运行自动化任务。",
+    "Set up or change a remote automation in chat": "在对话中设置或修改远程自动化任务",
+    "Describe what should run and when — the agent will ask any follow-up questions and configure the schedule for you.": "描述需要运行的任务及执行时间——智能体会提出必要的补充问题并为您配置计划任务。",
+    "Set up in chat": "在对话中设置",
+    "Runs in": "运行方式",
+    "Same conversation each run": "每次在同一对话中运行",
+    "New conversation each run": "每次在新建对话中运行",
+    "Same conversation": "同一对话",
+    "Each run continues this automation's latest unarchived conversation, or starts one if there is none.": "每次运行会继续此自动化任务最近的未归档对话；若无则会新建对话。",
+    "Each run continues this automation’s latest unarchived conversation, or starts one if there is none.": "每次运行会继续此自动化任务最近的未归档对话；若无则会新建对话。",
+    "+ New": "+ 新建",
     "Model": "模型",
     "Running commands, editing file": "正在执行命令并编辑文件",
     "Overview": "概览",
@@ -597,7 +608,7 @@
     "Weekly": "每周",
     "Monthly": "每月",
     "Hourly": "每小时",
-    "New": "最新",
+    "New": "新建",
     "Automatically migrate legacy workflows to modern skills across global and workspace configurations. Scans for existing workflows, creates target SKILL.md files, and safely archives old workflow files.": "自动将全局和工作区配置中的旧版工作流迁移为现代 Skills 规范。扫描现有工作流，生成对应的 SKILL.md 文件并安全归档旧文件。",
     "Comprehensive guide and reference for the Antigravity Customization System. Use to explain how customizations work, their loading priority, discovery mechanisms, and to guide the creation of skills, rules, plugins, hooks, and MCP servers.": "Antigravity 自定义系统的完整指南与参考。用于阐释自定义项的工作机制、加载优先级、发现规则，并指导创建技能 (Skills)、规则 (Rules)、插件 (Plugins)、钩子 (Hooks) 与 MCP 服务。",
     "Discover UI plugin panels relevant to the current task and surface a one-click pill in chat to open (toggle) them in the side pane. Use when a running UI plugin's panel would help with what the user is doing, or right after the user enables a new UI plugin pane and a shortcut to open it is handy.": "自动发现与当前任务相关的 UI 插件面板，并在对话中提供一键展开/折叠对应侧边栏的便捷胶囊按钮。",
@@ -611,6 +622,11 @@
     "Recent Projects": "最近项目",
     "This Computer": "这台电脑",
     "New Project": "新建项目",
+    "New Project...": "新建项目...",
+    "New Project…": "新建项目…",
+    "+ New Project...": "+ 新建项目...",
+    "+ New Project…": "+ 新建项目…",
+    "Move to Project": "移动到项目",
     "Open Project": "打开项目",
     "Choose Project": "选择项目",
     "Close Project": "关闭项目",
@@ -728,6 +744,7 @@
     "Publisher": "发布者",
     "License": "许可证",
     "Repository": "代码仓库",
+    "Repo": "仓库",
     "Homepage": "项目主页",
     "Science Plugin: scientific tools for your agent": "科学研究插件：为智能体赋能专业科研工具",
     "Science Plugin": "科学研究插件",
@@ -3458,6 +3475,7 @@
     "Viewing Diff...": "查看 Diff 差异...",
     "Viewing diff...": "查看 Diff 差异...",
     "View Diff": "查看差异",
+    "Open Diff": "打开差异",
     "View diff": "查看差异",
     "view diff": "查看差异",
     "Hide Whitespace Changes": "隐藏空白字符变更",
@@ -4873,6 +4891,7 @@
     "No folders added yet.": "尚未添加任何文件夹。",
     "Manage project resources and settings.": "管理项目资源与相关设置。",
     "Add Resource": "添加资源",
+    "Select Resource(s)": "选择资源",
     "+ Add Resource": "+ 添加资源",
     "Uploaded files and connected resources are mounted in your cloud environment.": "已上传的文件和已连接的资源将挂载到您的云端环境中。",
     "A bash script run in your cloud environment after cloning repositories (or configure interactively in chat with /env-setup).": "在克隆仓库后于您的云端环境中运行的 Bash 脚本（也可在对话中使用 /env-setup 进行交互式配置）。",
@@ -7624,6 +7643,9 @@
     "项目": [
       "Project"
     ],
+    "仓库": [
+      "Repo"
+    ],
     "全部分类": [
       "All categories"
     ],
@@ -8182,9 +8204,23 @@
     ],
     "最新": [
       "Latest"
+    ],
+    "每次在同一对话中运行": [
+      "Same conversation each run"
+    ],
+    "每次在新建对话中运行": [
+      "New conversation each run"
     ]
   },
   "regex_rules": [
+    {
+      "pattern": "^(.+?)\\s*·\\s*(?:This computer|这台电脑)\\s*·\\s*Same\\s+conversation$",
+      "replacement": "$1 · 这台电脑 · 同一对话"
+    },
+    {
+      "pattern": "^(.+?)\\s*·\\s*(?:This computer|这台电脑)\\s*·\\s*New\\s+conversation$",
+      "replacement": "$1 · 这台电脑 · 新建对话"
+    },
     {
       "pattern": "^(?:Voice\\s+speed|Voice\\s+Speed),\\s*(\\d+(?:\\.\\d+)?x?)$",
       "replacement": "语速：$1"
@@ -9286,11 +9322,11 @@
       "replacement": "$1 个 Cookie"
     },
     {
-      "pattern": "^\\+(\\d+)\\s+more\\s+lines?$",
+      "pattern": "^\\+(\\d[\\d,]*)\\s+more\\s+lines?$",
       "replacement": "展开其余 $1 行"
     },
     {
-      "pattern": "^(\\d+)\\s+more\\s+lines?$",
+      "pattern": "^(\\d[\\d,]*)\\s+more\\s+lines?$",
       "replacement": "其余 $1 行"
     },
     {

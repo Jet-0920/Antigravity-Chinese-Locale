@@ -115,7 +115,7 @@
     const HIGH_AMBIGUITY_SINGLE_WORDS = nullMap({
         "width": true, "height": true, "file": true, "changes": true,
         "open": true, "close": true, "default": true, "run": true, "new": true,
-        "none": true, "preview": true
+        "none": true, "preview": true, "repo": true
     });
 
     // Dynamic duration, time, and date helpers
