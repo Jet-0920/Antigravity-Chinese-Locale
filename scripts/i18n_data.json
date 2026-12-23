@@ -4875,6 +4875,8 @@
     "the precursor to helium for speed and efficiency": "Helium 的前代高速高效率模型",
     "Configure your interface layout, chat input, application behavior, and workspace defaults.": "配置界面布局、聊天输入框、应用行为及工作区默认设置。",
     "Configure your interface layout, chat input, application behavior, and workspace defaults": "配置界面布局、聊天输入框、应用行为及工作区默认设置",
+    "Configure model selection, orchestrator routing, and API keys.": "配置模型选择、编排器路由与 API 密钥。",
+    "Manage your plan, model quota, and credits.": "管理您的订阅计划、模型配额与积分。",
     "Configure voice mode and speech dictation preferences.": "配置语音模式与语音听写偏好设置。",
     "Configure voice mode and speech dictation preferences": "配置语音模式与语音听写偏好设置",
     "Control what the agent can access and run without asking for approval.": "控制智能体无需请求批准即可访问与执行的内容。",

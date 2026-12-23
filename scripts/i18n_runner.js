@@ -100,6 +100,7 @@
     });
     const RE_UI_CONTEXT_CLS = /(?:^|[\s\-_])(?:tooltip|menu|submenu|badge|setting|settings|dialog|modal|header|sidebar|toolbar|status-bar|nav|navbar|plugin|plugins|marketplace|extension|extensions|card|panel|mcp|permission|permissions|account|accounts|auth|tab|tabs|tabpanel|drawer|popover|sheet|accordion)(?=$|[\s\-_])/;
     const RE_USAGE_CONTEXT_CLS = /\bmarkdown\b|quota|metric|usage-card/;
+    const RE_USAGE_SETTINGS_CONTEXT = /Manage\s+your\s+(?:plan,\s*)?model\s+quota|model\s+quota,?\s+and\s+credits|Refresh\s+plan\s+and\s+quota|管理您的订阅计划、模型配额|查看与管理您的模型调用额度|模型配额与积分|刷新套餐与配额/i;
     const RE_PREPAINT_TESTID = /(?:setting|dialog|modal|plugin|marketplace|extension|mcp|sidecar|permission|account|auth|automation|keybinding|environment|remote|ssh|browser|review|diff|popover|sheet|drawer)/i;
     const PREPAINT_CLOSEST_SEL = '[role="dialog"], [role="alertdialog"], [role="tabpanel"], [role="menu"], [role="tooltip"], [role="listbox"], [role="combobox"], [data-slot$="-content"], [data-radix-popper-content-wrapper], [data-floating-ui-portal]';
     const RE_HAS_ASCII_LETTER = /[A-Za-z]/;
@@ -1075,6 +1076,16 @@
                             dChk = parentOrHost(dChk);
                         }
                         if (inQuota) isDocCtx = false;
+                    }
+                    if (isHeader) {
+                        let sChk = curr;
+                        for (let sd = 0; sd < 4 && sChk && sChk !== document.body && sChk !== document.documentElement; sd++) {
+                            if (typeof sChk.textContent === "string" && sChk.textContent.length <= 600 &&
+                                RE_USAGE_SETTINGS_CONTEXT.test(sChk.textContent)) {
+                                return wrapWhitespace(original, trimmed, "用量");
+                            }
+                            sChk = parentOrHost(sChk);
+                        }
                     }
                     if (isHeader || isDocCtx) {
                         return wrapWhitespace(original, trimmed, "使用说明");
